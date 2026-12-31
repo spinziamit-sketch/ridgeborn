@@ -16,11 +16,12 @@
 
   <main id="pick" aria-label="Choose your mountain"><header><h2>Where do you want to ride?</h2><button type="button" data-act="world">3D map</button><button type="button" data-act="sheet" class="x" id="pickx">Close</button></header><ul id="hills"></ul></main>
   <main id="hello" aria-label="Get ready"><div><button type="button" data-act="mountains" id="helloback">Other mountains</button><h2></h2><p>What do you want to ride on?</p><div id="hellogear"></div><button type="button" class="main" data-act="learn">Teach me to ride</button><button type="button" data-act="know">I know how to ride</button></div></main>
+  <main id="cup" aria-label="Competition"><div></div></main>
   <main id="home">
     <h1 class="vh">Ridgeborn. Ski and snowboard on real mountains</h1>
     <header><b class="brand">Ridgeborn</b><button type="button" id="hnet" data-act="riders"><i></i><span>Online</span></button><button type="button" data-act="mute" id="hsound">Sound on</button><button type="button" data-open="#about">About</button></header>
     <button type="button" class="arr" id="hprev" data-act="prev" aria-label="Previous mountain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button><button type="button" class="arr" id="hnext" data-act="next" aria-label="Next mountain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
-    <div id="dock"><button type="button" id="hwhere" data-act="mountains"></button><div id="hgear"></div><button type="button" class="main" id="hride" data-act="start">Ride</button><button type="button" id="hlearn" data-act="learn">Learn to ride</button><button type="button" id="hdaily" data-act="daily"></button></div>
+    <div id="dock"><button type="button" id="hwhere" data-act="mountains"></button><div id="hgear"></div><button type="button" class="main" id="hride" data-act="start">Ride</button><div class="two"><button type="button" id="hcup" data-act="compete">Compete with friends</button><button type="button" id="hlearn" data-act="learn">Learn to ride</button></div><button type="button" id="hdaily" data-act="daily"></button></div>
     <nav id="hnav"><button type="button" data-act="mountains">Mountains</button><button type="button" data-act="studio">Rider</button><button type="button" data-act="gearshop" id="hboard">Skis</button><button type="button" data-act="career">Progress</button></nav>
   </main>
 
@@ -44,7 +45,7 @@
     <div id="time"></div>
     <nav><button type="button" data-act="say" id="hsay" hidden>Say</button><button type="button" data-act="map">Map</button><button type="button" data-act="camera">Camera</button><button type="button" data-act="menu">Pause</button></nav>
     <ol id="race" aria-label="Race" hidden></ol><div id="sayings" role="menu" hidden></div>
-    <div id="spd"><b>0</b><span>km/h</span><small id="snow"></small></div>
+    <div id="spd"><b>0</b><span>km/h</span><small id="snow"></small><small id="pace"></small></div>
     <svg id="mini" viewBox="0 0 220 46" aria-hidden="true" hidden></svg>
     <div id="bal" aria-hidden="true"><i></i></div>
   </div>
@@ -59,7 +60,7 @@
 
   <section id="pause" role="dialog" aria-label="Paused" hidden><div>
     <h2>Paused</h2>
-    <div class="cta"><button type="button" class="main" data-act="resume">Keep riding</button><button type="button" data-act="reset">Restart</button><button type="button" data-act="map">Resort map</button><button type="button" data-act="learn">Teach me again</button></div>
+    <div class="cta"><button type="button" class="main" data-act="resume">Keep riding</button><button type="button" data-act="reset">Restart</button><button type="button" data-act="map">Resort map</button><button type="button" data-act="learn">Teach me again</button><button type="button" data-act="quitcup">Leave the competition</button></div>
     <div id="pausebox"></div>
     <div class="tab"><table>
       <tr><th></th><th>Keyboard</th><th>Gamepad</th><th>Touch</th></tr>
