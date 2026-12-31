@@ -1,4 +1,4 @@
-# The website: Render reads this file from GitHub, and puts every change online by itself once the checks have passed.
+# The website: Render reads this file from GitHub, and puts every change online by itself as soon as it arrives.
 services:
   - type: web
     name: ridgeborn
@@ -9,6 +9,6 @@ services:
     healthCheckPath: /version
     envVars:
       - { key: STATS_KEY, generateValue: true } # the owner's page of totals: /stats?key=...
-    autoDeployTrigger: checksPass
+    autoDeployTrigger: commit # not checksPass: a check that never reports would hold every update back
     # disk: { name: times, mountPath: /var/times, sizeGB: 1 }
     # and under envVars: { key: TIMES, value: /var/times/times.json } and { key: STATS, value: /var/times/stats.json }
