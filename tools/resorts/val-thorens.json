@@ -1,0 +1,211 @@
+{
+ "id": "val-thorens",
+ "epsg": 2154,
+ "resort": "Val Thorens",
+ "area": "Village – Péclet – Caron",
+ "country": "France",
+ "origin": [
+  980700,
+  6471800
+ ],
+ "y0": 2300,
+ "box": [
+  978000,
+  983400,
+  6468900,
+  6473900
+ ],
+ "far": [
+  970400,
+  6481600
+ ],
+ "mid": [
+  977500,
+  6474600
+ ],
+ "sat": [
+  970000,
+  6482000
+ ],
+ "cop": [
+  940000,
+  6512000
+ ],
+ "scenes": [
+  "32/T/LR/2026/2/S2B_32TLR_20260227_0_L2A",
+  "32/T/LQ/2026/2/S2B_32TLQ_20260227_0_L2A",
+  "31/T/GL/2026/2/S2B_31TGL_20260227_0_L2A",
+  "31/T/GK/2026/2/S2B_31TGK_20260227_0_L2A"
+ ],
+ "scenesFar": [],
+ "sceneSun": [
+  160.2,
+  34.2
+ ],
+ "treeline": 2330,
+ "ybase": 1400,
+ "view": [
+  3679,
+  1616
+ ],
+ "runs": "named",
+ "skip": [
+  "Access UCPA",
+  "Accès UCPA, Access UCPA",
+  "Adrien Théaux",
+  "Boardercross",
+  "Musaraigne",
+  "Campagnols",
+  "Espace Junior",
+  "Flocon"
+ ],
+ "rename": {
+  "La Voie de la boucle": "Voie de la Boucle",
+  "Lagopede": "Lagopède",
+  "Skicross Jean-Fred Chapuis": "Skicross",
+  "Stade Yannick Richard": "Stade"
+ },
+ "itineraryMoguls": [
+  "combedecaron",
+  "cristaux"
+ ],
+ "lifts": {
+  "Lac Blanc": [
+   "Lac Blanc",
+   ""
+  ],
+  "Pionniers": [
+   "Pionniers",
+   ""
+  ],
+  "Grand Fond": [
+   "Grand Fond funitel",
+   ""
+  ],
+  "Deux Lacs": [
+   "Deux Lacs",
+   ""
+  ],
+  "Plein Sud": [
+   "Plein Sud",
+   ""
+  ],
+  "Plateau 2": [
+   "Plateau",
+   ""
+  ],
+  "Cascades": [
+   "Cascades",
+   ""
+  ],
+  "Funitel Péclet": [
+   "Péclet funitel",
+   ""
+  ],
+  "Moraine": [
+   "Moraine",
+   ""
+  ],
+  "Cime Caron": [
+   "Cime Caron cable car",
+   ""
+  ],
+  "Caron": [
+   "Caron",
+   ""
+  ],
+  "Portette": [
+   "Portette",
+   ""
+  ],
+  "Cairn": [
+   "Cairn",
+   ""
+  ],
+  "Face Nord": [
+   "Face Nord",
+   ""
+  ],
+  "Boismint": [
+   "Boismint",
+   ""
+  ],
+  "Thorens": [
+   "Thorens funitel",
+   ""
+  ],
+  "Moutière": [
+   "Moutière",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Péclet terrace",
+   983150,
+   6472200
+  ],
+  [
+   "Caron terrace",
+   979230,
+   6470800
+  ],
+  [
+   "Moutière terrace",
+   980060,
+   6471200
+  ],
+  [
+   "Plein Sud terrace",
+   981100,
+   6473680
+  ]
+ ],
+ "places": [
+  [
+   "Val Thorens",
+   980330,
+   6472780
+  ],
+  [
+   "Cime Caron",
+   979130,
+   6469030
+  ],
+  [
+   "Péclet",
+   983230,
+   6472290
+  ],
+  [
+   "Grand Fond",
+   980700,
+   6469360
+  ],
+  [
+   "Boismint",
+   978340,
+   6470930
+  ],
+  [
+   "Moutière",
+   980020,
+   6471130
+  ],
+  [
+   "Plein Sud",
+   981000,
+   6473700
+  ]
+ ],
+ "hero": [
+  -420,
+  -1350,
+  25,
+  1900,
+  1200,
+  500,
+  50,
+  "afternoon"
+ ]
+}

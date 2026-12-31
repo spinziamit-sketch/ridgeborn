@@ -1,0 +1,8 @@
+// Ride every run of a resort from top to bottom: node tests/resort.mjs FOLDER ski|board [part of] [parts]. A run that fails is tried again slower. Reports runs that a simple rider cannot finish.
+import { core } from './util.mjs'; import { load } from './walls_read.mjs'; import { pilot } from './pilot.mjs'; import { WHY } from '../web/core.js';
+const [, , id, gear = 'ski', part = 0, of = 1] = process.argv, { M } = load(id, true);
+const tries = [[1, 1, 2], [.55, .3, 4], [.38, 0, 6]]; const R = M.runs.filter(r => r.main).filter((_, i) => i % of == part); let ok = 0;
+for (const r of R) for (const [kv, ka, look] of tries) { core.configure({ gear, assist: 0 }); core.place(...r.at, ...r.dir, 2); const L = r.line, c = pilot({ line: L }, { look, sNow: r.go || 0, vmax: kv * (r.col === 'black' ? 9 : 12), amp: ka * (r.col === 'black' ? 45 : 22) }); let i = 0, t = 0, still = 0, worst = 0, at = 0; const cr = [];
+  for (; t < 900 && i < L.length - 4; t += 1 / 60) { const u = c(core.s); if (u.index !== undefined) i = u.index; core.input(u); const e = core.step(4); if (e & 2) cr.push(WHY[core.s.crashWhy] + '@' + i * 10); if (core.s.speed < .5) { if ((still += 1 / 60) > worst) { worst = still; at = i * 10; } } else still = 0; if (still > 40) break; }
+  const done = i >= L.length - 6; if (done) ok++; else if (kv > .4) continue; if (!done || cr.length > 2) console.log(done ? 'ok  ' : 'STOP', r.name, r.col, `${i * 10}/${L.length * 10} m`, t.toFixed(0) + 's', 'falls', cr.length, cr.slice(0, 3).join(' '), 'still', worst.toFixed(0) + 's@' + at); if (done) break; }
+console.log(id, gear, `${ok}/${R.length} finished`);

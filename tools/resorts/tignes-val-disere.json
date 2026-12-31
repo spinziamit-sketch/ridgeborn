@@ -1,0 +1,259 @@
+{
+ "id": "tignes-val-disere",
+ "epsg": 2154,
+ "resort": "Tignes – Val d'Isère",
+ "area": "Bellevarde – Tovière – La Daille",
+ "country": "France",
+ "origin": [
+  1008100,
+  6490700
+ ],
+ "y0": 2300,
+ "box": [
+  1004900,
+  1011200,
+  6488000,
+  6493400
+ ],
+ "far": [
+  998000,
+  6501000
+ ],
+ "mid": [
+  1004850,
+  6493900
+ ],
+ "sat": [
+  997000,
+  6502000
+ ],
+ "cop": [
+  967000,
+  6532000
+ ],
+ "scenes": [
+  "32/T/LR/2026/2/S2B_32TLR_20260227_0_L2A",
+  "32/T/LQ/2026/2/S2B_32TLQ_20260227_0_L2A",
+  "31/T/GL/2026/2/S2B_31TGL_20260227_0_L2A",
+  "31/T/GK/2026/2/S2B_31TGK_20260227_0_L2A"
+ ],
+ "scenesFar": [],
+ "sceneSun": [
+  160.2,
+  34.2
+ ],
+ "treeline": 2300,
+ "ybase": 1500,
+ "view": [
+  2530,
+  -29330
+ ],
+ "runs": "named",
+ "skip": [
+  "Chemin vers le Lavachet (piste non répertoriée)",
+  "Route de l'Eau Rousse",
+  "Club des Sports",
+  "Chemin des Côves",
+  "Centre",
+  "Village-I",
+  "Village-II",
+  "Village-I, Village-II",
+  "Savonnette",
+  "Lavachet, Digues",
+  "Retour Lavachet",
+  "Retour Lavachet, Lavachet",
+  "Lanche",
+  "Petit Col",
+  "G",
+  "OK",
+  "Grand Stade",
+  "3J"
+ ],
+ "rename": {
+  "Critérium": "Criterium",
+  "Arcelle, Marmottons": "Arcelle",
+  "Les Tines, Edelweiss": "Les Tines",
+  "Verte, Mont Blanc": "Mont Blanc",
+  "Santons haut": "Santons"
+ },
+ "itineraryMoguls": [],
+ "lifts": {
+  "Funival": [
+   "Funival",
+   ""
+  ],
+  "Tovière": [
+   "Tovière",
+   ""
+  ],
+  "Daille": [
+   "La Daille",
+   ""
+  ],
+  "Fresse": [
+   "Fresse",
+   ""
+  ],
+  "Loyes Express": [
+   "Loyes Express",
+   ""
+  ],
+  "TS Fontaine": [
+   "Fontaine",
+   ""
+  ],
+  "Mont Blanc": [
+   "Mont Blanc",
+   ""
+  ],
+  "Bellevarde Express": [
+   "Bellevarde Express",
+   ""
+  ],
+  "Grand Pré": [
+   "Grand Pré",
+   ""
+  ],
+  "Rogoney": [
+   "Rogoney",
+   ""
+  ],
+  "Olympique": [
+   "Olympique",
+   ""
+  ],
+  "Village": [
+   "Village",
+   ""
+  ],
+  "Marmottes Express": [
+   "Marmottes Express",
+   ""
+  ],
+  "Combe Folle": [
+   "Combe Folle",
+   ""
+  ],
+  "Borsat": [
+   "Borsat",
+   ""
+  ],
+  "Tommeuses": [
+   "Tommeuses",
+   ""
+  ],
+  "Lavachet": [
+   "Lavachet",
+   ""
+  ],
+  "Rosset": [
+   "Rosset",
+   ""
+  ],
+  "Snow Park": [
+   "Snow Park",
+   ""
+  ],
+  "Legettaz": [
+   "Legettaz",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Bellevarde terrace",
+   1008730,
+   6490300
+  ],
+  [
+   "La Daille terrace",
+   1008050,
+   6491920
+  ],
+  [
+   "Tovière terrace",
+   1006290,
+   6491600
+  ],
+  [
+   "Val d'Isère terrace",
+   1010680,
+   6490880
+  ],
+  [
+   "Tignes le Lac terrace",
+   1005250,
+   6492900
+  ]
+ ],
+ "places": [
+  [
+   "Val d'Isère",
+   1010850,
+   6490950
+  ],
+  [
+   "La Daille",
+   1009700,
+   6492250
+  ],
+  [
+   "Tignes le Lac",
+   1005200,
+   6493000
+  ],
+  [
+   "Rocher de Bellevarde",
+   1008740,
+   6490330
+  ],
+  [
+   "Tovière",
+   1006240,
+   6491660
+  ],
+  [
+   "Col de Fresse",
+   1006790,
+   6490130
+  ],
+  [
+   "Borsat",
+   1006800,
+   6489120
+  ]
+ ],
+ "minrun": 300,
+ "drop": [
+  [
+   "genepy",
+   "easy"
+  ],
+  [
+   "crocus",
+   "intermediate"
+  ],
+  [
+   "face",
+   "intermediate"
+  ],
+  [
+   "facedebellevarde",
+   "expert"
+  ],
+  [
+   "diebold",
+   "novice"
+  ]
+ ],
+ "hero": [
+  2650,
+  -300,
+  60,
+  650,
+  350,
+  300,
+  46,
+  "morning"
+ ]
+}

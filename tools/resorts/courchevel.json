@@ -1,0 +1,316 @@
+{
+ "id": "courchevel",
+ "epsg": 2154,
+ "resort": "Courchevel",
+ "area": "Saulire – Vizelle – Creux Noirs",
+ "country": "France",
+ "origin": [
+  983800,
+  6484000
+ ],
+ "y0": 2000,
+ "box": [
+  981100,
+  986500,
+  6480850,
+  6487150
+ ],
+ "far": [
+  974000,
+  6494000
+ ],
+ "mid": [
+  980550,
+  6487200
+ ],
+ "sat": [
+  973000,
+  6495000
+ ],
+ "cop": [
+  943000,
+  6525000
+ ],
+ "scenes": [
+  "32/T/LR/2026/2/S2B_32TLR_20260227_0_L2A",
+  "32/T/LQ/2026/2/S2B_32TLQ_20260227_0_L2A",
+  "31/T/GL/2026/2/S2B_31TGL_20260227_0_L2A",
+  "31/T/GK/2026/2/S2B_31TGK_20260227_0_L2A"
+ ],
+ "scenesFar": [],
+ "sceneSun": [
+  160.2,
+  34.2
+ ],
+ "treeline": 2150,
+ "ybase": 600,
+ "view": [
+  2530,
+  -29330
+ ],
+ "runs": "named",
+ "skip": [
+  "Méribel Altiport - Courchevel 1850, Le Bouc Blanc, Courchevel 1850 - La Tania, Plantrey",
+  "Jardin d'Enfants",
+  "Grande Bosses",
+  "Loze, Loze Est",
+  "Loze Ouest",
+  "Praline, Belvedere",
+  "Pralong-Suisses",
+  "Roys",
+  "Traversée",
+  "Bellecôte-Pralong",
+  "Belvedere-Granges",
+  "Freeride Lab",
+  "Chabichou",
+  "Grangettes",
+  "Petit Moriond",
+  "Couloir sous les Cables",
+  "Couloir des Belges",
+  "Bleue",
+  "Vizelle - Creux",
+  "Chemin Vizelle-Combe Saulire",
+  "Chemin Vizelle-Combe de la Saulire",
+  "Déviation 1550",
+  "Biollay M",
+  "Piste M",
+  "Boulevard de la Loze",
+  "Altiport",
+  "Altipôle",
+  "Biche",
+  "Petit Lac",
+  "Telephone",
+  "Stade Epicea",
+  "Forêt-Dou",
+  "Biollay-Verdons",
+  "Forêt"
+ ],
+ "rename": {
+  "Bouc-Blanc": "Bouc Blanc",
+  "Belvedere": "Belvédère",
+  "Stade Courchevel 1850": "Stade 1850"
+ },
+ "itineraryMoguls": [],
+ "lifts": {
+  "Vizelle": [
+   "Vizelle",
+   ""
+  ],
+  "Granges": [
+   "Granges",
+   ""
+  ],
+  "Suisses": [
+   "Suisses",
+   ""
+  ],
+  "Chanrossa": [
+   "Chanrossa",
+   ""
+  ],
+  "Saulire": [
+   "Saulire",
+   ""
+  ],
+  "Grangettes": [
+   "Grangettes",
+   ""
+  ],
+  "Dou des Lanches": [
+   "Dou des Lanches",
+   ""
+  ],
+  "Verdons": [
+   "Verdons",
+   ""
+  ],
+  "Marmottes": [
+   "Marmottes",
+   ""
+  ],
+  "Grandes Combes": [
+   "Grandes Combes",
+   ""
+  ],
+  "Ariondaz": [
+   "Ariondaz",
+   ""
+  ],
+  "Tovets": [
+   "Tovets",
+   ""
+  ],
+  "Pyramides 1": [
+   "Pyramides",
+   ""
+  ],
+  "Biollay": [
+   "Biollay",
+   ""
+  ],
+  "Chenus": [
+   "Chenus",
+   ""
+  ],
+  "Aiguille du Fruit": [
+   "Aiguille du Fruit",
+   ""
+  ],
+  "Roc Mugnier": [
+   "Roc Mugnier",
+   ""
+  ],
+  "Bouc Blanc": [
+   "Bouc Blanc",
+   ""
+  ],
+  "Sources": [
+   "Sources",
+   ""
+  ],
+  "Pralong": [
+   "Pralong",
+   ""
+  ],
+  "Plantrey": [
+   "Plantrey",
+   ""
+  ],
+  "Epicea": [
+   "Epicea",
+   ""
+  ],
+  "Jardin Alpin": [
+   "Jardin Alpin",
+   ""
+  ],
+  "Signal": [
+   "Signal",
+   ""
+  ],
+  "Bellecôte": [
+   "Bellecôte",
+   ""
+  ],
+  "Roc Merlet": [
+   "Roc Merlet",
+   ""
+  ],
+  "Loze A": [
+   "Loze",
+   ""
+  ],
+  "Stade Tania": [
+   "Stade Tania",
+   ""
+  ],
+  "Altiport": [
+   "Altiport",
+   ""
+  ],
+  "Cospillot": [
+   "Cospillot",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Verdons terrace",
+   983110,
+   6483990
+  ],
+  [
+   "Saulire terrace",
+   982380,
+   6482480
+  ],
+  [
+   "Vizelle terrace",
+   982900,
+   6482330
+  ],
+  [
+   "Chenus terrace",
+   982650,
+   6484960
+  ],
+  [
+   "Pralong terrace",
+   984330,
+   6484830
+  ],
+  [
+   "Roc Mugnier terrace",
+   984960,
+   6483620
+  ]
+ ],
+ "places": [
+  [
+   "Courchevel 1850",
+   984200,
+   6486150
+  ],
+  [
+   "Courchevel 1650",
+   985700,
+   6486100
+  ],
+  [
+   "Saulire",
+   982400,
+   6482480
+  ],
+  [
+   "Vizelle",
+   982900,
+   6482300
+  ],
+  [
+   "Verdons",
+   983150,
+   6483900
+  ],
+  [
+   "Col de la Loze",
+   982350,
+   6485250
+  ],
+  [
+   "Creux Noirs",
+   983662,
+   6481023
+  ],
+  [
+   "Chanrossa",
+   985219,
+   6481265
+  ],
+  [
+   "Altiport",
+   984500,
+   6484850
+  ]
+ ],
+ "minrun": 300,
+ "drop": [
+  [
+   "pralong",
+   "easy"
+  ],
+  [
+   "boucblanc",
+   "freeride"
+  ]
+ ],
+ "hero": [
+  300,
+  -1700,
+  120,
+  -900,
+  1500,
+  650,
+  40,
+  "morning"
+ ]
+}

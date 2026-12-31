@@ -1,0 +1,160 @@
+{
+ "id": "zermatt-sunnegga",
+ "epsg": 2056,
+ "far": [
+  2611360,
+  1110240
+ ],
+ "mid": [
+  2622400,
+  1100400
+ ],
+ "sat": [
+  2611000,
+  1111000
+ ],
+ "cop": [
+  2590000,
+  1140000
+ ],
+ "sceneSun": [
+  159.4,
+  42
+ ],
+ "view": [
+  -9000,
+  4900
+ ],
+ "resort": "Zermatt",
+ "area": "Sunnegga – Rothorn",
+ "country": "Switzerland",
+ "origin": [
+  2626300,
+  1096600
+ ],
+ "y0": 2000,
+ "box": [
+  2624100,
+  2628900,
+  1094800,
+  1098700
+ ],
+ "runs": [
+  "1",
+  "2",
+  "2a",
+  "3",
+  "4",
+  "5",
+  "6",
+  "6a",
+  "7",
+  "8",
+  "9",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "15b",
+  "16",
+  "17",
+  "18",
+  "19",
+  "25"
+ ],
+ "lifts": {
+  "Zermatt–Sunnegga funicular": [
+   "Sunnegga funicular",
+   "A1"
+  ],
+  "Sunnegga-Blauherd": [
+   "Sunnegga – Blauherd",
+   "A2"
+  ],
+  "Blauherd - Rothorn": [
+   "Blauherd – Rothorn",
+   "A3"
+  ],
+  "Eisfluh": [
+   "Eisfluh",
+   "B"
+  ],
+  "Findelbahn (Eja-Sunnegga)": [
+   "Findelbahn",
+   "C1"
+  ],
+  "Patrullarve": [
+   "Patrullarve",
+   "D"
+  ],
+  "Hublot-Express (Gant - Blauherd)": [
+   "Gant – Blauherd",
+   "F"
+  ],
+  "Kumme": [
+   "Kumme",
+   "K"
+  ]
+ },
+ "itineraryMoguls": "16",
+ "stops": [
+  [
+   "Rothorn restaurant",
+   46.021006,
+   7.7977756
+  ],
+  [
+   "Sunnegga restaurant",
+   46.0171001,
+   7.769986
+  ],
+  [
+   "Tuftern hut",
+   46.0297498,
+   7.7740121
+  ]
+ ],
+ "places": [
+  [
+   "Sunnegga",
+   2625620,
+   1096240
+  ],
+  [
+   "Blauherd",
+   2626930,
+   1096205
+  ],
+  [
+   "Rothorn",
+   2627850,
+   1096700
+  ],
+  [
+   "Zermatt",
+   2624357,
+   1096740
+  ],
+  [
+   "Gant",
+   2627060,
+   1095290
+  ],
+  [
+   "Tufternkumme",
+   2627154,
+   1098364
+  ]
+ ],
+ "hero": [
+  0,
+  200,
+  30,
+  -9000,
+  4900,
+  1450,
+  34,
+  "afternoon"
+ ]
+}

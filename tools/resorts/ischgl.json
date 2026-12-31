@@ -1,0 +1,323 @@
+{
+ "id": "ischgl",
+ "epsg": 25832,
+ "resort": "Ischgl",
+ "area": "Idalp – Palinkopf – Greitspitz",
+ "country": "Austria",
+ "origin": [
+  600100,
+  5204000
+ ],
+ "y0": 2300,
+ "box": [
+  597500,
+  602900,
+  5201300,
+  5207600
+ ],
+ "far": [
+  590000,
+  5214000
+ ],
+ "mid": [
+  597000,
+  5207700
+ ],
+ "sat": [
+  589000,
+  5215000
+ ],
+ "cop": [
+  559000,
+  5245000
+ ],
+ "scenes": [
+  "32/T/PT/2025/3/S2C_32TPT_20250306_0_L2A",
+  "32/T/NT/2025/3/S2C_32TNT_20250306_0_L2A",
+  "32/T/PS/2025/3/S2C_32TPS_20250306_0_L2A",
+  "32/T/NS/2025/3/S2C_32TNS_20250306_0_L2A"
+ ],
+ "scenesFar": [],
+ "sceneSun": [
+  161.9,
+  35.6
+ ],
+ "treeline": 2050,
+ "ybase": 1300,
+ "view": [
+  2530,
+  -29330
+ ],
+ "runs": [
+  "1",
+  "1a",
+  "2",
+  "2b",
+  "3",
+  "3a",
+  "4",
+  "4a",
+  "5",
+  "5a",
+  "6",
+  "6a",
+  "7",
+  "7a",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "12a",
+  "13",
+  "14",
+  "14a",
+  "14b",
+  "14c",
+  "15",
+  "20",
+  "22",
+  "23",
+  "24",
+  "25",
+  "26",
+  "26a",
+  "30",
+  "31",
+  "32",
+  "34",
+  "35",
+  "36",
+  "37",
+  "70",
+  "70a",
+  "72",
+  "72a",
+  "63",
+  "64"
+ ],
+ "itineraryMoguls": [],
+ "lifts": {
+  "Silvrettabahn I": [
+   "Silvrettabahn 1",
+   "A1"
+  ],
+  "Silvrettabahn II": [
+   "Silvrettabahn 2",
+   "A1"
+  ],
+  "Pardatschgratbahn": [
+   "Pardatschgratbahn",
+   "A2"
+  ],
+  "Fimbabahn I": [
+   "Fimbabahn 1",
+   "A3"
+  ],
+  "Fimbabahn II": [
+   "Fimbabahn 2",
+   "A3"
+  ],
+  "Velillbahn": [
+   "Velillbahn",
+   "B1"
+  ],
+  "Flimjochbahn": [
+   "Flimjochbahn",
+   "B2"
+  ],
+  "Idjochbahn": [
+   "Idjochbahn",
+   "B3"
+  ],
+  "Greitspitzlift": [
+   "Greitspitzlift",
+   "B4"
+  ],
+  "Sonnenbahn": [
+   "Sonnenbahn",
+   "B5"
+  ],
+  "Übungslift Velill": [
+   "Velill practice lift",
+   "B6"
+  ],
+  "Übungslift Viderböden": [
+   "Viderböden practice lift",
+   "B7"
+  ],
+  "Gratbahn": [
+   "Gratbahn",
+   "B8"
+  ],
+  "Höllbodenbahn": [
+   "Höllbodenbahn",
+   "C1"
+  ],
+  "Höllkarbahn": [
+   "Höllkarbahn",
+   "C2"
+  ],
+  "Sassgalunbahn": [
+   "Sassgalunbahn",
+   "C3"
+  ],
+  "Nachtweidebahn": [
+   "Nachtweidebahn",
+   "C4"
+  ],
+  "Lange Wandbahn": [
+   "Lange Wandbahn",
+   "C5"
+  ],
+  "Paznauner Thayabahn": [
+   "Paznauner Thayabahn",
+   "E1"
+  ],
+  "Höllspitzbahn": [
+   "Höllspitzbahn",
+   "E2"
+  ],
+  "Bodenalpbahn": [
+   "Bodenalpbahn",
+   "E3"
+  ],
+  "Velilleckbahn": [
+   "Velilleckbahn",
+   "F1"
+  ],
+  "Pardoramabahn": [
+   "Pardoramabahn",
+   "F2"
+  ],
+  "Schwarzwasserlift": [
+   "Schwarzwasserlift",
+   "G2"
+  ],
+  "Greitspitzbahn": [
+   "Greitspitzbahn",
+   "O1"
+  ],
+  "Viderjochbahn 2": [
+   "Viderjochbahn 2",
+   "O4"
+  ]
+ },
+ "stops": [
+  [
+   "Idalp terrace",
+   600060,
+   5203960
+  ],
+  [
+   "Höllboden terrace",
+   599690,
+   5203260
+  ],
+  [
+   "Pardorama terrace",
+   600640,
+   5205000
+  ],
+  [
+   "Bodenalp terrace",
+   597880,
+   5202380
+  ],
+  [
+   "Greitspitz terrace",
+   601520,
+   5202760
+  ]
+ ],
+ "places": [
+  [
+   "Ischgl",
+   598250,
+   5207350
+  ],
+  [
+   "Idalp",
+   600080,
+   5204010
+  ],
+  [
+   "Pardatschgrat",
+   600700,
+   5205000
+  ],
+  [
+   "Greitspitz",
+   601480,
+   5202700
+  ],
+  [
+   "Idjoch",
+   601780,
+   5203330
+  ],
+  [
+   "Höllkar",
+   600540,
+   5201730
+  ],
+  [
+   "Bodenalpe",
+   597800,
+   5202330
+  ],
+  [
+   "Velilleck",
+   600790,
+   5204870
+  ]
+ ],
+ "minrun": 300,
+ "numbered": true,
+ "rename": {},
+ "skip": [],
+ "drop": [
+  [
+   "1",
+   "easy"
+  ],
+  [
+   "1",
+   "advanced"
+  ],
+  [
+   "13",
+   "advanced"
+  ],
+  [
+   "14",
+   "advanced"
+  ],
+  [
+   "4",
+   "intermediate"
+  ],
+  [
+   "70",
+   "easy"
+  ],
+  [
+   "7a",
+   "freeride"
+  ],
+  [
+   "15",
+   "advanced"
+  ]
+ ],
+ "hero": [
+  500,
+  -900,
+  60,
+  1500,
+  1000,
+  450,
+  46,
+  "afternoon"
+ ]
+}

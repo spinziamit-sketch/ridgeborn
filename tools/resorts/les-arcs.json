@@ -1,0 +1,289 @@
+{
+ "id": "les-arcs",
+ "epsg": 2154,
+ "resort": "Les Arcs",
+ "area": "Arc 1600 – Arc 1800 – Arc 2000",
+ "country": "France",
+ "origin": [
+  997400,
+  6503900
+ ],
+ "y0": 2000,
+ "box": [
+  994500,
+  1000300,
+  6500900,
+  6506900
+ ],
+ "far": [
+  987000,
+  6514000
+ ],
+ "mid": [
+  994200,
+  6507200
+ ],
+ "sat": [
+  986000,
+  6515000
+ ],
+ "cop": [
+  956000,
+  6545000
+ ],
+ "scenes": [
+  "32/T/LR/2026/2/S2B_32TLR_20260227_0_L2A",
+  "32/T/LQ/2026/2/S2B_32TLQ_20260227_0_L2A",
+  "31/T/GL/2026/2/S2B_31TGL_20260227_0_L2A",
+  "31/T/GK/2026/2/S2B_31TGK_20260227_0_L2A"
+ ],
+ "scenesFar": [],
+ "sceneSun": [
+  160.2,
+  34.2
+ ],
+ "treeline": 2380,
+ "ybase": 600,
+ "view": [
+  2530,
+  -29330
+ ],
+ "runs": "named",
+ "skip": [
+  "Boucle de la retenue Collinaire des Adrets, Chalets",
+  "Boucle de la retenue Collinaire des Adrets, Piste à Steph",
+  "Boucle de la retenue Collinaire des Adrets",
+  "Boucle de la retenue Collinaire des Adrets, Arc 1950",
+  "Boucle de la retenue Collinaire des Adrets, Plan",
+  "Boucle de la retenue Collinaire des Adrets, Marais",
+  "Arc1800 vers ND des Vernettes, Route des Espagnols",
+  "Arc1800 vers ND des Vernettes, Belvédère",
+  "Arc1800 vers ND des Vernettes",
+  "Route des Espagnols",
+  "Rue de la Piste des Étoiles",
+  "Accès Transarc",
+  "Barmont, Accès Transarc",
+  "Accès Village des Deux Têtes",
+  "Accès Arc 1600",
+  "Accès Arc 2000",
+  "Accès Arcabulle",
+  "Vers Arc 1800",
+  "Vers Crêtes",
+  "Ski tranquille",
+  "Premiers Virages",
+  "Bas KL",
+  "KL",
+  "Boardercross",
+  "Chemin Bellecote, Tommelet",
+  "Chemin du Front de Neige",
+  "Allée du Mont Blanc",
+  "Route des Lanchettes",
+  "Route des Chalets de l'Arc",
+  "Eldorador",
+  "Marsupilami",
+  "Legend",
+  "Les Cabanes",
+  "Stade Vezaille",
+  "Piste à Steph",
+  "Liaison Grizzly",
+  "Parchey",
+  "Woodstock"
+ ],
+ "rename": {
+  "Dou de l'homme": "Dou de l'Homme",
+  "La Forêt, Myrtilles": "La Forêt",
+  "Myrtilles, Plan Bois": "Plan Bois",
+  "Kilometre Lance": "Kilomètre lancé",
+  "La Forêt, Écureuils": "La Forêt"
+ },
+ "itineraryMoguls": [
+  "doudelhomme",
+  "droset"
+ ],
+ "lifts": {
+  "Aiguille Rouge": [
+   "Aiguille Rouge cable car",
+   ""
+  ],
+  "Varet": [
+   "Varet",
+   ""
+  ],
+  "Transarc I": [
+   "Transarc 1",
+   ""
+  ],
+  "Transarc II": [
+   "Transarc 2",
+   ""
+  ],
+  "Villards": [
+   "Villards",
+   ""
+  ],
+  "Arcabulle": [
+   "Arcabulle",
+   ""
+  ],
+  "Plagnettes": [
+   "Plagnettes",
+   ""
+  ],
+  "Marmottes": [
+   "Marmottes",
+   ""
+  ],
+  "Bois de l'Ours": [
+   "Bois de l'Ours",
+   ""
+  ],
+  "Lanchettes": [
+   "Lanchettes",
+   ""
+  ],
+  "Droset": [
+   "Droset",
+   ""
+  ],
+  "Pré-Saint-Esprit": [
+   "Pré-Saint-Esprit",
+   ""
+  ],
+  "Comborcière": [
+   "Comborcière",
+   ""
+  ],
+  "Saint-Jacques": [
+   "Saint-Jacques",
+   ""
+  ],
+  "Grand Col": [
+   "Grand Col",
+   ""
+  ],
+  "Arpette": [
+   "Arpette",
+   ""
+  ],
+  "Vagère": [
+   "Vagère",
+   ""
+  ],
+  "Carreley": [
+   "Carreley",
+   ""
+  ],
+  "Charmettoger": [
+   "Charmettoger",
+   ""
+  ],
+  "Derby": [
+   "Derby",
+   ""
+  ],
+  "Mont-Blanc": [
+   "Mont-Blanc",
+   ""
+  ],
+  "Cachette": [
+   "Cachette",
+   ""
+  ],
+  "Clocheret": [
+   "Clocheret",
+   ""
+  ],
+  "Combettes": [
+   "Combettes",
+   ""
+  ],
+  "Snow Park": [
+   "Snow Park",
+   ""
+  ],
+  "2300": [
+   "2300",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Arc 2000 terrace",
+   998620,
+   6503880
+  ],
+  [
+   "Col de la Chal terrace",
+   997250,
+   6501800
+  ],
+  [
+   "Arpette terrace",
+   996780,
+   6503760
+  ],
+  [
+   "Arc 1800 terrace",
+   994780,
+   6504060
+  ],
+  [
+   "Arc 1600 terrace",
+   995720,
+   6506640
+  ]
+ ],
+ "places": [
+  [
+   "Arc 2000",
+   998640,
+   6503960
+  ],
+  [
+   "Arc 1950",
+   998360,
+   6504260
+  ],
+  [
+   "Arc 1800",
+   994720,
+   6504150
+  ],
+  [
+   "Arc 1600",
+   995700,
+   6506640
+  ],
+  [
+   "Aiguille Rouge",
+   1000075,
+   6501997
+  ],
+  [
+   "Col de la Chal",
+   997200,
+   6501760
+  ],
+  [
+   "Grand Col",
+   999639,
+   6501053
+  ],
+  [
+   "Arpette",
+   996900,
+   6503800
+  ]
+ ],
+ "minrun": 300,
+ "hero": [
+  400,
+  -900,
+  140,
+  2500,
+  1800,
+  900,
+  48,
+  "afternoon"
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "id": "mayrhofen",
+ "epsg": 25832,
+ "resort": "Mayrhofen",
+ "area": "Penken – Horberg – Finkenberg",
+ "country": "Austria",
+ "origin": [
+  713900,
+  5229200
+ ],
+ "y0": 1700,
+ "box": [
+  710700,
+  717000,
+  5226600,
+  5232000
+ ],
+ "far": [
+  704000,
+  5240000
+ ],
+ "mid": [
+  710650,
+  5232200
+ ],
+ "sat": [
+  703000,
+  5241000
+ ],
+ "cop": [
+  673000,
+  5271000
+ ],
+ "scenes": [
+  "32/T/QT/2025/3/S2C_32TQT_20250303_0_L2A",
+  "32/T/PT/2025/3/S2C_32TPT_20250303_0_L2A",
+  "32/T/QS/2025/3/S2C_32TQS_20250303_0_L2A",
+  "32/T/PS/2025/3/S2C_32TPS_20250303_0_L2A"
+ ],
+ "scenesFar": [],
+ "sceneSun": [
+  160.6,
+  34.2
+ ],
+ "treeline": 1950,
+ "ybase": 500,
+ "view": [
+  2530,
+  -29330
+ ],
+ "runs": "named",
+ "skip": [
+  "Geschwindigkeits-Messstrecke",
+  "Riesenslalom-Messstrecke",
+  "Vans Penken Park",
+  "Horberg Baby Tour Penken",
+  "Penken KarlKraxler Tour",
+  "Babytour",
+  "51",
+  "53",
+  "Penken Unterbergalm, Riesenslalom-Messstrecke"
+ ],
+ "rename": {
+  "Penken Gerent": "Gerent",
+  "Penken Tappenalm": "Tappenalm",
+  "Penken Unterbergalm": "Unterbergalm",
+  "Penken Gschößalm": "Gschößalm",
+  "Penken Standard": "Standard",
+  "Penken Mittlere": "Mittlere",
+  "Penken Familienabfahrt": "Familienabfahrt",
+  "Penken Lärchwald": "Lärchwald",
+  "Penken Nordhang": "Nordhang",
+  "Penken Nordhangabfahrt": "Nordhang",
+  "Skiroute Talabfahrt Schwendau": "Schwendau valley route",
+  "Rastkogel Gspielkopfabfahrt": "Gspielkopf",
+  "Rastkogel Panoramaabfahrt": "Panorama",
+  "Hasenmuldenabfahrt": "Hasenmulden",
+  "Lanersteinabfahrt": "Lanerstein",
+  "Penkenabfahrt": "Penken",
+  "Katzenmoosabfahrt": "Katzenmoos",
+  "Neurautabfahrt": "Neuraut"
+ },
+ "itineraryMoguls": [],
+ "lifts": {
+  "Penkenbahn": [
+   "Penkenbahn",
+   ""
+  ],
+  "Horbergbahn": [
+   "Horbergbahn",
+   ""
+  ],
+  "Finkenberger Almbahn II": [
+   "Finkenberger Almbahn 2",
+   ""
+  ],
+  "Möslbahn I": [
+   "Möslbahn 1",
+   ""
+  ],
+  "Möslbahn II": [
+   "Möslbahn 2",
+   ""
+  ],
+  "6er Katzenmoos": [
+   "Katzenmoos",
+   ""
+  ],
+  "6er Knorren": [
+   "Knorren",
+   ""
+  ],
+  "6er Gerent": [
+   "Gerent",
+   ""
+  ],
+  "6er Unterbergalm": [
+   "Unterbergalm",
+   ""
+  ],
+  "6er Schneekar": [
+   "Schneekar",
+   ""
+  ],
+  "8er Tappenalmbahn": [
+   "Tappenalmbahn",
+   ""
+  ],
+  "4er Sunjet": [
+   "Sunjet",
+   ""
+  ],
+  "4er Lärchwald-Express": [
+   "Lärchwald-Express",
+   ""
+  ],
+  "4er Nordhang": [
+   "Nordhang",
+   ""
+  ],
+  "Penken-Express": [
+   "Penken-Express",
+   ""
+  ],
+  "Kombibahn Penken": [
+   "Kombibahn Penken",
+   ""
+  ],
+  "Hasenmuldenlift I": [
+   "Hasenmuldenlift 1",
+   ""
+  ],
+  "Hasenmuldenlift II": [
+   "Hasenmuldenlift 2",
+   ""
+  ],
+  "Mittertrettlift": [
+   "Mittertrettlift",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Penken terrace",
+   714330,
+   5228480
+  ],
+  [
+   "Horberg terrace",
+   712860,
+   5229230
+  ],
+  [
+   "Penkenjoch terrace",
+   712330,
+   5227790
+  ],
+  [
+   "Schneekar terrace",
+   711580,
+   5230130
+  ],
+  [
+   "Knorren terrace",
+   712690,
+   5228110
+  ]
+ ],
+ "places": [
+  [
+   "Mayrhofen",
+   716780,
+   5227250
+  ],
+  [
+   "Penken",
+   714300,
+   5228560
+  ],
+  [
+   "Penkenjoch",
+   712200,
+   5227800
+  ],
+  [
+   "Horberg",
+   712900,
+   5229290
+  ],
+  [
+   "Finkenberg",
+   712800,
+   5227000
+  ],
+  [
+   "Schneekar",
+   711500,
+   5230210
+  ],
+  [
+   "Schwendau",
+   716480,
+   5230300
+  ]
+ ],
+ "minrun": 300,
+ "drop": [
+  [
+   "harakiri",
+   "intermediate"
+  ]
+ ],
+ "hero": [
+  400,
+  650,
+  80,
+  3000,
+  2300,
+  -500,
+  50,
+  "afternoon"
+ ],
+ "snowvalley": 1
+}
