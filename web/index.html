@@ -14,12 +14,14 @@
 <div id="ui" data-state="load">
   <div id="loading"><div><h1>Ridgeborn</h1><p>Getting your gear on</p><div id="bar"><i></i></div></div></div>
 
+  <main id="pick" aria-label="Choose your mountain"><header><h2>Where do you want to ride?</h2><button type="button" data-act="world">3D map</button><button type="button" data-act="sheet" class="x" id="pickx">Close</button></header><ul id="hills"></ul></main>
+  <main id="hello" aria-label="Get ready"><div><button type="button" data-act="mountains" id="helloback">Other mountains</button><h2></h2><p>What do you want to ride on?</p><div id="hellogear"></div><button type="button" class="main" data-act="learn">Teach me to ride</button><button type="button" data-act="know">I know how to ride</button></div></main>
   <main id="home">
     <h1 class="vh">Ridgeborn. Ski and snowboard on real mountains</h1>
     <header><b class="brand">Ridgeborn</b><button type="button" id="hnet" data-act="riders"><i></i><span>Online</span></button><button type="button" data-act="mute" id="hsound">Sound on</button><button type="button" data-open="#about">About</button></header>
     <button type="button" class="arr" id="hprev" data-act="prev" aria-label="Previous mountain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button><button type="button" class="arr" id="hnext" data-act="next" aria-label="Next mountain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
-    <div id="dock"><p id="hwhere" aria-live="polite"></p><div id="hgear"></div><button type="button" class="main" id="hride" data-act="start">Ride</button><button type="button" id="hdaily" data-act="daily"></button></div>
-    <nav id="hnav"><button type="button" data-act="world">Mountains</button><button type="button" data-act="studio">Rider</button><button type="button" data-act="gearshop" id="hboard">Skis</button><button type="button" data-act="career">Progress</button></nav>
+    <div id="dock"><button type="button" id="hwhere" data-act="mountains"></button><div id="hgear"></div><button type="button" class="main" id="hride" data-act="start">Ride</button><button type="button" id="hlearn" data-act="learn">Learn to ride</button><button type="button" id="hdaily" data-act="daily"></button></div>
+    <nav id="hnav"><button type="button" data-act="mountains">Mountains</button><button type="button" data-act="studio">Rider</button><button type="button" data-act="gearshop" id="hboard">Skis</button><button type="button" data-act="career">Progress</button></nav>
   </main>
 
   <div id="labels" hidden></div>
@@ -50,13 +52,14 @@
   <div id="restui"><b id="stopname"></b><button type="button" class="main" data-act="use">Back on the snow</button></div>
   <button id="prompt" type="button" data-act="use" hidden><kbd>F</kbd><span></span></button>
   <div id="invite" role="status" hidden><p></p><button type="button" class="main" data-act="join">Join</button><button type="button" data-act="nojoin">Not now</button></div>
+  <div id="lesson" role="status" hidden><ol aria-hidden="true"></ol><b></b><span></span><button type="button">Skip</button></div>
   <div id="msg" role="status"><strong></strong><span></span></div>
   <div id="touch"><div id="pad"></div><div id="knob"><i></i></div><button type="button" data-hold="brake">Brake</button><button type="button" data-hold="mod">Grab</button><button type="button" data-hold="jump">Jump</button></div>
   <section id="card" aria-label="Run result" hidden></section>
 
   <section id="pause" role="dialog" aria-label="Paused" hidden><div>
     <h2>Paused</h2>
-    <div class="cta"><button type="button" class="main" data-act="resume">Keep riding</button><button type="button" data-act="reset">Restart</button><button type="button" data-act="map">Resort map</button></div>
+    <div class="cta"><button type="button" class="main" data-act="resume">Keep riding</button><button type="button" data-act="reset">Restart</button><button type="button" data-act="map">Resort map</button><button type="button" data-act="learn">Teach me again</button></div>
     <div id="pausebox"></div>
     <div class="tab"><table>
       <tr><th></th><th>Keyboard</th><th>Gamepad</th><th>Touch</th></tr>
