@@ -56,3 +56,7 @@ Seven resorts: Zermatt (swisstopo), Val Thorens, Les Arcs, Val d'Isère and Cour
 ## Online play
 - Other riders see: nickname, look, position, one of eight fixed phrases, race times. No free text is sent, so there is nothing to moderate except nicknames.
 - With your own server (`server/relay.mjs`) you are responsible for a privacy notice (IP addresses reach the server, best times and nicknames are stored) and for the rules on children's data (GDPR, COPPA). Get advice before a public launch.
+
+## Snow parks
+
+The areas and names of the snow parks are from OpenStreetMap (ODbL 1.0, attribution as above), read once through api.openstreetmap.org. The jumps, boxes and rails inside them are placed by our own rule (`tools/parks.py`), not surveyed: resorts rebuild their parks each winter. UNVERIFIED. A run that carries a car maker's name was left out.

@@ -30,12 +30,13 @@ static V3 norm(V3 a){float l=len(a);return l>1e-6f?a*(1/l):V3{0,1,0};}
 static V3 rot(V3 v,V3 k,float a){float c=cosf_(a),s=sinf_(a);return v*c+cross(k,v)*s+k*(dot(k,v)*(1-c));} // right-handed about k
 
 // ------------------------------------------------------------------ world
-static const int MAXG=8800000, MAXT=140000, HN=800, MAXF=24;
+static const int MAXG=8800000, MAXT=140000, HN=800, MAXF=200;
 static float  gH[MAXG]; static unsigned char gS[MAXG], gM[MAXG];
 static int NX,NZ; static float X0,Z0,ST; static float mogDX=0,mogDZ=-1;
 static float tr[MAXT*3]; static int nT; static int hHead[HN*HN], hNext[MAXT];
 static const int MAXW=90000, MAXWN=420000; static float wl[MAXW*4]; static int nW,nWN; static int wHead[HN*HN], wNext[MAXWN], wSeg[MAXWN];   // walls: x0 z0 x1 z1, solid from the ground up
-struct Feat{int kind;float x,z,dx,dz,len,h,w;}; static Feat ft[MAXF]; static int nF; // kind 0 kicker, 1 box, 2 rail
+struct Feat{int kind;float x,z,dx,dz,len,h,w;}; static Feat ft[MAXF]; static int nF; static unsigned char near_[1024]; // near_: 32 m squares (folded) that hold a jump, so most ground needs no search
+static inline int sq(int a,int b){return (a&31)*32+(b&31);} static inline int fl32(float v){int i=(int)(v/32.f);return v<0?i-1:i;} // kind 0 kicker, 1 box, 2 rail
 static float patch[260*260];
 
 static float baseH(float x,float z){               // uniform cubic B-spline: smooth curvature, no overshoot
@@ -51,7 +52,7 @@ static float vnoise(float x,float y){ float fx=floorf_(x),fy=floorf_(y);int i=(i
 static float mogulH(float x,float z){ float m=bil(gM,x,z); if(m<=0)return 0;
   float a=x*mogDX+z*mogDZ, b=x*-mogDZ+z*mogDX; a+=1.3f*(vnoise(x*.13f,z*.13f)-.5f); b+=1.3f*(vnoise(x*.13f+40,z*.13f)-.5f);
   float c=cosf_(2*PI*a/8.4f)*cosf_(2*PI*b/6.6f); return m*.62f*(.5f+.5f*c)*(.75f+.5f*vnoise(x*.2f,z*.2f+9)); }
-static float kickH(float x,float z){ float r=0; for(int i=0;i<nF;i++){const Feat&f=ft[i]; if(f.kind)continue; float dx=x-f.x,dz=z-f.z,t=dx*f.dx+dz*f.dz; if(t<-f.len||t>1)continue;
+static float kickH(float x,float z){ if(!near_[sq(fl32(x),fl32(z))])return 0; float r=0; for(int i=0;i<nF;i++){const Feat&f=ft[i]; if(f.kind)continue; float dx=x-f.x,dz=z-f.z,t=dx*f.dx+dz*f.dz; if(t<-f.len||t>1)continue;
     float s=absf(-dx*f.dz+dz*f.dx),e=1-smooth(f.w*.5f,f.w*.5f+.9f,s); if(e<=0)continue; float q=(t+f.len)/f.len; r=maxf(r,(t<=0?f.h*q*q:f.h*(1-smooth(0,.8f,t)))*e);} return r; }
 static float ground(float x,float z){return baseH(x,z)+mogulH(x,z)+kickH(x,z);}
 static float rolling(float x,float z){return baseH(x,z)+mogulH(x,z);}
@@ -294,8 +295,8 @@ EXPORT int set_walls(int n){ nW=n;nWN=0; for(int i=0;i<HN*HN;i++)wHead[i]=-1; fo
 // how far along the line a..b the first wall is (1 = nothing in the way): keeps the camera on this side of it
 EXPORT float wall_ray(float ax,float az,float bx,float bz){ float best=1,rx=bx-ax,rz=bz-az,l=sqrtf_(rx*rx+rz*rz); int m=(int)(l/4)+1; for(int q=0;q<=m;q++){ float t=q/(float)m; int cx=(int)floorf_((ax+rx*t-X0)/8),cz=(int)floorf_((az+rz*t-Z0)/8);
     for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++){int i=cx+a,j=cz+b; if(i<0||j<0||i>=HN||j>=HN)continue; for(int k=nW?wHead[j*HN+i]:-1;k>=0;k=wNext[k]){ const float*w=wl+wSeg[k]*4; float sx=w[2]-w[0],sz=w[3]-w[1],den=rx*sz-rz*sx; if(absf(den)<1e-7f)continue; float qx=w[0]-ax,qz=w[1]-az,u=(qx*sz-qz*sx)/den,v=(qx*rz-qz*rx)/den; if(u>0&&u<best&&v>=0&&v<=1)best=u; }}} return best; }
-EXPORT void clear_features(){nF=0;}
-EXPORT void add_feature(int kind,float x,float z,float dx,float dz,float l,float h,float w){if(nF<MAXF)ft[nF++]={kind,x,z,dx,dz,l,h,w};}
+EXPORT void clear_features(){nF=0;for(int i=0;i<1024;i++)near_[i]=0;}
+EXPORT void add_feature(int kind,float x,float z,float dx,float dz,float l,float h,float w){if(nF>=MAXF)return; ft[nF++]={kind,x,z,dx,dz,l,h,w}; if(kind)return; float r=l+w; int i0=fl32(x-r),i1=fl32(x+r),j0=fl32(z-r),j1=fl32(z+r); for(int i=i0;i<=i1;i++)for(int j=j0;j<=j1;j++)near_[sq(i,j)]=1;}
 EXPORT void configure(int g_,int goofy_,int assist_,int snow_){gear=g_;goofy=goofy_;assist=assist_;snowOv=snow_;}
 EXPORT void place(float x,float z,float dx,float dz,float v){ S=State{};S.p={x,0,z};S.yaw=atan2f_(dx,-dz);float h;V3 n;contact(x,z,S.yaw,h,n);S.leg=.9f;S.rest=.95f;S.p.y=h+.9f/n.y;V3 f,s;frameFromGround(n,f,s);S.v=f*v;S.grace=.5f;ev=0;publish(); }
 EXPORT void input(float steer,float tuck,float brake,float weight,int jump,int mod){I={clampf(steer,-1,1),clampf(tuck,0,1),clampf(brake,0,1),clampf(weight,-1,1),(float)jump,(float)mod};}

@@ -1,6 +1,6 @@
 // Piste signs with the real numbers and names, drawn from the resort data.
 import * as THREE from 'three'; import { airy } from './world.js'; import { Kit, paint } from './parts.js'; import { tag } from './resorts.js';
-export const HEX = { blue: '#1a5fc4', red: '#d0202b', black: '#16181b', yellow: '#f2b705', green: '#2b8a3e' };
+export const HEX = { blue: '#1a5fc4', red: '#d0202b', black: '#16181b', yellow: '#f2b705', green: '#2b8a3e', park: '#e8590c' };
 export function signs(scene, runs, ground, free) {
   const main = [...new Map(runs.map(r => [r.ref + r.name, r])).values()], cell = 128, cols = 4, rows = Math.ceil(main.length / cols), c = document.createElement('canvas'); c.width = 2048; c.height = rows * cell; const g = c.getContext('2d'); g.textBaseline = 'middle';
   main.forEach((r, i) => { const x = (i % cols) * 512, y = Math.floor(i / cols) * cell; g.fillStyle = '#f7f8f9'; g.fillRect(x, y, 512, cell); g.fillStyle = HEX[r.col]; g.beginPath(); g.arc(x + 64, y + 64, 50, 0, 7); g.fill(); g.textAlign = 'center'; g.fillStyle = r.col === 'yellow' ? '#16181b' : '#fff'; g.font = `700 ${tag(r).length > 2 ? 44 : 58}px Archivo, Arial, sans-serif`; g.fillText(tag(r), x + 64, y + 68); g.textAlign = 'left'; g.fillStyle = '#16181b'; let s = 50; do g.font = `700 ${s}px Archivo, Arial, sans-serif`; while (g.measureText(r.name).width > 360 && --s > 20); g.fillText(r.name, x + 130, y + 67); });

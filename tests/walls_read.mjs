@@ -1,11 +1,11 @@
 // A whole resort as the game loads it: snow, trees and the walls of the houses.
 import fs from 'fs'; import { core, png, ground } from './util.mjs'; const rgb = f => png(f).d;
 function column(b, at, n, w, delta) { const o = new Int32Array(n); for (let i = 0; i < n; i++) { let v = 0; for (let k = 0; k < w; k++) v |= b[at + k * n + i] << (8 * k); o[i] = v; } if (delta) for (let i = 0, p = 0; i < n; i++) { const v = o[i]; p += v & 1 ? -((v + 1) >>> 1) : v >>> 1; o[i] = p; } return o; }
-export function load(id, wood = false) {
+export function load(id, wood = false, park = false) {
 const dir = new URL(`../web/resorts/${id}/`, import.meta.url).pathname, M = JSON.parse(fs.readFileSync(dir + 'slope.json')), b = png(dir + 'snow.png'), n = M.near.nx * M.near.nz, G = ground(dir + 'ground.png', M.near), heights = new Float32Array(n), snow = new Uint8Array(n), moguls = new Uint8Array(n);
 for (let i = 0; i < n; i++) { heights[i] = G[i] * M.near.scale + M.near.base - M.y0; snow[i] = Math.round(b.d[i * 3] / 40); moguls[i] = b.d[i * 3 + 1]; }
 const list = f => JSON.parse(fs.readFileSync(dir + 'v.json'))[f] || JSON.parse(fs.readFileSync(dir + f)), J = list('v_bld.json'), q = rgb(dir + 'v_bld.png'), N = J.n, X = column(q, 0, N, 3, 1).map(v => v), Z = column(q, N * 3, N, 3, 1), K = column(q, N * 8, N, 1), W = [], seen = new Set(), x = i => J.x0 + X[i] / 8, z = i => J.z0 + Z[i] / 8, B = M.near, inn = (u, v) => u > B.x0 + 60 && v > B.z0 + 60 && u < B.x0 + B.nx * 2 - 60 && v < B.z0 + B.nz * 2 - 60;
 for (let i = 0; i < N; i += 3) { if (K[i] >> 6) continue; let p = 0, r = 0, d = 0; for (let e = 0; e < 3; e++) { const s = i + e, t = i + (e + 1) % 3, l = Math.hypot(x(s) - x(t), z(s) - z(t)); if (l > d) { d = l; p = s; r = t; } } if (d < .12 || !inn(x(p), z(p)) || !inn(x(r), z(r))) continue; const k = [x(p) + ',' + z(p), x(r) + ',' + z(r)].sort().join('|'); if (seen.has(k)) continue; seen.add(k); W.push(x(p), z(p), x(r), z(r)); }
   const trees = []; if (wood) { const T = list('v_trees.json'), t = rgb(dir + 'v_trees.png'), c = T.n, tx = column(t, 0, c, 2), tz = column(t, c * 2, c, 2), th = column(t, c * 6, c, 1); for (let i = 0; i < c; i++) { const u = T.x0 + tx[i] / 4, v = T.z0 + tz[i] / 4; if (u > B.x0 + 4 && v > B.z0 + 4 && u < B.x0 + B.nx * 2 - 6 && v < B.z0 + B.nz * 2 - 6) trees.push([u, v, th[i] / 5]); } }
-  core.world({ ...M.near, heights, snow, moguls, mogulDir: M.mogulDir, trees, walls: W, features: [] }); return { M, W, trees };
+  core.world({ ...M.near, heights, snow, moguls, mogulDir: M.mogulDir, trees, walls: W, features: park ? M.features : [] }); return { M, W, trees };
 }

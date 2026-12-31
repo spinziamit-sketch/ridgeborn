@@ -1,0 +1,15 @@
+// Three things to try, always. A finished one makes room for the next, a little harder.
+const KIND = { // text for a target, targets from easy to hard, and whether progress adds up or only the best try counts
+  runs: [v => `Finish ${v === 1 ? 'a run' : `${v} runs`}`, [1, 2, 3, 5, 8, 12]], lifts: [v => `Ride ${v === 1 ? 'a lift' : `${v} lifts`}`, [1, 2, 3, 4, 6]], speed: [v => `Reach ${v} km/h`, [35, 50, 60, 70, 80, 90, 100], 1], drop: [v => `Descend ${v.toLocaleString('en')} m`, [500, 1000, 2000, 3500, 6000, 9000]],
+  clean: [v => `Finish ${v === 1 ? 'a run' : `${v} runs`} without a fall`, [1, 2, 3, 5]], air: [v => `Stay in the air for ${v} s`, [.8, 1.2, 1.6, 2, 2.5], 1], grind: [v => `Slide ${v === 1 ? 'a box or a rail' : `${v} boxes or rails`}`, [1, 3, 6, 10, 15]], park: [v => `Ride ${v === 1 ? 'a snow park' : `${v} snow parks`} to the end`, [1, 2, 3, 4]],
+  tricks: [v => `Score ${v} trick points in one run`, [100, 250, 500, 900, 1500], 1], fresh: [v => `Finish ${v === 1 ? 'a run' : `${v} runs`} you have not done before`, [1, 2, 4, 6]], avg: [v => `Average ${v} km/h over a run`, [25, 32, 40, 48, 55], 1], swap: [v => `Finish ${v === 1 ? 'a run' : `${v} runs`} on a snowboard`, [1, 2, 4, 6]], black: [v => `Finish ${v === 1 ? 'a red or black run' : `${v} red or black runs`}`, [1, 2, 4, 7]] };
+const ORDER = ['runs', 'speed', 'lifts', 'drop', 'clean', 'park', 'air', 'fresh', 'grind', 'avg', 'black', 'tricks', 'swap'], text = m => KIND[m.k][0](m.v);
+export class Missions {
+  constructor(cfg, say) { this.cfg = cfg; this.say = say; const s = cfg.mis; if (!s || !Array.isArray(s.a)) cfg.mis = { n: 0, i: 0, a: [] }; cfg.mis.a = cfg.mis.a.filter(m => m && KIND[m.k] && m.v > 0).slice(0, 3); this.fill(); }
+  fill() { const s = this.cfg.mis; while (s.a.length < 3) { const k = ORDER[s.i % ORDER.length], T = KIND[k][1], v = T[Math.min(T.length - 1, Math.floor(s.i / ORDER.length))]; s.i++; if (!s.a.some(m => m.k === k)) s.a.push({ k, v, p: 0 }); } }
+  note(k, x = 1) { const s = this.cfg.mis, m = s.a.find(m => m.k === k); if (!m || !(x > 0)) return false; m.p = KIND[k][2] ? Math.max(m.p, x) : m.p + x; if (m.p + 1e-6 < m.v) return false; s.a.splice(s.a.indexOf(m), 1); s.n++; this.fill(); this.say(text(m), s.n); return true; }
+  // everything a finished run can count towards
+  finish(r, e, fresh, gear) { this.note('runs'); if (!e.falls) this.note('clean'); if (fresh) this.note('fresh'); if (r.col === 'park') this.note('park'); if (gear === 'board') this.note('swap'); if (r.col === 'black' || r.col === 'red') this.note('black'); this.note('avg', e.avg * 3.6); this.note('tricks', e.pts); }
+  list() { return this.cfg.mis.a.map(m => { const one = KIND[m.k][2], f = Math.min(1, m.p / m.v), n = x => m.v < 10 && one ? x.toFixed(1) : Math.floor(x).toLocaleString('en'); return { text: text(m), f, at: m.v === 1 ? '' : `${one ? 'Best ' : ''}${n(m.p)} of ${n(m.v)}` }; }); }
+  html() { return `<ul class="mis">${this.list().map(m => `<li><b>${m.text}</b><i style="--f:${m.f.toFixed(3)}"></i><span>${m.at || 'Not yet'}</span></li>`).join('')}</ul>`; }
+}
