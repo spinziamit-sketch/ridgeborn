@@ -7,6 +7,8 @@ services:
     buildCommand: "true"  # nothing to build
     startCommand: node server/relay.mjs
     healthCheckPath: /version
+    envVars:
+      - { key: STATS_KEY, generateValue: true } # the owner's page of totals: /stats?key=...
     autoDeployTrigger: checksPass
     # disk: { name: times, mountPath: /var/times, sizeGB: 1 }
-    # envVars: [{ key: TIMES, value: /var/times/times.json }]
+    # and under envVars: { key: TIMES, value: /var/times/times.json } and { key: STATS, value: /var/times/stats.json }

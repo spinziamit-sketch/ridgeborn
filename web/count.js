@@ -1,0 +1,6 @@
+// How the game is doing, on its own site only: a visit, minutes on a mountain, frames a second, and errors. No name, no number that stands for a person.
+const on = () => !!window.RIDGEBORN_VERSION, send = o => { try { navigator.sendBeacon('seen', JSON.stringify(o)); } catch { } }; let sent = 0;
+export function oops(e) { const m = String(e?.stack || e?.message || e || '?').replace(/https?:\/\/[^/\s]+/g, '').slice(0, 300); if (on() && sent++ < 5) send({ k: 'oops', m }); }
+export function count({ cfg, save, phone, fresh, where, fps, runs }) { if (!on()) return; const d = new Date().toISOString().slice(0, 10); send({ k: 'in', n: fresh ? 1 : 0, d: cfg.day === d ? 0 : 1, p: phone ? 1 : 0 }); cfg.day = d; if (!fresh) save(); let t = Date.now(), r0 = 0, shown = !document.hidden;
+  const beat = () => { const now = Date.now(), s = Math.min(75, Math.round((now - t) / 1000)); t = now; const r = runs(); if (shown && s > 0) send({ k: 'on', s, r: where(), f: Math.round(fps()), n: Math.max(0, r - r0), p: phone ? 1 : 0 }); r0 = r; }; setInterval(beat, 60000); document.addEventListener('visibilitychange', () => { beat(); shown = !document.hidden; }); }
+addEventListener('error', e => oops(e.error || e.message)); addEventListener('unhandledrejection', e => oops(e.reason));

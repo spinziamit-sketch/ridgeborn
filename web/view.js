@@ -1,6 +1,6 @@
 // Everything beyond the slope: the real mountains, forests and houses of the valley, measured, not modelled by hand.
 import * as THREE from 'three';
-import { squares } from './parts.js'; import { AIR, air, NOISE } from './air.js';
+import { tiles } from './lod.js'; import { squares } from './parts.js'; import { AIR, air, NOISE } from './air.js';
 import { file, shared, resort } from './resorts.js';
 const url = u => /^tree_/.test(u) ? shared(u) : file(u);
 async function pixels(u) { const m = await createImageBitmap(await (await fetch(url(u))).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }), c = new OffscreenCanvas(m.width, m.height), g = c.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' }); g.drawImage(m, 0, 0); const d = g.getImageData(0, 0, m.width, m.height).data, n = m.width * m.height, o = new Uint8Array(n * 3); m.close(); for (let i = 0, a = 0, b = 0; i < n; i++, a += 4, b += 3) { o[b] = d[a]; o[b + 1] = d[a + 1]; o[b + 2] = d[a + 2]; } return o; }
@@ -61,7 +61,7 @@ export class View {
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }` });
-      const o = new THREE.Mesh(G, m); o.frustumCulled = false; this.scene.add(o); return o; };
+      const o = new THREE.Group(); for (const t of tiles(G, kind === 'FAR' ? 2600 : 9000)) o.add(new THREE.Mesh(t, m)); this.scene.add(o); return o; };
     this.far = mk(V.far, 'FAR', V.farC, V.farN, F.far); this.out = mk(V.out, 'OUT', V.outC, V.outN, V.out);
   }
   houses(ground) {

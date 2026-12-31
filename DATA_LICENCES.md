@@ -21,6 +21,7 @@ Checked 30 Dec 2026 through web search summaries plus live requests where noted.
 | MakeHuman base mesh and clothing assets | Rider bodies and faces | CC0, commercial use allowed | None (credited anyway) | Used, heavily reworked |
 | [Poly Haven](https://polyhaven.com/license) | Snow and rock textures | CC0, commercial use allowed | None (credited anyway) | Used in the prototype |
 | [three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE) r187 | Browser 3D library | MIT, commercial use allowed | Keep the licence text | Bundled, licence file in `ski/web/lib/` |
+| [meshoptimizer](https://github.com/zeux/meshoptimizer) 0.22 (simplifier only) | Makes lighter versions of dense meshes | MIT, commercial use allowed | Keep the licence text | Bundled, `web/lib/meshoptimizer-LICENSE.txt` |
 | Archivo typeface | Interface text | SIL Open Font License 1.1, commercial use allowed (licence file read) | Keep the licence | Bundled, `web/data/archivo-LICENSE.txt` |
 | [Natural Earth](https://www.naturalearthdata.com/) via npm `world-atlas` (ISC) | Country outlines on the globe and on the map of Europe | Public domain | None required, credited anyway | Used |
 

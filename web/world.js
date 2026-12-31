@@ -1,6 +1,6 @@
 // Everything you can see that is not the rider: terrain, snow, trees, buildings, park features, sky.
 import * as THREE from 'three';
-import { air, AIR, NOISE } from './air.js'; import { View } from './view.js'; import { Forest } from './trees.js'; import { file, shared } from './resorts.js'; export { air };
+import { air, AIR, NOISE } from './air.js'; import { View } from './view.js'; import { Forest } from './trees.js'; import { tiles } from './lod.js'; import { unpack } from './ground.js'; import { file, shared } from './resorts.js'; export { air };
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const loadImg = async u => { const i = new Image(); i.src = u; await i.decode(); return i; };
 async function pixels(u) { // exact bytes: no colour management
@@ -8,10 +8,11 @@ async function pixels(u) { // exact bytes: no colour management
   const c = new OffscreenCanvas(m.width, m.height), g = c.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' }); g.drawImage(m, 0, 0);
   return { w: m.width, h: m.height, d: g.getImageData(0, 0, m.width, m.height).data };
 }
+async function grey(u, nx, nz) { const m = await createImageBitmap(await (await fetch(u)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }), c = new OffscreenCanvas(nx, nz), g = c.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' }), half = y => { g.drawImage(m, 0, y); const d = g.getImageData(0, 0, nx, nz).data, o = new Uint8Array(nx * nz); for (let i = 0; i < o.length; i++) o[i] = d[i * 4]; return o; }, r = [half(0), half(-nz)]; m.close(); return r; } // low bytes on top, high bytes below
 export async function loadData(tick, early) {
-  const M = fetch(file('slope.json')).then(r => r.json()).then(r => (tick(), early?.(r), r)), near = pixels(file('near.png')).then(r => (tick(), r)), snow = pixels(file('snow.png')).then(r => (tick(), r)), J = await M;
-  const a = (await near).d, b = (await snow).d, N = J.near.nx * J.near.nz, heights = new Float32Array(N), type = new Uint8Array(N), moguls = new Uint8Array(N), groom = new Uint8Array(N);
-  for (let i = 0, k = 0; i < N; i++, k += 4) { heights[i] = (a[k] * 65536 + a[k + 1] * 256 + a[k + 2]) * J.near.scale + J.near.base - J.y0; type[i] = Math.round(b[k] / 40); moguls[i] = b[k + 1]; groom[i] = b[k + 2]; }
+  const M = fetch(file('slope.json')).then(r => r.json()).then(r => (tick(), early?.(r), r)), near = M.then(J => grey(file('ground.png'), J.near.nx, J.near.nz)).then(r => (tick(), r)), snow = pixels(file('snow.png')).then(r => (tick(), r)), J = await M;
+  const a = await near, b = (await snow).d, N = J.near.nx * J.near.nz, heights = new Float32Array(N), type = new Uint8Array(N), G = unpack(J.near, i => a[0][i], i => a[1][i]), moguls = new Uint8Array(N), groom = new Uint8Array(N);
+  for (let i = 0, k = 0; i < N; i++, k += 4) { heights[i] = G[i] * J.near.scale + J.near.base - J.y0; type[i] = Math.round(b[k] / 40); moguls[i] = b[k + 1]; groom[i] = b[k + 2]; }
   return { M: J, heights, type, moguls, groom };
 }
 
@@ -106,13 +107,13 @@ export class World {
   ground() {
     const b = this.box, D = this.D; this.rings = this.q.rings.map(([step, n, snap]) => new Ring(this, step, n, snap));
     // rest of the slope: 8 m grid, sampled from the same core
-    const st = this.q.base, nx = Math.floor((b.x1 - b.x0) / st) + 1, nz = Math.floor((b.z1 - b.z0) / st) + 1, h = new Float32Array(nx * nz); for (let j = 0; j < nz; j += 40) { const m = Math.min(40, nz - j); h.set(this.core.patch(b.x0, b.z0 + j * st, st, nx, m), j * nx); } this.base = this.gridMesh(nx, nz, (i, j) => [b.x0 + i * st, h[j * nx + i], b.z0 + j * st], () => 1, this.snowMaterial('NEAR')); this.base.receiveShadow = true;
+    const st = this.q.base, nx = Math.floor((b.x1 - b.x0) / st) + 1, nz = Math.floor((b.z1 - b.z0) / st) + 1, h = new Float32Array(nx * nz); for (let j = 0; j < nz; j += 40) { const m = Math.min(40, nz - j); h.set(this.core.patch(b.x0, b.z0 + j * st, st, nx, m), j * nx); } this.base = this.gridMesh(nx, nz, (i, j) => [b.x0 + i * st, h[j * nx + i], b.z0 + j * st], () => 1, this.snowMaterial('NEAR')); 
   }
   gridMesh(nx, nz, at, vis, mat) {
     void vis; const n = nx * nz, P = new Float32Array(n * 3), N = new Float32Array(n * 3), I = new Uint32Array((nx - 1) * (nz - 1) * 6); for (let j = 0, k = 0; j < nz; j++) for (let i = 0; i < nx; i++, k += 3) P.set(at(i, j), k);
     const st = P[3] - P[0], H = (i, j) => P[(Math.min(nz - 1, Math.max(0, j)) * nx + Math.min(nx - 1, Math.max(0, i))) * 3 + 1]; for (let j = 0, k = 0; j < nz; j++) for (let i = 0; i < nx; i++, k += 3) { const x = -(H(i + 1, j) - H(i - 1, j)) / (2 * st), z = -(H(i, j + 1) - H(i, j - 1)) / (2 * st), q = Math.hypot(x, 1, z); N[k] = x / q; N[k + 1] = 1 / q; N[k + 2] = z / q; }
     for (let j = 0, k = 0; j < nz - 1; j++) for (let i = 0; i < nx - 1; i++, k += 6) { const a = j * nx + i; I.set([a, a + nx, a + 1, a + 1, a + nx, a + nx + 1], k); }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); const m = new THREE.Mesh(g, mat); m.frustumCulled = false; this.scene.add(m); return m;
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setIndex(new THREE.BufferAttribute(I, 1)); const G = new THREE.Group(); G.material = mat; for (const t of tiles(g, 900)) { const m = new THREE.Mesh(t, mat); m.receiveShadow = true; G.add(m); } this.scene.add(G); return G;
   }
 
   trees() { this.forest = new Forest(this.scene, this.view.V, this.view.trees, this.q); }
@@ -127,9 +128,9 @@ export class World {
       if (f.kind === 'rail') { add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, .05, 12), steel); for (const i of [3, 8, 13]) { const p = pts[i], m = add(new THREE.CylinderGeometry(.03, .03, 1.2, 8), dark); m.position.set(p.x, p.y - .62, p.z); } }
       else { const P = [], I = []; pts.forEach((p, i) => { for (const [s, y] of [[-1, -.9], [-1, 0], [1, 0], [1, -.9]]) { const q = p.clone().addScaledVector(side, s * f.w / 2); P.push(q.x, q.y + y, q.z); } if (i) { const a = (i - 1) * 4, b = i * 4; for (let k = 0; k < 3; k++) I.push(a + k, a + k + 1, b + k, b + k, a + k + 1, b + k + 1); } }); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); const h = g.toNonIndexed(); h.computeVertexNormals(); deck.side = THREE.DoubleSide; add(h, deck); for (const s of [-1, 1]) add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => p.clone().addScaledVector(side, s * f.w / 2))), 30, .03, 8), steel); } }
     // piste markers: Swiss runs are marked on both edges; run 8 is black, run 7 blue
-    const pole = new THREE.CylinderGeometry(.022, .022, 2, 8), n = [], mat = airy(new THREE.MeshLambertMaterial({ color: 0xffffff })), mk = c => airy(new THREE.MeshLambertMaterial({ color: c })); const by = { green: [], blue: [], red: [], black: [], yellow: [] }, B = this.D.M.near, G = this.D.groom, dg = (x, z) => G[Math.round((z - B.z0) / 2) * B.nx + Math.round((x - B.x0) / 2)] || 0;
+    const pole = new THREE.CylinderGeometry(.022, .022, 2, 5, 1, true), n = [], mat = airy(new THREE.MeshLambertMaterial({ color: 0xffffff })), mk = c => airy(new THREE.MeshLambertMaterial({ color: c })); const by = { green: [], blue: [], red: [], black: [], yellow: [] }, B = this.D.M.near, G = this.D.groom, dg = (x, z) => G[Math.round((z - B.z0) / 2) * B.nx + Math.round((x - B.x0) / 2)] || 0;
     for (const r of this.D.M.runs) for (let i = 2; i < r.line.length - 1; i += 5) for (const s of [-1, 1]) { const [x, z] = r.line[i], [x2, z2] = r.line[i + 1], l = Math.hypot(x2 - x, z2 - z), w = s * (r.w + 2.5), X = x - (z2 - z) / l * w, Z = z + (x2 - x) / l * w; if (r.col !== 'yellow' && dg(X, Z) > 200) continue; if (r.col === 'yellow' && s < 0) continue; by[r.col].push([X, Z, s]); }
-    for (const [k, c] of [['green', 0x2b8a3e], ['blue', 0x1a5fc4], ['red', 0xc8202a], ['black', 0x15171a], ['yellow', 0xf2b705]]) for (const [g, m, y] of [[pole, mk(c), .9], [new THREE.CylinderGeometry(.027, .027, .35, 8), mk(0xf26a1b), 1.72]]) { const P = by[k]; if (!P.length) continue; const M = new THREE.InstancedMesh(g, m, P.length), t = new THREE.Matrix4(); P.forEach(([x, z, s], i) => { if (y > 1 && s < 0) t.makeScale(0, 0, 0); else t.makeTranslation(x, this.y(x, z) + y, z); M.setMatrixAt(i, t); }); M.castShadow = true; M.frustumCulled = false; this.scene.add(M); } void n; void mat;
+    for (const [k, c] of [['green', 0x2b8a3e], ['blue', 0x1a5fc4], ['red', 0xc8202a], ['black', 0x15171a], ['yellow', 0xf2b705]]) for (const [g, m, y] of [[pole, mk(c), .9], [new THREE.CylinderGeometry(.027, .027, .35, 5, 1, true), mk(0xf26a1b), 1.72]]) { const P = by[k]; if (!P.length) continue; const M = new THREE.InstancedMesh(g, m, P.length), t = new THREE.Matrix4(); P.forEach(([x, z, s], i) => { if (y > 1 && s < 0) t.makeScale(0, 0, 0); else t.makeTranslation(x, this.y(x, z) + y, z); M.setMatrixAt(i, t); }); M.castShadow = true; M.frustumCulled = false; this.scene.add(M); } void n; void mat;
   }
   update(p, cam) { let hole = null; for (const r of this.rings) { r.follow(p.x, p.z); if (hole) r.mesh.material.userData.u.hole.value.copy(hole); hole = r.box; } this.base.material.userData.u.hole.value.copy(hole); this.forest.update(p); this.sun.target.position.copy(p); this.sun.position.copy(p).addScaledVector(air.sunDir.value, 340); void cam; }
 }

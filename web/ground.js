@@ -1,0 +1,2 @@
+// The heights of the slope in whole centimetres, from what tools/ground.py packed: each one is the plane through its three neighbours plus a small difference.
+export function unpack({ nx, nz, first }, lo, hi) { const H = new Int32Array(nx * nz); for (let j = 0, k = 0; j < nz; j++) for (let i = 0; i < nx; i++, k++) { const z = lo(k) | hi(k) << 8, e = z & 1 ? -((z + 1) >> 1) : z >> 1; H[k] = e + (i && j ? H[k - 1] + H[k - nx] - H[k - nx - 1] : i ? H[k - 1] : j ? H[k - nx] : first); } return H; }
