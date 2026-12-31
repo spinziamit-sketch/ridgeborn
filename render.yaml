@@ -1,0 +1,12 @@
+# The website: Render reads this file from GitHub, and puts every change online by itself once the checks have passed.
+services:
+  - type: web
+    name: ridgeborn
+    runtime: node
+    plan: free            # sleeps after 15 quiet minutes and forgets the table of best times. A paid plan stays awake and can keep a disk:
+    buildCommand: "true"  # nothing to build
+    startCommand: node server/relay.mjs
+    healthCheckPath: /version
+    autoDeployTrigger: checksPass
+    # disk: { name: times, mountPath: /var/times, sizeGB: 1 }
+    # envVars: [{ key: TIMES, value: /var/times/times.json }]

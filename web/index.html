@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ridgeborn</title>
+<meta name="claude:search" content="Ridgeborn: a 3D ski and snowboard simulator on real mountains. Pick a resort on a relief map of Europe (Val Thorens, Courchevel, Val d'Isère and Les Arcs in France, Zermatt in Switzerland, Ischgl and Mayrhofen in Austria), build a rider, a board and skis, then ride real runs, take the lifts, race other riders online, win medals and stop at mountain terraces. Measured terrain at 1:1, deep physics. A winter sports game for keyboard, gamepad or touch.">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script type="importmap">{"imports":{"three":"./lib/three.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="3D view of the resort"></canvas>
+<div id="ui" data-state="load">
+  <div id="loading"><div><h1>Ridgeborn</h1><p>Getting your gear on</p><div id="bar"><i></i></div></div></div>
+
+  <main id="home">
+    <h1 class="vh">Ridgeborn. Ski and snowboard on real mountains</h1>
+    <header><b class="brand">Ridgeborn</b><button type="button" id="hnet" data-act="riders"><i></i><span>Online</span></button><button type="button" data-act="mute" id="hsound">Sound on</button><button type="button" data-open="#about">About</button></header>
+    <button type="button" class="arr" id="hprev" data-act="prev" aria-label="Previous mountain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button><button type="button" class="arr" id="hnext" data-act="next" aria-label="Next mountain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+    <div id="dock"><p id="hwhere" aria-live="polite"></p><div id="hgear"></div><button type="button" class="main" id="hride" data-act="start">Ride</button><button type="button" id="hdaily" data-act="daily"></button></div>
+    <nav id="hnav"><button type="button" data-act="world">Mountains</button><button type="button" data-act="studio">Rider</button><button type="button" data-act="gearshop" id="hboard">Skis</button><button type="button" data-act="career">Progress</button></nav>
+  </main>
+
+  <div id="labels" hidden></div>
+  <div id="names" aria-hidden="true"></div>
+  <aside id="panel">
+    <button id="grab" type="button" aria-label="Expand or shrink the panel"></button>
+    <header><button type="button" id="rhome" data-act="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 12 4l9 8M6 10v10h12V10"/></svg></button><button type="button" id="rbtn" data-act="world"><b id="rname"></b><span id="rarea"></span></button><button type="button" id="back" data-act="map" hidden>Back to riding</button></header>
+    <nav role="tablist"><button type="button" role="tab" data-tab="runs">Runs</button><button type="button" role="tab" data-tab="lifts">Lifts</button><button type="button" role="tab" data-tab="riders">Riders</button><button type="button" role="tab" data-tab="setup">Setup</button><button type="button" role="tab" data-tab="day">Day</button></nav>
+    <div id="body"></div>
+    <div id="foot"></div>
+  </aside>
+  <aside id="studio" class="sheet"><header><h2>Workshop</h2><button type="button" data-act="sheet" class="x">Close</button></header><nav id="shoptabs" role="tablist"></nav><div class="in"></div><div class="cta"><button type="button" class="main" data-act="sheet">Done</button><button type="button" data-look="any">Surprise me</button></div></aside>
+  <aside id="career" class="sheet"><header><h2 id="ctitle">Progress</h2><button type="button" data-act="sheet" class="x">Close</button></header><div class="in" id="cbody"></div></aside>
+  <section id="world" aria-label="Pick your mountain"><header id="wtop"><h2>Pick your mountain</h2><button type="button" data-act="sheet" class="x">Close</button></header><div id="wbot"><div id="spot" hidden></div><div id="lands" role="group" aria-label="Fly to"></div></div></section>
+  <div id="pins"></div>
+  <div id="mapctl"><button type="button" data-map="in" aria-label="Zoom in">+</button><button type="button" data-map="out" aria-label="Zoom out">−</button><button type="button" data-map="left" aria-label="Turn left">↺</button><button type="button" data-map="right" aria-label="Turn right">↻</button><button type="button" data-map="home">Whole area</button><button type="button" data-act="studio">Rider and gear</button><button type="button" data-open="#about">About</button></div>
+
+  <div id="hud">
+    <div id="where"><div id="sign" hidden></div><div id="off">Off piste</div><span id="alt"></span></div>
+    <div id="time"></div>
+    <nav><button type="button" data-act="say" id="hsay" hidden>Say</button><button type="button" data-act="map">Map</button><button type="button" data-act="camera">Camera</button><button type="button" data-act="menu">Pause</button></nav>
+    <ol id="race" aria-label="Race" hidden></ol><div id="sayings" role="menu" hidden></div>
+    <div id="spd"><b>0</b><span>km/h</span><small id="snow"></small></div>
+    <svg id="mini" viewBox="0 0 220 46" aria-hidden="true" hidden></svg>
+    <div id="bal" aria-hidden="true"><i></i></div>
+  </div>
+  <div id="liftui"><div><b id="lname"></b><span id="linfo"></span><div id="ltrack"><i id="lbar"></i></div></div><button type="button" id="lfast" data-act="fast" aria-pressed="false">Speed up</button><button type="button" id="lskip" data-act="use">Skip to the top</button><button type="button" data-act="camera">Camera</button></div>
+  <div id="restui"><b id="stopname"></b><button type="button" class="main" data-act="use">Back on the snow</button></div>
+  <button id="prompt" type="button" data-act="use" hidden><kbd>F</kbd><span></span></button>
+  <div id="invite" role="status" hidden><p></p><button type="button" class="main" data-act="join">Join</button><button type="button" data-act="nojoin">Not now</button></div>
+  <div id="msg" role="status"><strong></strong><span></span></div>
+  <div id="touch"><div id="pad"></div><div id="knob"><i></i></div><button type="button" data-hold="brake">Brake</button><button type="button" data-hold="mod">Grab</button><button type="button" data-hold="jump">Jump</button></div>
+  <section id="card" aria-label="Run result" hidden></section>
+
+  <section id="pause" role="dialog" aria-label="Paused" hidden><div>
+    <h2>Paused</h2>
+    <div class="cta"><button type="button" class="main" data-act="resume">Keep riding</button><button type="button" data-act="reset">Restart</button><button type="button" data-act="map">Resort map</button></div>
+    <div id="pausebox"></div>
+    <div class="tab"><table>
+      <tr><th></th><th>Keyboard</th><th>Gamepad</th><th>Touch</th></tr>
+      <tr><td>Turn, spin in the air</td><td>← →</td><td>Left stick</td><td>Drag left side</td></tr>
+      <tr><td>Tuck or push, front flip</td><td>↑</td><td>RT</td><td>Drag up</td></tr>
+      <tr><td>Brake, backflip</td><td>↓</td><td>LT</td><td>Brake</td></tr>
+      <tr><td>Jump: hold, let go</td><td>Space</td><td>A</td><td>Jump</td></tr>
+      <tr><td>Grab, butter on snow</td><td>Shift</td><td>X</td><td>Grab</td></tr>
+      <tr><td>Board a lift, take a break</td><td>F</td><td>D-pad up</td><td>Button</td></tr>
+      <tr><td>Say something online</td><td>T</td><td></td><td>Say</td></tr>
+      <tr><td>Map, camera, restart</td><td>M, C, R</td><td>View, Y, D-pad down</td><td>Buttons</td></tr>
+    </table></div></div></section>
+
+  <section id="about" role="dialog" aria-label="About this place" hidden><div>
+    <h2>What is real here</h2>
+    <p>The mountains are measured, at 1:1. Runs, their names and colours, lift lines and pylons come from OpenStreetMap. Trees and buildings stand where laser scans found them. The snow cover on the peaks follows satellite images from February and March 2026.</p>
+    <p>Estimated: how wide each run is, the snow on it, lift speeds and cabins, the look of building walls, the terraces. The other riders are invented. Nothing here shows live conditions, and it is not a map for real navigation.</p>
+    <p>Online, the other riders on your mountain see your nickname, your rider and where you ride, and nothing else. You can switch it off under Riders.</p>
+    <p>Independent project. Not affiliated with or endorsed by any resort, lift company or restaurant.</p>
+    <p class="src">Zermatt: terrain, imagery, surface model and buildings, Source: Federal Office of Topography swisstopo. Val Thorens, Les Arcs, Val d'Isère and Courchevel: terrain, surface model, imagery, forest and buildings, © IGN (LiDAR HD, RGE ALTI, BD ORTHO, BD TOPO), Licence Ouverte / Etalab 2.0. Ischgl and Mayrhofen: terrain and surface model © BEV, imagery from the data source basemap.at, both CC BY 4.0 and changed for the game; ground over the Swiss border, swisstopo; house outlines © OpenStreetMap contributors, Overture Maps and Microsoft (ODbL). Runs, lifts and places: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), partly via OpenSkiMap. Contains modified Copernicus Sentinel data 2025 and 2026. Distant terrain and the map of Europe: produced using Copernicus WorldDEM © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. The snow on the map of Europe is drawn by altitude. Tree scans and textures: Poly Haven (CC0). Body shapes: MakeHuman (CC0). Outlines: Natural Earth (public domain). Typeface: Archivo (OFL). 3D engine: three.js (MIT).</p>
+    <div class="cta"><button type="button" class="main" data-open="#about">Close</button></div></div></section>
+  <div id="fade"><b></b><span></span></div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

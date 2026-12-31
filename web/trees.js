@@ -1,0 +1,30 @@
+// Forest: scanned firs, pines and winter larches, photographed from 8 sides, relit here. Every tree stands where one was measured.
+import * as THREE from 'three'; import { air, AIR } from './air.js';
+const FR = [.97, .94, .78, .97]; // how much of its picture each kind fills
+export class Forest {
+  constructor(scene, V, list, q) { this.list = list; this.q = q; const n = list.n;
+    const kind = this.kind = new Uint8Array(n), rnd = this.rnd = new Float32Array(n), cells = new Map(); for (let i = 0; i < n; i++) { const r = Math.abs(Math.sin(i * 12.9898 + list.x[i]) * 43758.5453) % 1, h = list.h[i]; kind[i] = h < 6.5 ? (r < .45 ? 2 : r < .7 ? 1 : 3) : r < .36 ? 3 : r < .72 ? 1 : 0; rnd[i] = (r * 37.7) % 1; if (q.thin && i % q.thin && (list.x[i] + 600) ** 2 + list.z[i] ** 2 > 2.2e6) continue; const c = Math.floor(list.x[i] / 300) + ',' + Math.floor(list.z[i] / 300); if (!cells.has(c)) cells.set(c, []); cells.get(c).push(i); }
+    const P = new THREE.PlaneGeometry(1, 1); P.translate(0, .5, 0); this.plane = P; const uni = { ...air, tC: { value: V.treeC }, tN: { value: V.treeN } };
+    const vert = (shadow) => /* glsl */`attribute vec4 iP; attribute vec2 iK; varying vec2 vA,vB; varying vec3 vW,vR,vD; varying float vM,vT,vS,vK; ${AIR}
+      void main(){ vec3 c=iP.xyz; vec2 e=${shadow ? 'normalize(sunDir.xz)' : 'normalize(cameraPosition.xz-c.xz+vec2(1e-4))'}; float fr=iK.x<.5?.97:iK.x<1.5?.94:iK.x<2.5?.78:.97, H=iP.w/fr; vec3 r=vec3(e.y,0.,-e.x);
+        float a=(atan(e.x,e.y)-iK.y*6.2832)*1.27324; a=mod(a+16.,8.); float k=floor(a),f=a-k; vec2 u=vec2(position.x+.5,1.-position.y); u.x=clamp(u.x,.004,.996);
+        vA=vec2((mod(k,8.)+u.x)/8.,(iK.x+u.y*.996+.002)/4.); vB=vec2((mod(k+1.,8.)+u.x)/8.,vA.y); vM=smoothstep(.36,.64,f); vR=r; vD=vec3(e.x,0.,e.y); vT=iK.y; vK=iK.x;
+        vec3 w=c+r*position.x*H*.5+vec3(0.,position.y*H-.35,0.); vW=w; vS=mix(.25,1.,sunAt(c.xz))*mix(.72,1.,smoothstep(0.,.45,position.y)); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`;
+    this.mat = new THREE.ShaderMaterial({ uniforms: uni, alphaToCoverage: true, side: THREE.DoubleSide, vertexShader: vert(false), fragmentShader: /* glsl */`varying vec2 vA,vB; varying vec3 vW,vR,vD; varying float vM,vT,vS,vK; uniform sampler2D tC,tN; ${AIR}
+      void main(){ vec4 c=mix(texture2D(tC,vA),texture2D(tC,vB),vM); vec2 g=fwidth(vA)*4096.; float lod=max(0.,log2(max(g.x,g.y))); float a=c.a*(1.+lod*.26); a=clamp((a-.45)/max(fwidth(a),.12)+.5,0.,1.); if(a<.06) discard;
+        vec3 n=mix(texture2D(tN,vA).xyz,texture2D(tN,vB).xyz,vM); float ao=n.z; vec2 q=n.xy*2.-1.; vec3 N=normalize(vR*q.x+vec3(0,1,0)*q.y+vD*sqrt(max(.05,1.-dot(q,q))));
+        float snow=smoothstep(.30,.55,dot(c.rgb,vec3(.33))); vec3 al=c.rgb; vec3 tint=vK<.5?vec3(.40,.50,.42):vK<1.5?vec3(.86,.92,.80):vK<2.5?vec3(1.3,1.5,1.25):vec3(.74,.74,.76); if(vK>2.5) al=mix(vec3(dot(al,vec3(.4,.45,.15))),al,.55); al*=mix(tint*(.75+.5*vT),vec3(1.),snow);
+        float nl=dot(N,sunDir); float lit=clamp((nl+.22)/1.22,0.,1.)*mix(.22,1.,smoothstep(.12,.75,ao))*vS; vec3 v=normalize(vW-cameraPosition); float thru=pow(max(dot(v,sunDir),0.),6.)*.35*(1.-snow)*vS;
+        vec3 o=al*(sunE*(lit+thru)+mix(skyG,skyU,N.y*.5+.5)*(.25+.85*ao)); gl_FragColor=vec4(throughAir(o,vW),a);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }` });
+    const geo = L => { const g = new THREE.InstancedBufferGeometry(), A = new Float32Array(L.length * 4), K = new Float32Array(L.length * 2); g.index = P.index; g.setAttribute('position', P.attributes.position); L.forEach((i, j) => { A.set([list.x[i], list.y[i], list.z[i], list.h[i]], j * 4); K.set([kind[i], rnd[i]], j * 2); }); g.setAttribute('iP', new THREE.InstancedBufferAttribute(A, 4)); g.setAttribute('iK', new THREE.InstancedBufferAttribute(K, 2)); return g; };
+    for (const L of cells.values()) { const g = geo(L); let x = 0, y = 0, z = 0, lo = 1e9, hi = -1e9; for (const i of L) { x += list.x[i]; z += list.z[i]; lo = Math.min(lo, list.y[i]); hi = Math.max(hi, list.y[i]); } y = (lo + hi) / 2 + 8; g.boundingSphere = new THREE.Sphere(new THREE.Vector3(x / L.length, y, z / L.length), 230 + (hi - lo) / 2 + 20); scene.add(new THREE.Mesh(g, this.mat)); }
+    // shadows of the trees around the rider: the same pictures, turned to the sun
+    const n2 = this.cap = q.trees, g = this.sg = new THREE.InstancedBufferGeometry(); g.index = P.index; g.setAttribute('position', P.attributes.position); this.sA = new THREE.InstancedBufferAttribute(new Float32Array(n2 * 4), 4); this.sK = new THREE.InstancedBufferAttribute(new Float32Array(n2 * 2), 2); g.setAttribute('iP', this.sA); g.setAttribute('iK', this.sK); g.instanceCount = 0;
+    const depth = new THREE.ShaderMaterial({ uniforms: uni, side: THREE.DoubleSide, vertexShader: vert(true), fragmentShader: 'varying vec2 vA; uniform sampler2D tC; void main(){ if(texture2D(tC,vA).a<.35) discard; gl_FragColor=vec4(1.); }' });
+    const m = this.caster = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); m.material.onBeforeCompile = s => { s.vertexShader = 'void main(){ gl_Position=vec4(2.,2.,2.,1.); }'; }; m.customDepthMaterial = depth; m.castShadow = true; m.frustumCulled = false; scene.add(m);
+    this.grid = new Map(); for (let i = 0; i < n; i++) { const c = Math.floor(list.x[i] / 40) * 4096 + Math.floor(list.z[i] / 40); if (!this.grid.has(c)) this.grid.set(c, []); this.grid.get(c).push(i); } this.last = new THREE.Vector3(1e9, 0, 0); }
+  update(p) { if (this.last.distanceTo(p) < 6) return; this.last.copy(p); const R = this.q.shadowR + 35, L = this.list; let n = 0; for (let a = Math.floor((p.x - R) / 40); a <= Math.floor((p.x + R) / 40); a++) for (let b = Math.floor((p.z - R) / 40); b <= Math.floor((p.z + R) / 40); b++) for (const i of this.grid.get(a * 4096 + b) || []) { if (n >= this.cap) break; this.sA.array.set([L.x[i], L.y[i], L.z[i], L.h[i]], n * 4); this.sK.array.set([this.kind[i], this.rnd[i]], n * 2); n++; } this.sg.instanceCount = n; this.sA.needsUpdate = this.sK.needsUpdate = true; }
+}
