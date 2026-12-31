@@ -5,4 +5,4 @@ python3 $T/build_resort.py $R $O; python3 $T/build_view.py $R $O base
 python3 $T/build_mesh.py $R $O far
 python3 $T/build_mesh.py $R $O far s & python3 $T/build_view.py $R $O mid & python3 $T/build_view.py $R $O out & wait
 python3 $T/build_mesh.py $R $O out & python3 $T/build_view.py $R $O far & python3 $T/build_near.py $R $O bld & wait
-python3 $T/build_near.py $R $O trees; python3 $T/build_tracks.py $O; python3 $T/pack.py $O web $ID; python3 $T/starts.py web/resorts/$ID; python3 $T/dodge.py web/resorts/$ID; python3 $T/join.py web/resorts/$ID; echo DONE; du -sh web/resorts/$ID
+python3 $T/build_near.py $R $O trees; python3 $T/build_tracks.py $O; python3 $T/pack.py $O web $ID; python3 $T/starts.py web/resorts/$ID; python3 $T/dodge.py web/resorts/$ID; python3 $T/join.py web/resorts/$ID; python3 $T/ground.py web/resorts/$ID; mkdir -p data/near/$ID; mv web/resorts/$ID/near.png data/near/$ID/; echo DONE; du -sh web/resorts/$ID

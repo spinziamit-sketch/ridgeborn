@@ -4,7 +4,7 @@ from scipy import ndimage as nd
 from PIL import Image,ImageDraw
 which=sys.argv[1];K=1000.
 # box in km, LAEA centred 10E 52N
-if which=='eu': X0,X1,Y0,Y1,res=-2000,1700,-2050,1250,.75;src='eu.npy';w,n,q=-12,62,100
+if which=='eu': X0,X1,Y0,Y1,res=-2000,3250,-2050,1250,1.;src='eu.npy';w,n,q=-12,62,100
 else: X0,X1,Y0,Y1,res=-450,530,-960,-330,.25;src='alps.npy';w,n,q=4,49,300
 W,H=int((X1-X0)/res),int((Y1-Y0)/res);A=np.load(src)
 P='+proj=laea +lat_0=52 +lon_0=10 +x_0=0 +y_0=0 +datum=WGS84 +units=m';inv=Transformer.from_crs(P,4326,always_xy=True).transform;fwd=Transformer.from_crs(4326,P,always_xy=True).transform
@@ -19,8 +19,8 @@ J=json.load(open('/home/user/ski/tools/europe/world.json'));S=2;im=Image.new('L'
 for k,R in J.items():
     for a in R:
         p=np.cumsum(np.array(a,float).reshape(-1,2),0)/50
-        if p[:,0].max()<-30 or p[:,0].min()>60 or p[:,1].max()<25 or p[:,1].min()>75: continue
-        p=p.clip([-60,20],[75,80]);X,Y=fwd(p[:,0],p[:,1]);pts=list(zip(((np.array(X)/K-X0)/res),((Y1-np.array(Y)/K)/res)));d.polygon(pts,fill=255);dl.line(pts+[pts[0]],fill=255,width=3 if which=='eu' else 7)
+        if p[:,0].max()<-30 or p[:,0].min()>70 or p[:,1].max()<25 or p[:,1].min()>75: continue
+        p=p.clip([-60,20],[85,80]);X,Y=fwd(p[:,0],p[:,1]);pts=list(zip(((np.array(X)/K-X0)/res),((Y1-np.array(Y)/K)/res)));d.polygon(pts,fill=255);dl.line(pts+[pts[0]],fill=255,width=3 if which=='eu' else 7)
 land=np.asarray(im)/255.;land=nd.gaussian_filter(land,1.2 if which=='eu' else 3);hl=(Z>1).astype(float);hl=nd.gaussian_filter(hl,.8);er=nd.gaussian_filter(nd.binary_erosion(np.asarray(im)>127,iterations=14 if which=='eu' else 26).astype(float),1.);land=np.where(inside,np.maximum(hl*np.clip(land*3,0,1),er),land).astype(np.float32)
 line=nd.gaussian_filter(np.asarray(ln)/255.,.9)
 Z=np.maximum(Z,0)*edge

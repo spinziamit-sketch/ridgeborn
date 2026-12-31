@@ -7,7 +7,7 @@ from PIL import Image
 Image.MAX_IMAGE_PIXELS=None
 WEB=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../web/resorts/')
 SKIP={'BMW xDrive Cup Ski Movie','Courchevel Aventure','Stade de Ballet','Stade de Bosses','Half-Pipe Tignes Val Claret','Apocalypse Park','Easy Border'} # a brand's timed run, a play area, freestyle stadiums for other sports, a pipe the 2 m terrain cannot show
-EXTRA={'val-thorens':['funslope','skicross'],'courchevel':['parkcity'],'les-arcs':['boardercross']} # runs in the data already that are parks by name
+EXTRA={'val-thorens':['funslope','skicross'],'courchevel':['parkcity'],'les-arcs':['boardercross'],'gudauri':['snowpark']} # runs in the data already that are parks by name
 def height(d,J):
     n=J['near'];a=np.asarray(Image.open(d+'/ground.png')).astype(np.int64);h=a.shape[0]//2;z=a[:h]+(a[h:]<<8);e=np.where(z&1,-(z+1)//2,z//2);e[0,0]=n['first']
     v=np.cumsum(np.cumsum(e,0),1) # undoes "difference from what three neighbours suggest"

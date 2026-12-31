@@ -98,7 +98,7 @@ static int gear=0,goofy=0,assist=1,snowOv=-1;
 // what the outside world reads
 enum{EV_LAND=1,EV_CRASH=2,EV_POP=4,EV_GRIND=8,EV_OFFRAIL=16,EV_TREE=32,EV_CATCH=64,EV_BUTTER=128};
 static float out[80]; static unsigned ev; static float landQ,landSpin,landFlip,landAir,landGrab,landVn; static int crashWhy;
-enum{WHY_NONE,WHY_CATCH,WHY_WASHOUT,WHY_TILT,WHY_YAW,WHY_IMPACT,WHY_TREE,WHY_RAIL,WHY_BALANCE};
+enum{WHY_NONE,WHY_CATCH,WHY_WASHOUT,WHY_TILT,WHY_YAW,WHY_IMPACT,WHY_TREE,WHY_RAIL,WHY_BALANCE,WHY_PERSON};
 
 static V3 hdir(float yaw){return{sinf_(yaw),0,-cosf_(yaw)};}
 static void contact(float x,float z,float yaw,float&h,V3&n){          // what a 1.6 m ski or board feels, not a single point
@@ -301,6 +301,8 @@ EXPORT void configure(int g_,int goofy_,int assist_,int snow_){gear=g_;goofy=goo
 EXPORT void place(float x,float z,float dx,float dz,float v){ S=State{};S.p={x,0,z};S.yaw=atan2f_(dx,-dz);float h;V3 n;contact(x,z,S.yaw,h,n);S.leg=.9f;S.rest=.95f;S.p.y=h+.9f/n.y;V3 f,s;frameFromGround(n,f,s);S.v=f*v;S.grace=.5f;ev=0;publish(); }
 EXPORT void input(float steer,float tuck,float brake,float weight,int jump,int mod){I={clampf(steer,-1,1),clampf(tuck,0,1),clampf(brake,0,1),clampf(weight,-1,1),(float)jump,(float)mod};}
 EXPORT unsigned step(int n){ const float dt=1/240.f; ev=0; for(int i=0;i<n;i++){ S.tick++;S.tMode+=dt; V3 was=S.p; switch(S.mode){case RIDE:stepRide(dt);break;case AIR:stepAir(dt);break;case GRIND:stepGrind(dt);break;default:stepCrash(dt);} if(S.mode!=GRIND)trees(); walls(was); S.prevJump=I.jump>.5f; float v=len(S.v); S.dist+=v*dt; if(S.mode!=CRASH)S.top=maxf(S.top,v); } publish(); return ev; }
+// ran into somebody: thrown off along the push, most of the speed gone
+EXPORT void knock(float x,float z){ if(S.mode==CRASH)return; S.v=S.v*.55f; S.v.x+=x;S.v.z+=z; S.v.y+=1.1f; ev=0; crash(WHY_PERSON); publish(); }
 // shape and length of the board or skis: multipliers on the standard one (1 = the gear the tests are written for)
 EXPORT void tune(int g,float sidecut,float edge,float grip,float floats,float pop,float spin){ const Gear&b=BASE[g]; Gear&o=GEAR[g]; o=b; o.sidecut*=clampf(sidecut,.6f,1.7f);o.edgeRate*=clampf(edge,.7f,1.3f);o.maxA*=clampf(grip,.85f,1.15f);o.floatK=minf(.99f,o.floatK*clampf(floats,.8f,1.35f));o.air*=clampf(spin,.7f,1.3f);popK[g]=clampf(pop,.85f,1.15f);}
 EXPORT float height(float x,float z){return ground(x,z);}

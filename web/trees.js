@@ -1,9 +1,9 @@
 // Forest: scanned firs, pines and winter larches, photographed from 8 sides, relit here. Every tree stands where one was measured.
-import * as THREE from 'three'; import { air, AIR } from './air.js';
+import * as THREE from 'three'; import { air, AIR } from './air.js'; import { resort } from './resorts.js';
 const FR = [.97, .94, .78, .97]; // how much of its picture each kind fills
 export class Forest {
   constructor(scene, V, list, q) { this.list = list; this.q = q; const n = list.n;
-    const kind = this.kind = new Uint8Array(n), rnd = this.rnd = new Float32Array(n), cells = new Map(); for (let i = 0; i < n; i++) { const r = Math.abs(Math.sin(i * 12.9898 + list.x[i]) * 43758.5453) % 1, h = list.h[i]; kind[i] = h < 6.5 ? (r < .45 ? 2 : r < .7 ? 1 : 3) : r < .36 ? 3 : r < .72 ? 1 : 0; rnd[i] = (r * 37.7) % 1; if (q.thin && i % q.thin && (list.x[i] + 600) ** 2 + list.z[i] ** 2 > 2.2e6) continue; const c = Math.floor(list.x[i] / 300) + ',' + Math.floor(list.z[i] / 300); if (!cells.has(c)) cells.set(c, []); cells.get(c).push(i); }
+    const kind = this.kind = new Uint8Array(n), rnd = this.rnd = new Float32Array(n), cells = new Map(); for (let i = 0; i < n; i++) { const r = Math.abs(Math.sin(i * 12.9898 + list.x[i]) * 43758.5453) % 1, h = list.h[i]; kind[i] = h < 6.5 ? (r < .45 ? 2 : r < .7 ? 1 : 3) : r < .36 ? 3 : r < .72 ? 1 : 0; if (kind[i] === 3 && resort.larch === false) kind[i] = r < .2 ? 0 : 1; rnd[i] = (r * 37.7) % 1; if (q.thin && i % q.thin && (list.x[i] + 600) ** 2 + list.z[i] ** 2 > 2.2e6) continue; const c = Math.floor(list.x[i] / 300) + ',' + Math.floor(list.z[i] / 300); if (!cells.has(c)) cells.set(c, []); cells.get(c).push(i); }
     const P = new THREE.PlaneGeometry(1, 1); P.translate(0, .5, 0); this.plane = P; const uni = { ...air, tC: { value: V.treeC }, tN: { value: V.treeN } };
     const vert = (shadow) => /* glsl */`attribute vec4 iP; attribute vec2 iK; varying vec2 vA,vB; varying vec3 vW,vR,vD; varying float vM,vT,vS,vK; ${AIR}
       void main(){ vec3 c=iP.xyz; vec2 e=${shadow ? 'normalize(sunDir.xz)' : 'normalize(cameraPosition.xz-c.xz+vec2(1e-4))'}; float fr=iK.x<.5?.97:iK.x<1.5?.94:iK.x<2.5?.78:.97, H=iP.w/fr; vec3 r=vec3(e.y,0.,-e.x);

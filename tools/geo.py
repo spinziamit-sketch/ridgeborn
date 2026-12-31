@@ -15,5 +15,5 @@ def utm(zone):
         return 500000+.9996*A*(y+sum(al[j]*math.cos(2*(j+1)*x)*math.sinh(2*(j+1)*y) for j in range(3))),.9996*A*(x+sum(al[j]*math.sin(2*(j+1)*x)*math.cosh(2*(j+1)*y) for j in range(3)))
     return f
 C=json.load(open(os.environ['RESORT']))
-to={2056:lv95,2154:l93,25832:utm(32),25833:utm(33)}[C['epsg']]
+to={2056:lv95,2154:l93,25832:utm(32),25833:utm(33),32634:utm(34),32638:utm(38)}[C['epsg']]
 (FW,FN),(MW,MN),(SW,SN),(CW,CN)=C['far'],C['mid'],C['sat'],C['cop']   # west and north edge of: far window (20.48 km), near window (6.4 km), satellite (22 x 24 km), rest of the world (81.92 km)

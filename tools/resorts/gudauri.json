@@ -1,0 +1,183 @@
+{
+ "id": "gudauri",
+ "epsg": 32638,
+ "resort": "Gudauri",
+ "area": "Kudebi – Sadzele",
+ "country": "Georgia",
+ "origin": [
+  458400,
+  4703900
+ ],
+ "y0": 2500,
+ "box": [
+  456100,
+  460700,
+  4700700,
+  4707000
+ ],
+ "far": [
+  448200,
+  4714100
+ ],
+ "mid": [
+  455200,
+  4707050
+ ],
+ "sat": [
+  447200,
+  4715100
+ ],
+ "cop": [
+  417400,
+  4745000
+ ],
+ "canopy": [
+  "120333313"
+ ],
+ "scenes": [
+  "38/T/MN/2025/3/S2C_38TMN_20250314_0_L2A",
+  "38/T/MM/2025/3/S2C_38TMM_20250314_0_L2A"
+ ],
+ "summer": [
+  "38/T/MN/2024/9/S2A_38TMN_20240902_0_L2A",
+  "38/T/MN/2024/8/S2B_38TMN_20240821_0_L2A"
+ ],
+ "sceneSun": [
+  158.4,
+  42.6
+ ],
+ "treeline": 2050,
+ "ybase": 1200,
+ "view": [
+  0,
+  -12000
+ ],
+ "scenesFar": [],
+ "runs": "named",
+ "skip": [],
+ "rename": {
+  "Frini": "Firni"
+ },
+ "itineraryMoguls": [],
+ "lifts": {
+  "Snow Park": [
+   "Snow Park",
+   ""
+  ],
+  "Sadzele": [
+   "Sadzele",
+   ""
+  ],
+  "Khada": [
+   "Khada",
+   ""
+  ],
+  "Goodaura": [
+   "Goodaura",
+   ""
+  ],
+  "Shino": [
+   "Shino",
+   ""
+  ],
+  "Kudebi": [
+   "Kudebi",
+   ""
+  ],
+  "Kikilo": [
+   "Kikilo",
+   ""
+  ],
+  "Pirveli": [
+   "Pirveli",
+   ""
+  ],
+  "Soliko": [
+   "Soliko",
+   ""
+  ],
+  "Zuma": [
+   "Zuma",
+   ""
+  ],
+  "New Goodaura": [
+   "New Goodaura",
+   ""
+  ],
+  "Firni": [
+   "Firni",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Goodaura terrace",
+   458476,
+   4704540
+  ],
+  [
+   "Pirveli terrace",
+   457862,
+   4702222
+  ],
+  [
+   "Shino terrace",
+   457543,
+   4702469
+  ],
+  [
+   "Khada terrace",
+   458877,
+   4704215
+  ]
+ ],
+ "places": [
+  [
+   "Gudauri",
+   457149,
+   4702516
+  ],
+  [
+   "Kudebi",
+   459671,
+   4705136
+  ],
+  [
+   "Sadzele",
+   459203,
+   4706484
+  ],
+  [
+   "Patara Bidara",
+   457385,
+   4705737
+  ],
+  [
+   "Goodaura",
+   458444,
+   4704573
+  ],
+  [
+   "Chrdili",
+   459558,
+   4702854
+  ]
+ ],
+ "minrun": 300,
+ "drop": [],
+ "grade": {
+  "Sadzele 1": "intermediate",
+  "Sadzele 2": "advanced",
+  "Sadzele 3": "intermediate"
+ },
+ "hero": [
+  1150,
+  -1150,
+  60,
+  -350,
+  -2900,
+  330,
+  48,
+  "afternoon"
+ ]
+}

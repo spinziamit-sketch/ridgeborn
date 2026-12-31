@@ -24,6 +24,8 @@ seg={};wild={};slug=lambda s:''.join(c for c in unicodedata.normalize('NFD',s.lo
 COL={'novice':'green','easy':'blue','intermediate':'red','advanced':'black','expert':'black','freeride':'yellow'}
 for l in open(f'{RAW}/z/runs.nd'):
     d=json.loads(l);p=d['properties'];g=d['geometry']
+    if not p.get('name') and p.get('ref') in C.get('byref',{}): p['name']=C['byref'][p['ref']] # a piece drawn with its number only
+    if not p['difficulty']: p['difficulty']=C.get('grade',{}).get(p.get('name')) # no colour in the source: our estimate
     if g['type']!='LineString' or 'downhill' not in p['uses'] or not COL.get(p['difficulty']): continue
     if C['runs']=='named': # no numbers on the signs here: every named run, the name is the key
         if not p.get('name') or p['name'] in C.get('skip',[]): continue
@@ -72,12 +74,23 @@ for l in open(f'{RAW}/z/runs.nd'):
     if all(map(inside,P)): extra.append(smooth(P))
 WID=dict(blue=19,red=17,black=16,yellow=13,green=19)        # half width in metres. NOT in the source: unverified guess
 dist=np.full(H0.shape,1e9,np.float32);yel=np.full(H0.shape,1e9,np.float32)
+def falls(P,H): # 30 m heights are a little wavy along a run; a groomed run goes down all the way. Smallest change that does it, faded out over the slope beside it.
+    Q=resample(P,5);n=len(Q);z=ni.gaussian_filter1d(ni.map_coordinates(H,[(N-Q[:,1])/2,(Q[:,0]-W)/2],order=1,mode='nearest'),3,mode='nearest');s=np.arange(n)*5.;g=float(np.clip((z[0]-z[-1])/max(s[-1],1)*(.8 if C.get('mingrade') else .5),.004,C.get('mingrade',.04)));y=z+g*s;V=[]
+    for v in y: # pool adjacent violators: best falling fit
+        V.append([v,1])
+        while len(V)>1 and V[-2][0]<V[-1][0]: b=V.pop();a=V.pop();V.append([(a[0]*a[1]+b[0]*b[1])/(a[1]+b[1]),a[1]+b[1]])
+    f=np.concatenate([np.full(c,v) for v,c in V])-g*s;d=ni.gaussian_filter1d(np.clip(f-z,-12,12),3,mode='nearest')
+    if np.abs(d).max()<.15: return 0
+    x0,x1=max(0,int((Q[:,0].min()-W)/2)-45),int((Q[:,0].max()-W)/2)+45;y0,y1=max(0,int((N-Q[:,1].max())/2)-45),int((N-Q[:,1].min())/2)+45;b=np.s_[y0:y1,x0:x1];m=np.ones(H[b].shape,bool);ix=np.zeros(m.shape,np.int32);J=np.clip(np.round((N-Q[:,1])/2).astype(int)-y0,0,m.shape[0]-1);I=np.clip(np.round((Q[:,0]-W)/2).astype(int)-x0,0,m.shape[1]-1);m[J,I]=False;ix[J,I]=np.arange(n)
+    r,(jj,ii)=ni.distance_transform_edt(m,return_indices=True);r=r*2.;c=np.clip((75-r)/55,0,1);H[b]+=G(d[ix[jj,ii]].astype(np.float32),4)*c*c*(3-2*c);return float(np.abs(d).max())
+if C.get('canopy'):
+    for _ in range(3): print('runs made to fall, largest change m',round(max(falls(np.array(r['P']),H0) for r in sorted(runs,key=lambda r:-ln(r['P'])) if not r['off']),1))
 HB=G(H0,6.5);HF=G(H0,.9)
 samp=lambda A,Q:ni.map_coordinates(A,[(N-Q[...,1])/2,(Q[...,0]-W)/2],order=1,mode='nearest')
 def frame(P): t=np.gradient(P,axis=0);t=ni.gaussian_filter1d(t,2,axis=0,mode='nearest');t/=np.maximum(np.linalg.norm(t,axis=1,keepdims=True),1e-9);return t,np.stack([-t[:,1],t[:,0]],1)
 def centre(P): # the map line is drawn by hand: slide it onto the road that is really cut into the hillside
     Q=resample(P,4)
-    if len(Q)<12: return P
+    if len(Q)<12 or C.get('canopy'): return P # no cut roads in 30 m data
     t,nr=frame(Q);o=np.arange(-12,13,1.);h=samp(HF,Q[:,None]+nr[:,None]*o[None,:,None]);g=np.abs(np.gradient(h,axis=1));f=ni.uniform_filter1d(g,7,axis=1,mode='nearest');hb=samp(HB,Q[:,None]+nr[:,None]*np.array([-14,14.])[None,:,None]);side=np.abs(hb[:,1]-hb[:,0])/28
     c=np.minimum(f,1.2)+.006*np.abs(o);n,m=c.shape;D=c.copy();B=np.zeros((n,m),int)              # smoothest cheap path of offsets
     for i in range(1,n):
@@ -117,7 +130,7 @@ for P in extra: level(P,H,wt)
 print('road levelled ha',round((wt>.5).sum()*4/1e4,1))
 a,b=np.gradient(H,2.);st=np.degrees(np.arctan(np.hypot(a,b)));curv=G(H0,5)-G(H0,12);snow=np.where(groom>.5,0,1)
 snow=np.where((groom<=.5)&(curv+1.2*(noise(60,3)-.5)>np.percentile(curv,94))&(edge>12),4,snow)
-snow=np.where((groom>.5)&(st>25)&(noise(26,5)*.6+noise(9,6)*.4>.60),2,snow);snow=np.where((groom>.5)&(H0<1760+50*(noise(70,7)-.5)),3,snow)
+snow=np.where((groom>.5)&(st>25)&(noise(26,5)*.6+noise(9,6)*.4>.60),2,snow);snow=np.where((groom>.5)&(H0<C.get('slush',1760)+50*(noise(70,7)-.5)),3,snow)
 mog=np.zeros(H0.shape,np.float32);md=np.array([0.,-1.])
 for r in runs:
     if r['ref'] in(C['itineraryMoguls'] if isinstance(C['itineraryMoguls'],list) else [C['itineraryMoguls']]): m=np.full(H0.shape,1e9,np.float32);mark(r['P'],m,12,False);mog=np.maximum(mog,np.clip(-m/5,0,1)*np.clip((st-13)/4,0,1)*np.clip((33-st)/4,0,1)*(groom<.2));md=r['P'][-1]-r['P'][0]

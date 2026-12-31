@@ -5,6 +5,7 @@
 - `web/online.js`, `web/net.js`: other riders, races and tables of best times. Inside a Claude artifact they use its shared room; anywhere else they need the small server below, and without it the game simply runs alone.
 - `server/relay.mjs`: the whole public version in one program without dependencies: `node server/relay.mjs 8080 times.json` serves the game and the online play. Put it behind HTTPS (any Node host).
 - Adding an Austrian resort: the same, with `tools/fetch_at.py`.
+- Adding a resort in a country without open laser scans (Gudauri, Bansko): `tools/osm.py` for runs, lifts and houses, `tools/fetch_world.py` for terrain, photo and forest, then `tools/build_all.sh`. `canopy` in its config names the forest tile.
 - Adding a French resort: write `tools/resorts/NAME.json`, cut runs and lifts out of the OpenSkiMap files, run `tools/fetch_ign.py` for each job, then `tools/build_all.sh NAME RAW_DIR`, and add a line to `web/resorts.js` and an id in `web/catalog.js`.
 - `tests/resort.mjs`: rides every run of a resort from top to bottom.
 - `tests/walls.mjs`: throws the rider at walls, stations, pylons and trees, and counts how often one gets through (must be 0).
