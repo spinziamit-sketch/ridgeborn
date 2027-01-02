@@ -30,13 +30,13 @@ static V3 norm(V3 a){float l=len(a);return l>1e-6f?a*(1/l):V3{0,1,0};}
 static V3 rot(V3 v,V3 k,float a){float c=cosf_(a),s=sinf_(a);return v*c+cross(k,v)*s+k*(dot(k,v)*(1-c));} // right-handed about k
 
 // ------------------------------------------------------------------ world
-static const int MAXG=8800000, MAXT=140000, HN=800, MAXF=200;
+static const int MAXG=8800000, MAXT=140000, HN=800, MAXF=260;
 static float  gH[MAXG]; static unsigned char gS[MAXG], gM[MAXG];
 static int NX,NZ; static float X0,Z0,ST; static float mogDX=0,mogDZ=-1;
 static float tr[MAXT*3]; static int nT; static int hHead[HN*HN], hNext[MAXT];
 static const int MAXW=90000, MAXWN=420000; static float wl[MAXW*4]; static int nW,nWN; static int wHead[HN*HN], wNext[MAXWN], wSeg[MAXWN];   // walls: x0 z0 x1 z1, solid from the ground up
-struct Feat{int kind;float x,z,dx,dz,len,h,w;}; static Feat ft[MAXF]; static int nF; static unsigned char near_[1024]; // near_: 32 m squares (folded) that hold a jump, so most ground needs no search
-static inline int sq(int a,int b){return (a&31)*32+(b&31);} static inline int fl32(float v){int i=(int)(v/32.f);return v<0?i-1:i;} // kind 0 kicker, 1 box, 2 rail
+struct Feat{int kind;float x,z,dx,dz,len,h,w,ex;}; static Feat ft[MAXF]; static int nF; static unsigned char near_[1024]; // near_: 32 m squares (folded) that hold a jump, so most ground needs no search
+static inline int sq(int a,int b){return (a&31)*32+(b&31);} static inline int fl32(float v){int i=(int)(v/32.f);return v<0?i-1:i;} // kind 0 kicker, 1 box, 2 rail, 3 half-pipe. ex: kicker: length of the table behind the lip; box and rail: height of the hump (above 0 a rainbow, below 0 up, along and down)
 static float patch[260*260];
 
 static float baseH(float x,float z){               // uniform cubic B-spline: smooth curvature, no overshoot
@@ -52,8 +52,14 @@ static float vnoise(float x,float y){ float fx=floorf_(x),fy=floorf_(y);int i=(i
 static float mogulH(float x,float z){ float m=bil(gM,x,z); if(m<=0)return 0;
   float a=x*mogDX+z*mogDZ, b=x*-mogDZ+z*mogDX; a+=1.3f*(vnoise(x*.13f,z*.13f)-.5f); b+=1.3f*(vnoise(x*.13f+40,z*.13f)-.5f);
   float c=cosf_(2*PI*a/8.4f)*cosf_(2*PI*b/6.6f); return m*.62f*(.5f+.5f*c)*(.75f+.5f*vnoise(x*.2f,z*.2f+9)); }
-static float kickH(float x,float z){ if(!near_[sq(fl32(x),fl32(z))])return 0; float r=0; for(int i=0;i<nF;i++){const Feat&f=ft[i]; if(f.kind)continue; float dx=x-f.x,dz=z-f.z,t=dx*f.dx+dz*f.dz; if(t<-f.len||t>1)continue;
-    float s=absf(-dx*f.dz+dz*f.dx),e=1-smooth(f.w*.5f,f.w*.5f+.9f,s); if(e<=0)continue; float q=(t+f.len)/f.len; r=maxf(r,(t<=0?f.h*q*q:f.h*(1-smooth(0,.8f,t)))*e);} return r; }
+// across a half-pipe: flat bottom, round wall (72 degrees at the lip), deck, and the bank down to the piste
+static float pipeS(const Feat&f,float s){ float a=f.w*.5f,r=f.h*1.12f,d=a+r*.955f; if(s<=a)return 0; if(s<d){float u=(s-a)/r;return f.h*(1-sqrtf_(1-u*u))*1.4217f;} return f.h*(1-smooth(d+2.4f,d+2.4f+f.h*2.3f,s)); }
+static float kickH(float x,float z){ if(!near_[sq(fl32(x),fl32(z))])return 0; float r=0; for(int i=0;i<nF;i++){const Feat&f=ft[i]; if(f.kind&&f.kind!=3)continue; float dx=x-f.x,dz=z-f.z,t=dx*f.dx+dz*f.dz;
+    if(f.kind==3){ if(t<0||t>f.len)continue; float s=absf(-dx*f.dz+dz*f.dx); r=maxf(r,pipeS(f,s)*smooth(0,9,t)*(1-smooth(f.len-7,f.len,t))); continue; }
+    float back=f.ex>0?f.ex+f.h*4.2f:1; if(t<-f.len||t>back)continue;
+    float s=absf(-dx*f.dz+dz*f.dx),soft=f.ex>0?1.9f:.9f,e=1-smooth(f.w*.5f,f.w*.5f+soft,s); if(e<=0)continue; float q=(t+f.len)/f.len; float y=t<=0?f.h*q*q:f.h*(1-smooth(0,.8f,t)); if(f.ex>0&&t>0)y=maxf(y,f.h*.86f*(1-smooth(f.ex,back,t))); r=maxf(r,y*e);} return r; }
+// the top of a box or a rail above the piste
+static float slideH(const Feat&f,float t){ float u=clampf(t/f.len,0,1); return f.h+(f.ex>0?f.ex*4*u*(1-u):f.ex<0?-f.ex*(smooth(.22f,.42f,u)-smooth(.60f,.80f,u)):0); }
 static float ground(float x,float z){return baseH(x,z)+mogulH(x,z)+kickH(x,z);}
 static float rolling(float x,float z){return baseH(x,z)+mogulH(x,z);}
 
@@ -88,7 +94,7 @@ static const Assist AS[3]={
 enum{RIDE,AIR,GRIND,CRASH};
 struct State{
   V3 p,v; float yaw,w,edge,load,leg,rest,lean; int mode,sw; float tMode,tGround;
-  V3 af,au; float wy,wp,spin,flip,grabT; int popped,flipArm,spinArm,aim; float aimLeft; float airT,takeoffY,maxH,pred,left;   // air frame: forward, up
+  V3 af,au; float wy,wp,spin,flip,grabT; int popped,flipArm,spinArm,aim,pipe; float aimLeft; float airT,takeoffY,maxH,pred,left;   // air frame: forward, up
   int rail; float rs,rside,gb; float charge,popT,bal,tuck,weight,wedge,sink,slip,crustB,butter,butSpin,brakeSide,grace,carve,grip,rough;
   float inSteer,slow; int prevJump,prevMod; float dist,top; unsigned tick;
 };
@@ -126,8 +132,10 @@ static void walls(V3 was){ const float R=.42f; if(!nW)return;
     if(push<=0)return; S.p=S.p+bn*push; float vn=dot(S.v,bn); if(vn<0){ float hit=-vn,sp=len(S.v); S.v=S.v-bn*(vn*1.12f); S.v=S.v*(1-minf(.25f,.03f*hit)); S.w*=.6f; if(hit>4.2f||(hit>2.6f&&sp>14)){ev|=EV_TREE;crash(WHY_TREE);} } } }
 
 static float predictAir(){ V3 p=S.p,v=S.v; float t=0; for(;t<3.5f;t+=.05f){v.y-=G*.05f;p=p+v*.05f; if(p.y-.95f<ground(p.x,p.z))break;} return t; }
+static const Feat* pipeAt(float x,float z,float&side,float&along){ if(!near_[sq(fl32(x),fl32(z))])return 0; for(int i=0;i<nF;i++){const Feat&f=ft[i]; if(f.kind!=3)continue; float dx=x-f.x,dz=z-f.z; along=dx*f.dx+dz*f.dz; side=-dx*f.dz+dz*f.dx; if(along>4&&along<f.len-2&&absf(side)<f.w*.5f+f.h*1.12f+1.5f)return &f;} return 0; }
 static void toAir(V3 n){ V3 f,s;frameFromGround(n,f,s); float e=S.edge*.35f; S.af=f;S.au=norm(n*cosf_(e)+s*sinf_(e)); if(S.sw)S.af=S.af*-1;
   S.mode=AIR;S.tMode=0;S.airT=0;S.spin=S.flip=S.grabT=0;S.wp=0;S.takeoffY=S.p.y;S.maxH=0;S.wy=clampf(S.w,-2.5f,2.5f)*.5f;
+  float side,al; S.pipe=0; if(const Feat*f=pipeAt(S.p.x,S.p.z,side,al))if(absf(side)>f->w*.5f+f->h*.5f&&S.v.y>1.2f){ S.pipe=1; V3 c{-f->dz*sgn(side),0,f->dx*sgn(side)}; float o=dot(S.v,c),T=2*S.v.y/G,back=(absf(side)-(f->w*.5f+f->h*.86f))/maxf(T,.5f); S.v=S.v-c*(o+clampf(back,.15f,1.6f)); } // over the lip: the way out is sideways, the way back is into the wall
   if(S.popped)S.wy+=I.steer*(1.6f+2.9f*S.charge); S.flipArm=S.aim=0; S.spinArm=assist==2||S.popped; S.pred=S.left=predictAir(); if(assist<2){float k=smooth(.30f,.60f,S.pred);S.wy*=k;} }
 
 static void land(float h,V3 n){ // returns to RIDE or crashes
@@ -145,8 +153,8 @@ static void land(float h,V3 n){ // returns to RIDE or crashes
   S.mode=RIDE;S.tMode=0;S.yaw=yaw;S.sw=sw;S.w=S.wy*.15f;S.edge=clampf(-d*.5f,-.4f,.4f);S.grace=.35f;S.popped=0;S.lean=0;S.butSpin=0; (void)h; }
 
 static int railCheck(float foot,int fromGround){ if(I.brake>.5f&&fromGround)return 0;
-  for(int i=0;i<nF;i++){const Feat&f=ft[i]; if(!f.kind)continue; float dx=S.p.x-f.x,dz=S.p.z-f.z,t=dx*f.dx+dz*f.dz,d=-dx*f.dz+dz*f.dx; if(t<0||t>f.len)continue;
-    float along=S.v.x*f.dx+S.v.z*f.dz; if(absf(along)<1.5f)continue; float top=baseH(f.x+f.dx*t,f.z+f.dz*t)+f.h; float tol=f.w*.5f+(assist==2?.12f:.32f);
+  for(int i=0;i<nF;i++){const Feat&f=ft[i]; if(f.kind!=1&&f.kind!=2)continue; float dx=S.p.x-f.x,dz=S.p.z-f.z,t=dx*f.dx+dz*f.dz,d=-dx*f.dz+dz*f.dx; if(t<0||t>f.len)continue;
+    float along=S.v.x*f.dx+S.v.z*f.dz; if(absf(along)<1.5f)continue; float top=baseH(f.x+f.dx*t,f.z+f.dz*t)+slideH(f,t); float tol=f.w*.5f+(assist==2?.12f:.32f);
     if(absf(d)>tol)continue; if(fromGround?(t>1.1f||along<0):(foot>top+.10f||foot<top-.32f||S.v.y>1.5f))continue;
     S.rail=i;S.rs=t;S.rside=d;S.gb=clampf(d*.6f/tol,-.5f,.5f); if(fromGround){V3 n;float h;contact(S.p.x,S.p.z,S.yaw,h,n);toAir(n);S.spin=0;} S.mode=GRIND;S.tMode=0;ev|=EV_GRIND;S.wy*=.3f;S.wp=0;
     V3 a=norm(V3{f.dx,0,f.dz});S.v=a*along+V3{0,S.v.y,0};return 1;} return 0; }
@@ -264,9 +272,9 @@ static void stepAir(float dt){
   if(leg<.96f){ if(dot(S.v,n)<0||leg<.6f){ if(upr<.15f&&S.airT>.3f){S.p.y=h+.4f/n.y;crash(WHY_TILT);return;} S.leg=leg;S.rest=.96f;land(h,n);} }
 }
 
-static void stepGrind(float dt){ const Feat&f=ft[S.rail]; float e=.5f; float g0=baseH(f.x+f.dx*(S.rs-e),f.z+f.dz*(S.rs-e)),g1=baseH(f.x+f.dx*(S.rs+e),f.z+f.dz*(S.rs+e)); V3 r=norm(V3{f.dx,(g1-g0)/(2*e),f.dz}); V3 up=norm(cross(cross(r,V3{0,1,0}),r));
+static void stepGrind(float dt){ const Feat&f=ft[S.rail]; float e=.5f; float g0=baseH(f.x+f.dx*(S.rs-e),f.z+f.dz*(S.rs-e))+slideH(f,S.rs-e),g1=baseH(f.x+f.dx*(S.rs+e),f.z+f.dz*(S.rs+e))+slideH(f,S.rs+e); V3 r=norm(V3{f.dx,(g1-g0)/(2*e),f.dz}); V3 up=norm(cross(cross(r,V3{0,1,0}),r));
   float v=dot(S.v,r); v+=(-G*r.y-sgn(v)*(f.kind==1?.055f:.085f)*G)*dt; S.rs+=v*dt*sqrtf_(r.x*r.x+r.z*r.z); S.v=r*v; int jump=I.jump>.5f; if(jump)S.charge=minf(1,S.charge+dt/.35f);
-  S.leg+=((.82f-.25f*S.charge)-S.leg)*minf(1,dt*10); S.rside*=1-minf(1,4*dt); float x=f.x+f.dx*S.rs-f.dz*S.rside,z=f.z+f.dz*S.rs+f.dx*S.rside; float top=lerp(ground(x,z),baseH(x,z)+f.h,smooth(-.1f,1.f,S.rs+(S.tMode>.1f?1.f:0.f))); S.p.x=x;S.p.z=z;S.p.y+=(top+S.leg-S.p.y)*minf(1,dt*30);
+  S.leg+=((.82f-.25f*S.charge)-S.leg)*minf(1,dt*10); S.rside*=1-minf(1,4*dt); float x=f.x+f.dx*S.rs-f.dz*S.rside,z=f.z+f.dz*S.rs+f.dx*S.rside; float top=lerp(ground(x,z),baseH(x,z)+slideH(f,S.rs),smooth(-.1f,1.f,S.rs+(S.tMode>.1f?1.f:0.f))); S.p.x=x;S.p.z=z;S.p.y+=(top+S.leg-S.p.y)*minf(1,dt*30);
   int turn=assist<2||I.mod>.5f; float st=I.steer; if(turn&&absf(st)>.1f)S.wy+=(st*4.2f-S.wy)*minf(1,5*dt); else { V3 fh=norm(V3{S.af.x,0,S.af.z}); float a=wrap(atan2f_(fh.x,-fh.z)-atan2f_(f.dx,-f.dz)); float t=floorf_(a/(PI/2)+.5f)*PI/2; S.wy+=(clampf((t-a)*8,-4,4)-S.wy)*minf(1,8*dt); }
   float c=1; {V3 k=cross(S.au,up);float l=len(k);if(l>1e-3f){k=k*(1/l);S.au=rot(S.au,k,minf(1,10*dt)*l*c);S.af=rot(S.af,k,minf(1,10*dt)*l*c);}} S.af=rot(S.af,S.au,-S.wy*dt);S.af=norm(S.af-S.au*dot(S.af,S.au));S.spin+=S.wy*dt; S.yaw=atan2f_(S.af.x,-S.af.z);
   if(assist==2&&f.kind==2){ S.gb+=(S.gb*1.9f+.5f*(vnoise(S.tMode*2.3f,7)-.5f)-(turn?0:st*2.4f))*dt; S.lean=S.gb*.6f; if(absf(S.gb)>1){crash(WHY_RAIL);return;} }
@@ -296,12 +304,13 @@ EXPORT int set_walls(int n){ nW=n;nWN=0; for(int i=0;i<HN*HN;i++)wHead[i]=-1; fo
 EXPORT float wall_ray(float ax,float az,float bx,float bz){ float best=1,rx=bx-ax,rz=bz-az,l=sqrtf_(rx*rx+rz*rz); int m=(int)(l/4)+1; for(int q=0;q<=m;q++){ float t=q/(float)m; int cx=(int)floorf_((ax+rx*t-X0)/8),cz=(int)floorf_((az+rz*t-Z0)/8);
     for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++){int i=cx+a,j=cz+b; if(i<0||j<0||i>=HN||j>=HN)continue; for(int k=nW?wHead[j*HN+i]:-1;k>=0;k=wNext[k]){ const float*w=wl+wSeg[k]*4; float sx=w[2]-w[0],sz=w[3]-w[1],den=rx*sz-rz*sx; if(absf(den)<1e-7f)continue; float qx=w[0]-ax,qz=w[1]-az,u=(qx*sz-qz*sx)/den,v=(qx*rz-qz*rx)/den; if(u>0&&u<best&&v>=0&&v<=1)best=u; }}} return best; }
 EXPORT void clear_features(){nF=0;for(int i=0;i<1024;i++)near_[i]=0;}
-EXPORT void add_feature(int kind,float x,float z,float dx,float dz,float l,float h,float w){if(nF>=MAXF)return; ft[nF++]={kind,x,z,dx,dz,l,h,w}; if(kind)return; float r=l+w; int i0=fl32(x-r),i1=fl32(x+r),j0=fl32(z-r),j1=fl32(z+r); for(int i=i0;i<=i1;i++)for(int j=j0;j<=j1;j++)near_[sq(i,j)]=1;}
+EXPORT void add_feature(int kind,float x,float z,float dx,float dz,float l,float h,float w,float ex){if(nF>=MAXF)return; ft[nF++]={kind,x,z,dx,dz,l,h,w,ex}; if(kind==1||kind==2)return; float r=kind==3?l+w+h*6:maxf(l,ex>0?ex+h*4.2f:0)+w+2; int i0=fl32(x-r),i1=fl32(x+r),j0=fl32(z-r),j1=fl32(z+r); for(int i=i0;i<=i1;i++)for(int j=j0;j<=j1;j++)near_[sq(i,j)]=1;}
 EXPORT void configure(int g_,int goofy_,int assist_,int snow_){gear=g_;goofy=goofy_;assist=assist_;snowOv=snow_;}
 EXPORT void place(float x,float z,float dx,float dz,float v){ S=State{};S.p={x,0,z};S.yaw=atan2f_(dx,-dz);float h;V3 n;contact(x,z,S.yaw,h,n);S.leg=.9f;S.rest=.95f;S.p.y=h+.9f/n.y;V3 f,s;frameFromGround(n,f,s);S.v=f*v;S.grace=.5f;ev=0;publish(); }
 EXPORT void input(float steer,float tuck,float brake,float weight,int jump,int mod){I={clampf(steer,-1,1),clampf(tuck,0,1),clampf(brake,0,1),clampf(weight,-1,1),(float)jump,(float)mod};}
 EXPORT unsigned step(int n){ const float dt=1/240.f; ev=0; for(int i=0;i<n;i++){ S.tick++;S.tMode+=dt; V3 was=S.p; switch(S.mode){case RIDE:stepRide(dt);break;case AIR:stepAir(dt);break;case GRIND:stepGrind(dt);break;default:stepCrash(dt);} if(S.mode!=GRIND)trees(); walls(was); S.prevJump=I.jump>.5f; float v=len(S.v); S.dist+=v*dt; if(S.mode!=CRASH)S.top=maxf(S.top,v); } publish(); return ev; }
 // ran into somebody: thrown off along the push, most of the speed gone
+EXPORT void shove(float x,float z){ if(S.mode==CRASH)return; S.v.x+=x;S.v.z+=z;S.bal+=.12f; publish(); } // a brush against somebody
 EXPORT void knock(float x,float z){ if(S.mode==CRASH)return; S.v=S.v*.55f; S.v.x+=x;S.v.z+=z; S.v.y+=1.1f; ev=0; crash(WHY_PERSON); publish(); }
 // shape and length of the board or skis: multipliers on the standard one (1 = the gear the tests are written for)
 EXPORT void tune(int g,float sidecut,float edge,float grip,float floats,float pop,float spin){ const Gear&b=BASE[g]; Gear&o=GEAR[g]; o=b; o.sidecut*=clampf(sidecut,.6f,1.7f);o.edgeRate*=clampf(edge,.7f,1.3f);o.maxA*=clampf(grip,.85f,1.15f);o.floatK=minf(.99f,o.floatK*clampf(floats,.8f,1.35f));o.air*=clampf(spin,.7f,1.3f);popK[g]=clampf(pop,.85f,1.15f);}

@@ -19,8 +19,9 @@ vec2 gn(vec2 p){ float e=.35; return vec2(vn(p+vec2(e,0))-vn(p-vec2(e,0)),vn(p+v
 // Two rings of looks ask how far up the blocker is, then the edge is filtered that wide.
 export const few = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
 THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace(/shadow = \(\s*texture\( shadowMap, vec3\( shadowCoord\.xy \+ vogelDiskSample\( 0, 5[\s\S]*?\) \* 0\.2;/, /* glsl */`
-  float near_=0., far_=0., wide=shadowRadius*3.2; for(int i=0;i<4;i++){ vec2 o=vogelDiskSample(i,4,phi)*texelSize*wide; near_+=1.-texture(shadowMap,vec3(shadowCoord.xy+o,shadowCoord.z-.0022)); far_+=1.-texture(shadowMap,vec3(shadowCoord.xy+o,shadowCoord.z-.0110)); }
-  if(near_<.01) shadow=1.; else if(far_>3.99) shadow=0.; else { radius=texelSize*shadowRadius*(.42+.85*min(1.,near_*.5)+2.0*far_*.25); shadow=0.; for(int i=0;i<${few ? 6 : 16};i++) shadow+=texture(shadowMap,vec3(shadowCoord.xy+vogelDiskSample(i,${few ? 6 : 16},phi)*radius,shadowCoord.z)); shadow/=${few ? '6.' : '16.'}; }`);
+  // the same points for every pixel (turned only a hair), or the edge breaks into dots
+  float near_=0., far_=0., wide=shadowRadius*2.7, tw=phi*${few ? '.07' : '.04'}; for(int i=0;i<${few ? 5 : 9};i++){ vec2 o=vogelDiskSample(i,${few ? 5 : 9},0.)*texelSize*wide; near_+=1.-texture(shadowMap,vec3(shadowCoord.xy+o,shadowCoord.z-.0022)); far_+=1.-texture(shadowMap,vec3(shadowCoord.xy+o,shadowCoord.z-.0110)); } near_/=${few ? '5.' : '9.'}; far_/=${few ? '5.' : '9.'};
+  if(far_>.999) shadow=0.; else { radius=texelSize*shadowRadius*(.42+.85*min(1.,near_*2.)+1.6*far_); shadow=0.; for(int i=0;i<${few ? 6 : 16};i++) shadow+=texture(shadowMap,vec3(shadowCoord.xy+vogelDiskSample(i,${few ? 6 : 16},tw)*radius,shadowCoord.z)); shadow/=${few ? '6.' : '16.'}; }`);
 if (!THREE.ShaderChunk.shadowmap_pars_fragment.includes('near_')) console.warn('soft shadows: the library changed');
 // people, lifts and poles stand in the mountains' shadow too, not only the snow under them
 THREE.ShaderChunk.lights_fragment_end += '\n#ifdef STANDS_OUT\n{ float q=mix(1.,sunAt(vW.xz),outside); reflectedLight.directDiffuse*=q; reflectedLight.directSpecular*=q; }\n#endif\n';

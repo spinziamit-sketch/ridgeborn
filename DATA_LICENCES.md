@@ -45,6 +45,8 @@ Spellings: OpenStreetMap writes the Gudauri run "Frini" and its lift "Firni"; th
 ### Snow parks and magic carpets
 - Magic carpets are mapped in OpenStreetMap (ODbL): position, length and name, with brand names taken out (`tools/carpets.py`). A carpet that would cross the middle of a run is left out. Zermatt's two lie outside our area. UNVERIFIED: speed (0.8 m/s), width, huts, and how each roof looks.
 - Park areas and names are from OpenStreetMap; the order and size of kickers, boxes and rails is ours everywhere. "Vans" was taken out of the name of Mayrhofen's park.
+- Every park that OpenStreetMap maps inside the ground we built is in the game. Left out because they lie outside it: in Tignes two more snow parks, Half-Pipe Val Claret, Easy Border, Boarder Cross and the freestyle stadiums; in Val Thorens BK Park and Pixel Area; in Les Arcs the larger part of Apocalypse Park. Left out on purpose: a timed run that carries a car brand's name.
+- INVENTED: the half-pipes (one in each resort except Zermatt) and every table, rainbow and kinked rail. They stand where the real ground is straight, even and steep enough inside a real park.
 - INVENTED: "Ridgeborn Park" in Bansko and in Zermatt. No usable park is mapped inside our area there, so we built our own beside a real run, under our own name. The ground is real.
 - The sun stands 21.5 degrees high everywhere, at the hour that lights most runs of each resort. Shadows of the mountains are computed from the real terrain (`tools/sun.py`).
 

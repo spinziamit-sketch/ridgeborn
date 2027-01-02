@@ -19,14 +19,14 @@
   <main id="cup" aria-label="Competition"><div></div></main>
   <main id="home">
     <h1 class="vh">Ridgeborn. Ski and snowboard on real mountains</h1>
-    <header><b class="brand">Ridgeborn</b><button type="button" id="hnet" data-act="riders"><i></i><span>Online</span></button><button type="button" data-act="mute" id="hsound">Sound on</button><button type="button" data-open="#about">About</button></header>
-    <button type="button" class="arr" id="hprev" data-act="prev" aria-label="Previous mountain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button><button type="button" class="arr" id="hnext" data-act="next" aria-label="Next mountain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
-    <div id="dock"><button type="button" id="hwhere" data-act="mountains"></button><div id="hgear"></div><button type="button" class="main" id="hride" data-act="start">Ride</button><div class="two"><button type="button" id="hcup" data-act="compete">Compete with friends</button><button type="button" id="hlearn" data-act="learn">Learn to ride</button></div><button type="button" id="hdaily" data-act="daily"></button></div>
-    <nav id="hnav"><button type="button" data-act="mountains">Mountains</button><button type="button" data-act="studio">Rider</button><button type="button" data-act="gearshop" id="hboard">Skis</button><button type="button" data-act="missions">Missions</button><button type="button" data-act="career">Progress</button></nav>
+    <header><b class="brand">Ridgeborn</b><nav id="hnav"><button type="button" data-act="world">Map</button><button type="button" data-act="studio">Rider</button><button type="button" data-act="gearshop" id="hboard">Skis</button><button type="button" data-act="tricks">Tricks</button><button type="button" data-act="missions">Missions</button><button type="button" data-act="career">Progress</button></nav><button type="button" id="hnet" data-act="riders"><i></i><span>Online</span></button><button type="button" data-act="mute" id="hsound" aria-label="Sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="m17 9.5 5 5m0-5-5 5"/></svg></button><button type="button" data-open="#about">About</button></header>
+    <div id="dock"><p id="hwhere"></p><div id="hgear"></div><button type="button" class="main" id="hride" data-act="start">Ride</button><div class="two"><button type="button" id="hcup" data-act="compete">Compete with friends</button><button type="button" id="hlearn" data-act="learn">Learn to ride</button></div></div>
+    <button type="button" id="hdaily" data-act="daily"></button>
+    <ul id="hstrip" aria-label="Mountains"></ul>
   </main>
 
   <div id="labels" hidden></div>
-  <div id="names" aria-hidden="true"></div>
+  <div id="names" aria-hidden="true"></div><div id="shouts" aria-hidden="true"></div>
   <aside id="panel">
     <button id="grab" type="button" aria-label="Expand or shrink the panel"></button>
     <header><button type="button" id="rhome" data-act="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 12 4l9 8M6 10v10h12V10"/></svg></button><button type="button" id="rbtn" data-act="world"><b id="rname"></b><span id="rarea"></span></button><button type="button" id="back" data-act="map" hidden>Back to riding</button></header>
@@ -36,7 +36,7 @@
   </aside>
   <aside id="studio" class="sheet"><header><h2>Workshop</h2><button type="button" data-act="sheet" class="x">Close</button></header><nav id="shoptabs" role="tablist"></nav><div class="in"></div><div class="cta"><button type="button" class="main" data-act="sheet">Done</button><button type="button" data-look="any">Surprise me</button></div></aside>
   <aside id="career" class="sheet"><header><h2 id="ctitle">Progress</h2><button type="button" data-act="sheet" class="x">Close</button></header><div class="in" id="cbody"></div></aside>
-  <section id="world" aria-label="Pick your mountain"><header id="wtop"><h2>Pick your mountain</h2><button type="button" data-act="sheet" class="x">Close</button></header><div id="wbot"><div id="spot" hidden></div><div id="lands" role="group" aria-label="Fly to"></div></div></section>
+  <section id="world" aria-label="Pick your mountain"><header id="wtop"><h2>Pick your mountain</h2><button type="button" data-act="sheet" class="x">Close</button></header><div id="wbot"><div id="spot" hidden></div><div id="wours" role="group" aria-label="Mountains you can ride"></div><div id="lands" role="group" aria-label="Fly to"></div></div></section>
   <div id="pins"></div>
   <div id="mapctl"><button type="button" data-map="in" aria-label="Zoom in">+</button><button type="button" data-map="out" aria-label="Zoom out">−</button><button type="button" data-map="left" aria-label="Turn left">↺</button><button type="button" data-map="right" aria-label="Turn right">↻</button><button type="button" data-map="home">Whole area</button><button type="button" data-act="studio">Rider and gear</button><button type="button" data-open="#about">About</button></div>
 
@@ -54,6 +54,7 @@
   <button id="prompt" type="button" data-act="use" hidden><kbd>F</kbd><span></span></button>
   <div id="invite" role="status" hidden><p></p><button type="button" class="main" data-act="join">Join</button><button type="button" data-act="nojoin">Not now</button></div>
   <div id="lesson" role="status" hidden><ol aria-hidden="true"></ol><b></b><span></span><button type="button">Skip</button></div>
+  <div id="combo"><small></small><strong></strong><span></span></div>
   <div id="msg" role="status"><strong></strong><span></span></div>
   <div id="touch"><div id="pad"></div><div id="knob"><i></i></div><button type="button" data-hold="brake">Brake</button><button type="button" data-hold="mod">Grab</button><button type="button" data-hold="jump">Jump</button></div>
   <section id="card" aria-label="Run result" hidden></section>
@@ -68,7 +69,8 @@
       <tr><td>Tuck or push, front flip</td><td>↑</td><td>RT</td><td>Drag up</td></tr>
       <tr><td>Brake, backflip</td><td>↓</td><td>LT</td><td>Brake</td></tr>
       <tr><td>Jump: hold, let go</td><td>Space</td><td>A</td><td>Jump</td></tr>
-      <tr><td>Grab, butter on snow</td><td>Shift</td><td>X</td><td>Grab</td></tr>
+      <tr><td>Grab in the air (add an arrow for another grab)</td><td>Shift</td><td>X</td><td>Grab</td></tr>
+      <tr><td>Butter on snow, press with ↑ ↓</td><td>Shift</td><td>X</td><td>Grab</td></tr>
       <tr><td>Board a lift, take a break</td><td>F</td><td>D-pad up</td><td>Button</td></tr>
       <tr><td>Say something online</td><td>T</td><td></td><td>Say</td></tr>
       <tr><td>Map, camera, restart</td><td>M, C, R</td><td>View, Y, D-pad down</td><td>Buttons</td></tr>

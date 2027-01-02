@@ -19,13 +19,14 @@ export async function loadCore() {
       const n = Math.min(trees.length, e.max_trees()), t = new Float32Array(mem, e.buf_trees(), n * 3);
       for (let i = 0; i < n; i++) t.set(trees[i], i * 3);
       e.set_trees(n); const nw = Math.min(walls.length >> 2, e.max_walls()); new Float32Array(mem, e.buf_walls(), nw * 4).set(nw * 4 < walls.length ? walls.slice(0, nw * 4) : walls); e.set_walls(nw); e.clear_features();
-      for (const f of features) e.add_feature(['kicker', 'box', 'rail'].indexOf(f.kind), ...f.at, ...f.dir, f.len, f.h, f.w);
+      for (const f of features) e.add_feature(['kicker', 'box', 'rail', 'pipe'].indexOf(f.kind), ...f.at, ...f.dir, f.len, f.h, f.w, f.ex || 0);
     },
     configure(c) { e.configure(c.gear === 'board' ? 1 : 0, c.goofy ? 1 : 0, c.assist, c.snow ?? -1); },
     tune(gear, t) { e.tune(gear === 'board' ? 1 : 0, t.sidecut || 1, t.edge || 1, t.grip || 1, t.float || 1, t.pop || 1, t.spin || 1); },
     place(x, z, dx, dz, v) { e.place(x, z, dx, dz, v); return read(); },
     input(i) { e.input(i.steer || 0, i.tuck || 0, i.brake || 0, i.weight || 0, i.jump ? 1 : 0, i.mod ? 1 : 0); },
     step(n) { const ev = e.step(n) >>> 0; read(); return ev; },
+    shove(x, z) { e.shove(x, z); return read(); },
     knock(x, z) { e.knock(x, z); return read(); },
     height: (x, z) => e.height(x, z), ray: (ax, az, bx, bz) => e.wall_ray(ax, az, bx, bz),
     patch(x, z, st, nx, nz) { e.sample_patch(x, z, st, nx, nz); return new Float32Array(mem, e.buf_patch(), nx * nz); },
