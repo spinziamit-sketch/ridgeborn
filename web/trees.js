@@ -14,8 +14,8 @@ export class Forest {
       void main(){ vec4 c=mix(texture2D(tC,vA),texture2D(tC,vB),vM); vec2 g=fwidth(vA)*4096.; float lod=max(0.,log2(max(g.x,g.y))); float a=c.a*(1.+lod*.26); a=clamp((a-.45)/max(fwidth(a),.12)+.5,0.,1.); if(a<.06) discard;
         vec3 n=mix(texture2D(tN,vA).xyz,texture2D(tN,vB).xyz,vM); float ao=n.z; vec2 q=n.xy*2.-1.; vec3 N=normalize(vR*q.x+vec3(0,1,0)*q.y+vD*sqrt(max(.05,1.-dot(q,q))));
         float snow=smoothstep(.30,.55,dot(c.rgb,vec3(.33))); vec3 al=c.rgb; vec3 tint=vK<.5?vec3(.40,.50,.42):vK<1.5?vec3(.86,.92,.80):vK<2.5?vec3(1.3,1.5,1.25):vec3(.74,.74,.76); if(vK>2.5) al=mix(vec3(dot(al,vec3(.4,.45,.15))),al,.55); al*=mix(tint*(.75+.5*vT),vec3(1.),snow);
-        float nl=dot(N,sunDir); float lit=clamp((nl+.22)/1.22,0.,1.)*mix(.22,1.,smoothstep(.12,.75,ao))*vS; vec3 v=normalize(vW-cameraPosition); float thru=pow(max(dot(v,sunDir),0.),6.)*.35*(1.-snow)*vS;
-        vec3 o=al*(sunE*(lit+thru)+mix(skyG,skyU,N.y*.5+.5)*(.25+.85*ao)); gl_FragColor=vec4(throughAir(o,vW),a);
+        float nl=dot(N,sunDir); float lit=clamp((nl+.22)/1.22,0.,1.)*mix(.22,1.,smoothstep(.12,.75,ao))*vS; vec3 v=normalize(vW-cameraPosition); float thru=pow(max(dot(v,sunDir),0.),6.)*.60*(1.-snow)*vS;
+        vec3 o=al*(sunE*(lit+thru)+mix(skyG,skyU,N.y*.5+.5)*(.40+.85*ao)); gl_FragColor=vec4(throughAir(o,vW),a);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }` });

@@ -1,5 +1,5 @@
 // Small building kit: coloured boxes, tubes and lines merged into one mesh.
-import * as THREE from 'three'; import { air, AIR } from './air.js'; import { airy } from './world.js';
+import * as THREE from 'three'; import { air, AIR, NOISE } from './air.js'; import { airy } from './world.js';
 const C = new THREE.Color();
 export class Kit {
   constructor() { this.P = []; this.N = []; this.C = []; }
@@ -17,7 +17,14 @@ export class Kit {
 export const mirror = { map: null, all: new Set(), set(t) { this.map = t; for (const m of this.all) { m.envMap = t; m.needsUpdate = true; } } };
 export const shiny = (m, k = .5) => { m.envMapIntensity = k; m.envMap = mirror.map; mirror.all.add(m); return m; };
 export function skyMirror(renderer) { const s = new THREE.Scene(), m = new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: 'varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying vec3 d; void main(){ vec3 v=normalize(d); float h=v.y; vec3 sky=mix(vec3(.78,.88,1.02),vec3(.07,.20,.56),pow(clamp(h,0.,1.),.55)); float r=.10+.07*sin(atan(v.x,v.z)*5.)+.05*sin(atan(v.x,v.z)*13.+1.); vec3 c=h>r?sky:mix(vec3(.95,.98,1.05),vec3(.50,.60,.76),smoothstep(0.,1.,sin(atan(v.x,v.z)*9.)*.5+.5)*smoothstep(-.1,.1,h)); if(h<-.02) c=vec3(.86,.91,1.); c+=vec3(1.,.93,.8)*14.*smoothstep(.985,.998,dot(v,normalize(vec3(.5,.62,.6)))); gl_FragColor=vec4(c,1.); }' }); s.add(new THREE.Mesh(new THREE.SphereGeometry(5, 48, 32), m)); const p = new THREE.PMREMGenerator(renderer), t = p.fromScene(s, .01).texture; m.dispose(); return t; }
-export const paint = (o = {}) => shiny(airy(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .42, metalness: .12, ...o })), .45);
+// painted metal, with photographed boards where the colour is brown and photographed concrete where it is stone grey; `cap`: fresh snow lies on whatever faces up
+export const paint = (o = {}, cap = 0) => { const m = shiny(airy(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .42, metalness: .12, ...o })), .45), old = m.onBeforeCompile; m.onBeforeCompile = s => { old(s); s.fragmentShader = `uniform highp sampler2DArray tW; float gRough=0.; vec3 gBump=vec3(0.);\n` + NOISE + '\n' + s.fragmentShader
+  .replace('#include <color_fragment>', `#include <color_fragment>
+    { vec3 k=vColor.rgb, gn_=normalize(cross(dFdx(vW),dFdy(vW))); float wood=step(k.r,.40)*step(k.b*1.45,k.g)*step(k.g*1.2,k.r), stone=step(k.b+.012,k.r)*step(k.r-k.b,.05)*step(.25,k.r), far_=smoothstep(140.,30.,length(vW-cameraPosition))*outside;
+      if(wood+stone>.5&&far_>0.){ vec3 a=abs(gn_); vec2 u=a.y>.6?vW.xz:a.x>a.z?vW.zy:vW.xy; vec3 t=texture(tW,vec3(wood>.5?u*.8:u*.3,wood>.5?0.:4.)).rgb; diffuseColor.rgb*=mix(1.,t.z*2.,far_); vec2 b=(t.xy*2.-1.)*far_; gBump=a.y>.6?vec3(b.x,0.,b.y):a.x>a.z?vec3(0.,b.y,b.x):vec3(b.x,b.y,0.); gRough=.45; }
+      else if(outside>.5) diffuseColor.rgb*=.90+.16*vn(vW.xz*1.3+vW.y*2.1); // weather
+      ${cap ? 'float up=max(gn_.y,-gn_.y*0.), sn=smoothstep(.72,.90,up+(vn(vW.xz*3.1)-.5)*.22)*outside; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.90,.92,.95),sn); gRough=mix(gRough,.5,sn); gBump+=vec3(vn(vW.xz*9.)-.5,0.,vn(vW.xz*9.+7.)-.5)*.5*sn;' : ''} }`)
+  .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal=normalize(normal+(viewMatrix*vec4(gBump,0.)).xyz);').replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=min(1.,roughnessFactor+gRough);'); }; m.customProgramCacheKey = () => 'paint' + cap; return m; };
 export const glass = (o = {}) => shiny(airy(new THREE.MeshPhysicalMaterial({ color: 0x2b3a42, roughness: .04, metalness: 0, transparent: true, opacity: .34, side: THREE.DoubleSide, depthWrite: false, ...o })), 1.5);
 
 // Lines with a width in metres, never thinner than `px` pixels on screen.

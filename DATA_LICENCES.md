@@ -20,7 +20,7 @@ Checked 30 Dec 2026 through web search summaries plus live requests where noted.
 | [Overture Maps](https://docs.overturemaps.org/attribution/) buildings, release 2026-12-16 | House outlines in Austria | ODbL (OpenStreetMap outlines, plus Microsoft outlines) | Credit OpenStreetMap contributors, Overture Maps and Microsoft; share-alike on derived databases | Used |
 | [High Resolution Canopy Height Maps by Meta and WRI](https://registry.opendata.aws/dataforgood-fb-forests/), v1, 1 m | Trees of Gudauri and Bansko, and taking the forest off the 30 m heights there | CC BY 4.0, commercial use allowed. Confirmed through search summaries of the AWS registry page | "Meta and World Resources Institute (WRI) 2024, source imagery © 2016 Maxar", the licence, and that the data was changed | Used |
 | MakeHuman base mesh and clothing assets | Rider bodies and faces | CC0, commercial use allowed | None (credited anyway) | Used, heavily reworked |
-| [Poly Haven](https://polyhaven.com/license) | Snow and rock textures | CC0, commercial use allowed | None (credited anyway) | Used in the prototype |
+| [Poly Haven](https://polyhaven.com/license) | Photographed surfaces with their normal maps: snow_02, snow_floor, snow_03, rock_face_03, planks_brown_10, brown_planks_03, rock_wall_10, painted_plaster_wall, concrete_wall_008; tree scans | CC0, commercial use allowed | None (credited anyway) | Used, packed by `tools/textures.py` |
 | [three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE) r187 | Browser 3D library | MIT, commercial use allowed | Keep the licence text | Bundled, licence file in `ski/web/lib/` |
 | [meshoptimizer](https://github.com/zeux/meshoptimizer) 0.22 (simplifier only) | Makes lighter versions of dense meshes | MIT, commercial use allowed | Keep the licence text | Bundled, `web/lib/meshoptimizer-LICENSE.txt` |
 | Archivo typeface | Interface text | SIL Open Font License 1.1, commercial use allowed (licence file read) | Keep the licence | Bundled, `web/data/archivo-LICENSE.txt` |
@@ -41,6 +41,12 @@ Nine resorts: Zermatt (swisstopo), Val Thorens, Les Arcs, Val d'Isère and Courc
 ### Gudauri and Bansko: how exact they are
 No open laser survey of Georgia or Bulgaria was found, so the ground there is the 30 m Copernicus surface with the forest taken off (`tools/fetch_world.py`). Peaks, ridges, valleys and slope angles over about 50 m are measured. UNVERIFIED: anything smaller, the cut of the ski roads, house heights where OpenStreetMap has none, and the red colour of Sadzele 1 and Sadzele 3 (OpenStreetMap gives them no difficulty). Runs that climbed because of the coarse data were smoothed until they fall, by at most 12 m. FABDEM was not used: its licence is non-commercial.
 Spellings: OpenStreetMap writes the Gudauri run "Frini" and its lift "Firni"; the game uses "Firni" for both. Bansko's names are transliterated from Bulgarian.
+
+### Snow parks and magic carpets
+- Magic carpets are mapped in OpenStreetMap (ODbL): position, length and name, with brand names taken out (`tools/carpets.py`). A carpet that would cross the middle of a run is left out. Zermatt's two lie outside our area. UNVERIFIED: speed (0.8 m/s), width, huts, and how each roof looks.
+- Park areas and names are from OpenStreetMap; the order and size of kickers, boxes and rails is ours everywhere. "Vans" was taken out of the name of Mayrhofen's park.
+- INVENTED: "Ridgeborn Park" in Bansko and in Zermatt. No usable park is mapped inside our area there, so we built our own beside a real run, under our own name. The ground is real.
+- The sun stands 21.5 degrees high everywhere, at the hour that lights most runs of each resort. Shadows of the mountains are computed from the real terrain (`tools/sun.py`).
 
 ## Rules
 - Keep OSM/OpenSkiMap-derived data in its own files, separate from swisstopo terrain and our own hand edits, so share-alike stays contained. Be ready to publish that derived database.

@@ -52,7 +52,7 @@ export class View {
             float rough=A.r*.5+B.r*.35+B.g*.35+A.g*.2+(E.r-.5)*.3, led=A.b*.45+B.b*.55+(E.b-.5)*.25; float sn=smoothstep(-.05,.05,f-(1.-led)*.75-.10); vec3 rk=mix(vec3(.17,.155,.14),min(lo,vec3(.30)),.45)*(.30+1.05*rough); vec3 st=mix(rk,vec3(.86,.885,.915),sn); a=mix(a,st,wall*.88);
             q+=vec2((A.r-.5)*.5+(B.g-.5)*.4)*vec2(sign(q.x)*wx,sign(q.y)*(1.-wx))*wall; ny=mix(ny,ny*(.6+.8*led),wall*.6); }
           float lum=dot(a,vec3(.3,.5,.2)), bare=1.-smoothstep(.34,.62,lum), close=smoothstep(3800.,500.,dist);
-          if(close>0.){ vec2 rn=texture2D(rN,p*.021).xy-.5; float d1=dot(texture2D(rD,p*.03).rgb,vec3(.33)); a*=mix(1.,.55+d1*2.6,close*bare*(1.-wall)*.8); q+=rn*.8*close*bare*(1.-wall); q+=gn(p*.021)*.035*(1.-bare)*close; }
+          if(close>0.){ vec2 rn=texture2D(rN,p*.021).xy-.5; float d1=dot(texture2D(rD,p*.03).rgb,vec3(.33)); d1*=d1; a*=mix(1.,.55+d1*2.6,close*bare*(1.-wall)*.8); q+=rn*.8*close*bare*(1.-wall); q+=gn(p*.021)*.035*(1.-bare)*close; }
           vec3 N=normalize(vec3(q.x,ny,q.y)); float nl=max(dot(N,sunDir),0.);
           vec3 sun=sunE*nl*sh, sky=mix(skyG,skyU,.5*N.y+.5)*(.18+.82*ao)+sunE*(1.-ao)*.20*max(sunDir.y,.1);
           vec3 c=a*(sun+sky); vec3 vd=normalize(cameraPosition-vW), hv=normalize(sunDir+vd); c+=sunE*sh*(1.-bare)*step(.001,nl)*.045*pow(max(dot(N,hv),0.),18.);
@@ -64,17 +64,18 @@ export class View {
       const o = new THREE.Group(); for (const t of tiles(G, kind === 'FAR' ? 2600 : 9000)) o.add(new THREE.Mesh(t, m)); this.scene.add(o); return o; };
     this.far = mk(V.far, 'FAR', V.farC, V.farN, F.far); this.out = mk(V.out, 'OUT', V.outC, V.outN, V.out);
   }
-  houses(ground) {
+  houses(ground, walls) {
     const { n, P, k } = this.V.town, K = new Float32Array(n * 2), G = new Float32Array(n), g = new THREE.BufferGeometry(); for (let i = 0; i < n; i++) { G[i] = ground(P[i * 3], P[i * 3 + 2]); K[i * 2] = k[i] >> 6; K[i * 2 + 1] = (k[i] & 63); }
     g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('iK', new THREE.BufferAttribute(K, 2)); g.setAttribute('gy', new THREE.BufferAttribute(G, 1)); g.computeVertexNormals(); g.computeBoundingSphere();
-    const m = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { ...air, timber: { value: resort.timber ?? .35 } }, vertexShader: 'attribute vec2 iK; attribute float gy; varying float vG; varying vec2 vK; varying vec3 vW,vN2; void main(){ vG=gy; vK=iK; vW=position; vN2=normal; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }',
-      fragmentShader: /* glsl */`varying float vG; uniform float timber; varying vec2 vK; varying vec3 vW,vN2; ${AIR}${NOISE}
-      void main(){ vec3 N=normalize(vN2); if(!gl_FrontFacing) N=-N; vec3 a; float dist=length(vW-cameraPosition);
+    const m = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { ...air, timber: { value: resort.timber ?? .35 }, tW: { value: walls } }, vertexShader: 'attribute vec2 iK; attribute float gy; varying float vG; varying vec2 vK; varying vec3 vW,vN2; void main(){ vG=gy; vK=iK; vW=position; vN2=normal; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }',
+      fragmentShader: /* glsl */`varying float vG; uniform float timber; varying vec2 vK; varying vec3 vW,vN2; uniform highp sampler2DArray tW; ${AIR}${NOISE}
+      vec3 ph=vec3(.5); void photo(float layer,vec2 u){ vec3 t=texture(tW,vec3(u.x,-u.y,layer)).rgb; ph=vec3(t.xy*2.-1.,t.z*2.); } // a photographed wall: its bumps and how light it is
+      void main(){ vec3 N=normalize(vN2), T=vec3(0.); if(!gl_FrontFacing) N=-N; vec3 a; float dist=length(vW-cameraPosition);
         float big=step(31.5,vK.y), sd=fract((vK.y-32.*big)*.1373+.11);
         if(vK.x>1.5) a=vec3(.17,.105,.06)*(.7+.5*vn(vW.xz*3.)); else if(vK.x>.5) a=vec3(.86,.885,.915);
         else if(big>.5){ // residences: larch cladding or render, a balcony on most bays, real depth behind the rail
           vec2 t=normalize(vec2(-N.z,N.x)+1e-5); float s=dot(vW.xz,t), f=vW.y, hg=f-vG, near=smoothstep(320.,60.,dist); float pick=fract(sd*17.3), cream=step(timber,fract(sd*7.31)); vec3 larch=pick<.3?vec3(.40,.235,.115):pick<.55?vec3(.27,.155,.082):pick<.8?vec3(.165,.098,.058):vec3(.33,.265,.20), wall=mix(larch,mix(vec3(.72,.67,.58),vec3(.60,.56,.50),pick),cream), rail=cream>.5?vec3(.24,.14,.075):larch*(pick<.55?.62:1.55);
-          vec2 g=vec2(s/3.6+fract(sd*9.),f/2.85+fract(sd*13.)), id=floor(g), c=fract(g); float grain=.86+.28*vn(vec2(s*.8,f*7.)), boards=1.-near*.40*(1.-cream)*smoothstep(.44,.5,abs(fract(f*4.6)-.5)); vec3 plain=wall*grain*boards; plain=mix(plain,vec3(.42,.40,.37)*(.90+.12*vn(vec2(s,f)*2.4)+.10*vn(vec2(s*.5,f*.25))),step(hg,2.7)); a=plain;
+          vec2 g=vec2(s/3.6+fract(sd*9.),f/2.85+fract(sd*13.)), id=floor(g), c=fract(g); float grain=.86+.28*vn(vec2(s*.8,f*7.)), base=step(hg,2.7); T=vec3(t.x,0.,t.y); photo(base>.5?(pick<.5?2.:4.):cream>.5?3.:pick<.5?1.:0.,vec2(s,f)/(base>.5?(pick<.5?2.3:4.2):cream>.5?3.:1.25)); ph.z=mix(1.,ph.z,smoothstep(700.,200.,dist)); vec3 plain=mix(wall*mix(grain,1.,near),vec3(.33,.315,.295),base)*ph.z; a=plain;
           float col=h21(vec2(id.x,sd*31.)), bal=step(.24,col)*step(3.0,hg), win=(1.-step(.24,col))*step(.6,hg); vec3 v=normalize(vW-cameraPosition); float vn_=max(-dot(v,N),.16); vec2 off=vec2(dot(v.xz,t)/3.6,v.y/2.85)/vn_; vec3 rf=reflect(v,N); vec3 glass=mix(vec3(.018,.022,.028),mix(haze,skyU*1.2,clamp(rf.y*1.4,0.,1.)),.20+.25*pow(1.-vn_,3.)); float lit=step(.93,h21(id+sd*7.)); glass=mix(glass,vec3(.95,.62,.30)*.55,lit*.7); float gl=0.;
           float open=bal*step(abs(c.x-.5),.44)*step(c.y,.87);
           if(open>.5){ float slat=mix(.8,step(.16,fract(s*6.5)),near); if(c.y<.36&&(slat>.5||c.y>.31||c.y<.07)) a=rail*(.85+.3*vn(vec2(s*9.,f)))*mix(.8,1.,slat); else if(c.y<.395) a=vec3(.86,.89,.93); else { vec2 p=c+off*1.15; float dim=.50; if(abs(p.x-.5)>.44) a=plain*.42; else if(p.y>.87) a=vec3(.10,.075,.055); else if(p.y<.02) a=vec3(.42,.45,.50); else { vec2 q=abs(p-vec2(.5,.38)); if(q.x<.36&&q.y<.36){ if(q.x>.335||q.y>.335||abs(q.x-.12)<.014) a=vec3(.50,.47,.42)*dim; else { a=glass; gl=1.; } } else a=wall*dim*grain; } } }
@@ -85,12 +86,13 @@ export class View {
             #include <colorspace_fragment>
             return; } a=mix(a,avg,blur); }
         else { vec2 t=normalize(vec2(-N.z,N.x)+1e-5); float s=dot(vW.xz,t), f=vW.y; float wood=step(.36,fract(sd*7.31))*(1.-big); vec3 w1=mix(vec3(.16,.09,.048),vec3(.33,.20,.105),fract(sd*3.7)), w2=mix(vec3(.74,.71,.65),vec3(.60,.575,.53),fract(sd*5.1)); a=mix(w2,w1,wood); float near=smoothstep(260.,40.,dist);
-          a*=1.-near*wood*.45*smoothstep(.42,.5,abs(fract(f*5.)-.5)); a*=mix(.93+.14*vn(vec2(s*.9,f*.9)),.84+.32*vn(vec2(s*.7,f*6.)),wood); a*=1.-.10*smoothstep(.55,.8,vn(vec2(s*.8,f*.12+sd*9.))); a*=mix(1.,.80,big*near*smoothstep(.035,.0,abs(fract(f/2.85+fract(sd*13.))-.06)));
+          { float hg=f-vG, foot=step(hg,1.5+sd)*step(.3,fract(sd*11.7))*(1.-big); T=vec3(t.x,0.,t.y); photo(foot>.5?2.:wood>.5?(fract(sd*23.)<.7?0.:1.):3.,vec2(s,f)/(foot>.5?2.1:wood>.5?1.3:2.8)); a=mix(a,vec3(.27,.25,.23),foot); wood*=1.-foot; ph.z=mix(1.,ph.z,smoothstep(700.,200.,dist)); a*=ph.z; } a*=mix(.93+.14*vn(vec2(s*.9,f*.9)),.84+.32*vn(vec2(s*.7,f*6.)),wood); a*=1.-.10*smoothstep(.55,.8,vn(vec2(s*.8,f*.12+sd*9.))); a*=mix(1.,.80,big*near*smoothstep(.035,.0,abs(fract(f/2.85+fract(sd*13.))-.06)));
           vec2 g=vec2(s/mix(2.7,3.4,big)+fract(sd*9.),f/2.85+fract(sd*13.)), c=fract(g); float has=step(.22,h21(floor(g)+sd)); vec2 e=mix(vec2(.17,.21),vec2(.40,.24),big); vec2 q=abs(c-vec2(.5,.56)); float win=has*step(q.x,e.x)*step(q.y,e.y), fr=has*step(q.x,e.x+.035)*step(q.y,e.y+.035); win*=smoothstep(5000.,2500.,dist);
           float bar=near*(1.-big)*step(q.x,.018); vec3 rf=reflect(normalize(vW-cameraPosition),N); vec3 gl=mix(vec3(.02,.025,.03),mix(haze,skyU*1.2,clamp(rf.y*1.4,0.,1.)),.28); a=mix(a,vec3(.75,.74,.70),(fr-win)*near*(1.-big)); if(win>.5&&bar<.5){ gl_FragColor=vec4(throughAir(gl+a*0.,vW),1.);
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
             return; } }
+        if(vK.x<.5) N=normalize(N+(T*ph.x+vec3(0.,1.,0.)*ph.y)*1.1*smoothstep(260.,30.,dist)); else if(vK.x<1.5) N=normalize(N+vec3(gn(vW.xz*.7)+.5*gn(vW.xz*2.9),0.).xzy*.22);
         float sh=sunAt(vW.xz), nl=max(dot(N,sunDir),0.); vec3 c=a*(sunE*nl*sh+mix(skyG,skyU,.5*N.y+.5)*(.55+.45*smoothstep(-1.,1.,N.y+.6))+sunE*max(sunDir.y,.1)*.30*(.5-.5*N.y)*sh); gl_FragColor=vec4(throughAir(c,vW),1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
