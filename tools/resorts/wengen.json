@@ -1,0 +1,185 @@
+{
+ "id": "wengen",
+ "epsg": 2056,
+ "resort": "Wengen",
+ "area": "",
+ "country": "Switzerland",
+ "origin": [
+  2640300,
+  1160700
+ ],
+ "y0": 1700,
+ "box": [
+  2637200,
+  2643400,
+  1157800,
+  1163600
+ ],
+ "far": [
+  2630000,
+  1171000
+ ],
+ "mid": [
+  2637100,
+  1163900
+ ],
+ "sat": [
+  2629000,
+  1172000
+ ],
+ "cop": [
+  2599000,
+  1202000
+ ],
+ "scenes": [
+  "32/T/MS/2026/3/S2B_32TMS_20260319_0_L2A",
+  "32/T/LS/2026/3/S2A_32TLS_20260319_1_L2A",
+  "32/T/MT/2026/3/S2B_32TMT_20260319_0_L2A",
+  "32/T/LT/2026/3/S2A_32TLT_20260319_1_L2A"
+ ],
+ "scenesFar": [
+  "32/T/MS/2025/3/S2C_32TMS_20250319_0_L2A",
+  "32/T/LS/2025/3/S2C_32TLS_20250319_0_L2A",
+  "32/T/MT/2025/3/S2C_32TMT_20250319_0_L2A",
+  "32/T/LT/2025/3/S2C_32TLT_20250319_0_L2A"
+ ],
+ "sceneSun": [
+  161.1,
+  41.5
+ ],
+ "treeline": 2000,
+ "ybase": 500,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Eigernordwand": [
+   "Eigernordwand",
+   ""
+  ],
+  "Fallboden": [
+   "Fallboden",
+   ""
+  ],
+  "Tschuggen": [
+   "Tschuggen",
+   ""
+  ],
+  "Sesselbahn Männlichen": [
+   "Männlichen",
+   ""
+  ],
+  "Lauberhorn": [
+   "Lauberhorn",
+   ""
+  ],
+  "Honegg": [
+   "Honegg",
+   ""
+  ],
+  "Läger": [
+   "Läger",
+   ""
+  ],
+  "Wixi": [
+   "Wixi",
+   ""
+  ],
+  "Arven": [
+   "Arven",
+   ""
+  ],
+  "Gummi": [
+   "Gummi",
+   ""
+  ],
+  "Bumps": [
+   "Bumps",
+   ""
+  ],
+  "Drag lift": [
+   "Drag lift",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Tschuggen terrace",
+   2643214,
+   1163304
+  ],
+  [
+   "Arven terrace",
+   2640022,
+   1159606
+  ],
+  [
+   "Honegg terrace",
+   2640873,
+   1160193
+  ],
+  [
+   "Galtbachhoren terrace",
+   2637766,
+   1160436
+  ],
+  [
+   "Eigernordwand terrace",
+   2641031,
+   1158388
+  ],
+  [
+   "Wixi terrace",
+   2638947,
+   1159575
+  ]
+ ],
+ "places": [
+  [
+   "Fallbodenhubel",
+   2640448,
+   1158849
+  ],
+  [
+   "Tupphorn",
+   2638885,
+   1161667
+  ],
+  [
+   "Wyssi Flue",
+   2639168,
+   1157916
+  ],
+  [
+   "Lauberhorn",
+   2639037,
+   1160266
+  ],
+  [
+   "Galtbachhoren",
+   2638586,
+   1159619
+  ],
+  [
+   "Kleine Scheidegg",
+   2640041,
+   1159455
+  ],
+  [
+   "Haaregg",
+   2639962,
+   1158110
+  ],
+  [
+   "Männlichen",
+   2638253,
+   1163109
+  ]
+ ],
+ "minrun": 300
+}

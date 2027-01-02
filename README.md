@@ -4,9 +4,7 @@
 - `web/resorts.js`: list of resorts. Each one is a folder in `web/resorts/`.
 - `web/online.js`, `web/net.js`: other riders, races and tables of best times. Inside a Claude artifact they use its shared room; anywhere else they need the small server below, and without it the game simply runs alone.
 - `server/relay.mjs`: the whole public version in one program without dependencies: `node server/relay.mjs 8080 times.json` serves the game and the online play. Put it behind HTTPS (any Node host).
-- Adding an Austrian resort: the same, with `tools/fetch_at.py`.
-- Adding a resort in a country without open laser scans (Gudauri, Bansko): `tools/osm.py` for runs, lifts and houses, `tools/fetch_world.py` for terrain, photo and forest, then `tools/build_all.sh`. `canopy` in its config names the forest tile.
-- Adding a French resort: write `tools/resorts/NAME.json`, cut runs and lifts out of the OpenSkiMap files, run `tools/fetch_ign.py` for each job, then `tools/build_all.sh NAME RAW_DIR`, and add a line to `web/resorts.js` and an id in `web/catalog.js`.
+- Adding a resort: a row in `tools/resorts.tsv`; `tools/new_resort.py ID RAW OSK PARK config|osm|scenes` (OSK: the OpenSkiMap runs, lifts and ski areas, one feature per line) picks the ground, names, houses and winter pictures; `tools/fetch_all.sh ID RAW`; `tools/build_all.sh ID RAW PARK`; `tools/hero_find.py` and `tools/hero_look.mjs` for a cover place, put it in the config as `hero`, then `tools/hero.mjs` and `tools/hero.py`; `node tools/line.mjs ID HOUR` writes its line in `web/resorts.js` and its pin in `web/catalog.js`; `node tests/resort.mjs ID`, `node tests/walls.mjs ID`, and look at it.
 - `tests/resort.mjs`: rides every run of a resort from top to bottom.
 - `tests/walls.mjs`: throws the rider at walls, stations, pylons and trees, and counts how often one gets through (must be 0).
 - `tests/online.mjs`: two browsers meet, talk and race through the server.

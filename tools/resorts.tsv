@@ -1,0 +1,24 @@
+cervinia	Cervinia	Italy	Aosta Valley	7.655	45.935	2250	{"rename": {"Testa Grigia": "Testa Grigia"}}
+tonale	Passo Tonale	Italy	Trentino	10.585	46.258	2100	
+chamonix	Chamonix	France	Haute-Savoie	6.862	45.945	2150	{"border":1}
+st-anton	St. Anton	Austria	Tyrol	10.245	47.142	1950	{"rename": {"The North Face": "North Face"}}
+kitzbuehel	Kitzbühel	Austria	Tyrol	12.365	47.43	1800	{"rename": {"Streif-Rennstrecke": "Streif"}}
+verbier	Verbier	Switzerland	Valais	7.255	46.095	2200	{"border":1}
+alpe-dhuez	Alpe d'Huez	France	Isère	6.085	45.105	2050	
+les-deux-alpes	Les Deux Alpes	France	Isère	6.145	45.005	2050	
+avoriaz	Avoriaz	France	Haute-Savoie	6.77	46.19	1850	{"border":1}
+la-plagne	La Plagne	France	Savoie	6.69	45.51	2200	
+meribel	Méribel	France	Savoie	6.575	45.385	2150	{"east": 981100}
+soelden	Sölden	Austria	Tyrol	10.985	46.965	2150	{"border":1}
+davos	Davos	Switzerland	Graubünden	9.815	46.825	2100	
+laax	Laax	Switzerland	Graubünden	9.225	46.845	2050	
+st-moritz	St. Moritz	Switzerland	Graubünden	9.825	46.505	2250	
+saalbach	Saalbach	Austria	Salzburg	12.64	47.39	1850	{"rename": {"Worldcup Zwolferkogel": "Zwölferkogel", "Schattberg Nord Abfahrt": "Schattberg Nord"}}
+livigno	Livigno	Italy	Lombardy	10.12	46.53	2300	
+cortina	Cortina	Italy	Veneto	12.1	46.535	2150	
+val-gardena	Val Gardena	Italy	South Tyrol	11.76	46.555	2150	
+wengen	Wengen	Switzerland	Bern	7.96	46.59	2000	{"rename": {"Lauberhorn Weltcup-Abfahrt": "Lauberhorn Downhill", "Jungfrau Eiger-Run": "Eiger Run"}}
+saas-fee	Saas-Fee	Switzerland	Valais	7.92	46.1	2250	{"border":1}
+serre-chevalier	Serre Chevalier	France	Hautes-Alpes	6.56	44.925	2300	
+hintertux	Hintertux	Austria	Tyrol	11.68	47.075	2050	{"border":1}
+lech	Lech	Austria	Vorarlberg	10.14	47.205	1850	

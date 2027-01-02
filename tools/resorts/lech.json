@@ -1,0 +1,209 @@
+{
+ "id": "lech",
+ "epsg": 25832,
+ "resort": "Lech",
+ "area": "",
+ "country": "Austria",
+ "origin": [
+  586500,
+  5227300
+ ],
+ "y0": 2000,
+ "box": [
+  583400,
+  589600,
+  5224400,
+  5230200
+ ],
+ "far": [
+  576000,
+  5238000
+ ],
+ "mid": [
+  583300,
+  5230500
+ ],
+ "sat": [
+  575000,
+  5239000
+ ],
+ "cop": [
+  545000,
+  5269000
+ ],
+ "scenes": [
+  "32/T/NT/2025/3/S2A_32TNT_20250318_1_L2A",
+  "32/T/PT/2025/3/S2A_32TPT_20250318_0_L2A",
+  "32/T/NS/2025/3/S2A_32TNS_20250318_1_L2A",
+  "32/T/PS/2025/3/S2A_32TPS_20250318_1_L2A"
+ ],
+ "scenesFar": [
+  "32/T/NT/2026/3/S2A_32TNT_20260313_1_L2A",
+  "32/T/PT/2026/3/S2A_32TPT_20260313_1_L2A",
+  "32/T/NS/2026/3/S2A_32TNS_20260313_1_L2A",
+  "32/T/PS/2026/3/S2A_32TPS_20260313_1_L2A"
+ ],
+ "sceneSun": [
+  159.9,
+  40.1
+ ],
+ "treeline": 1850,
+ "ybase": 800,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Seekopfbahn": [
+   "Seekopfbahn",
+   ""
+  ],
+  "Trittalpbahn": [
+   "Trittalpbahn",
+   ""
+  ],
+  "Schlegelkopfbahn I": [
+   "Schlegelkopfbahn I",
+   ""
+  ],
+  "Rüfikopfbahn II": [
+   "Rüfikopfbahn II",
+   ""
+  ],
+  "Balmengratlift": [
+   "Balmengratlift",
+   ""
+  ],
+  "Bergbahn Lech - Oberlech": [
+   "Bergbahn Lech - Oberlech",
+   ""
+  ],
+  "Kriegerhornbahn": [
+   "Kriegerhornbahn",
+   ""
+  ],
+  "Zürsersee": [
+   "Zürsersee",
+   ""
+  ],
+  "Petersbodenbahn": [
+   "Petersbodenbahn",
+   ""
+  ],
+  "Flühenlift": [
+   "Flühenlift",
+   ""
+  ],
+  "Madlochbahn": [
+   "Madlochbahn",
+   ""
+  ],
+  "Rüfikopfbahn I": [
+   "Rüfikopfbahn I",
+   ""
+  ],
+  "Schlegelkopfbahn II": [
+   "Schlegelkopfbahn II",
+   ""
+  ],
+  "Schüttbodenlift": [
+   "Schüttbodenlift",
+   ""
+  ],
+  "Übungshangbahn": [
+   "Übungshangbahn",
+   ""
+  ],
+  "Hinterwieslift": [
+   "Hinterwieslift",
+   ""
+  ],
+  "Schafalplift": [
+   "Schafalplift",
+   ""
+  ],
+  "Zugerbergbahn": [
+   "Zugerbergbahn",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Rüfikopfbahn I terrace",
+   588331,
+   5228301
+  ],
+  [
+   "Schlegelkopfbahn I terrace",
+   585340,
+   5229821
+  ],
+  [
+   "Zürsersee terrace",
+   586551,
+   5225214
+  ],
+  [
+   "Zugerbergbahn terrace",
+   583894,
+   5229173
+  ],
+  [
+   "Kriegerhorn terrace",
+   584446,
+   5230072
+  ],
+  [
+   "Lech terrace",
+   586352,
+   5229068
+  ]
+ ],
+ "places": [
+  [
+   "Lech",
+   586340,
+   5229033
+  ],
+  [
+   "Zürs",
+   588148,
+   5224848
+  ],
+  [
+   "Seekopf",
+   586574,
+   5225278
+  ],
+  [
+   "Kriegerhorn",
+   584347,
+   5229580
+  ],
+  [
+   "Zug",
+   584045,
+   5228099
+  ],
+  [
+   "Rüfikopf",
+   588594,
+   5228191
+  ],
+  [
+   "Mittagspitze",
+   584465,
+   5225849
+  ],
+  [
+   "Kleine Wildgrubenspitze",
+   584944,
+   5224934
+  ]
+ ],
+ "minrun": 300
+}

@@ -1,0 +1,258 @@
+{
+ "id": "livigno",
+ "epsg": 25832,
+ "resort": "Livigno",
+ "area": "",
+ "country": "Italy",
+ "origin": [
+  586400,
+  5153500
+ ],
+ "y0": 2300,
+ "box": [
+  583300,
+  589500,
+  5150600,
+  5156400
+ ],
+ "far": [
+  576000,
+  5164000
+ ],
+ "mid": [
+  583200,
+  5156700
+ ],
+ "sat": [
+  575000,
+  5165000
+ ],
+ "cop": [
+  545000,
+  5195000
+ ],
+ "scenes": [
+  "32/T/NS/2025/2/S2B_32TNS_20250219_0_L2A",
+  "32/T/PS/2025/2/S2B_32TPS_20250219_0_L2A"
+ ],
+ "scenesFar": [
+  "32/T/NS/2025/2/S2C_32TNS_20250224_0_L2A",
+  "32/T/PS/2025/2/S2C_32TPS_20250224_0_L2A"
+ ],
+ "sceneSun": [
+  160.9,
+  30.5
+ ],
+ "treeline": 2300,
+ "ybase": 1200,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Yepi Lift (7)": [
+   "Yepi Lift",
+   ""
+  ],
+  "Amerikan (10)": [
+   "Amerikan",
+   ""
+  ],
+  "Carosello 3000 I (11)": [
+   "Carosello 3000 I",
+   ""
+  ],
+  "Mini Lift Scuola (24)": [
+   "Mini Lift Scuola",
+   ""
+  ],
+  "Fontane Vetta (19)": [
+   "Fontane Vetta",
+   ""
+  ],
+  "Teola Pianoni Bassi (1)": [
+   "Teola Pianoni Bassi",
+   ""
+  ],
+  "Valandrea (29b)": [
+   "Valandrea",
+   ""
+  ],
+  "Monte Sponda (5)": [
+   "Monte Sponda",
+   ""
+  ],
+  "San Rocco (17b)": [
+   "San Rocco",
+   ""
+  ],
+  "Alta Vista (16)": [
+   "Alta Vista",
+   ""
+  ],
+  "Ski School Area (20)": [
+   "Ski School Area",
+   ""
+  ],
+  "Planon Skilift (2)": [
+   "Planon Skilift",
+   ""
+  ],
+  "Pian della Volpe (22)": [
+   "Pian della Volpe",
+   ""
+  ],
+  "Livigno-Tagliede (25)": [
+   "Livigno-Tagliede",
+   ""
+  ],
+  "Tagliede - Costaccia (27)": [
+   "Tagliede - Costaccia",
+   ""
+  ],
+  "Valandrea - Vetta (28)": [
+   "Valandrea - Vetta",
+   ""
+  ],
+  "Blesaccia I (15)": [
+   "Blesaccia I",
+   ""
+  ],
+  "Valfin Monte della Neve (4)": [
+   "Valfin Monte della Neve",
+   ""
+  ],
+  "Carosello 3000 II (12)": [
+   "Carosello 3000 II",
+   ""
+  ],
+  "Botarel (29a)": [
+   "Botarel",
+   ""
+  ],
+  "Easy Lift (6)": [
+   "Easy Lift",
+   ""
+  ],
+  "Baby Lac Salin (13)": [
+   "Baby Lac Salin",
+   ""
+  ],
+  "Campo Scuola (23)": [
+   "Campo Scuola",
+   ""
+  ],
+  "San Rocco (17a)": [
+   "San Rocco",
+   ""
+  ],
+  "Palipert (9)": [
+   "Palipert",
+   ""
+  ],
+  "Cassana (30)": [
+   "Cassana",
+   ""
+  ],
+  "Sciovia del Sole (21)": [
+   "Sole",
+   ""
+  ],
+  "Mottolino Gondola (3)": [
+   "Mottolino Gondola",
+   ""
+  ],
+  "Doss (18)": [
+   "Doss",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "San Rocco terrace",
+   585743,
+   5152928
+  ],
+  [
+   "Teola Pianoni Bassi terrace",
+   588218,
+   5152793
+  ],
+  [
+   "Valandrea terrace",
+   586799,
+   5155410
+  ],
+  [
+   "Valandrea - Vetta terrace",
+   585622,
+   5154972
+  ],
+  [
+   "Mottolino Gondola terrace",
+   588056,
+   5154527
+  ],
+  [
+   "Carosello 3000 II terrace",
+   583482,
+   5152028
+  ]
+ ],
+ "places": [
+  [
+   "Livigno",
+   587106,
+   5154472
+  ],
+  [
+   "Vetta Blesaccia",
+   583659,
+   5153087
+  ],
+  [
+   "Monte Sponda",
+   588964,
+   5152169
+  ],
+  [
+   "Cima Lac Salin",
+   583388,
+   5152150
+  ],
+  [
+   "Cima Morteir",
+   583963,
+   5151385
+  ],
+  [
+   "Il Mottolino",
+   589142,
+   5153814
+  ],
+  [
+   "Monte della Neve",
+   588176,
+   5151238
+  ],
+  [
+   "Gen",
+   586063,
+   5152057
+  ]
+ ],
+ "minrun": 300,
+ "mingrade": 0.05,
+ "canopy": [
+  "120221310",
+  "120221312"
+ ],
+ "summer": [
+  "32/T/NS/2025/8/S2A_32TNS_20250825_1_L2A",
+  "32/T/NS/2025/8/S2A_32TNS_20250815_1_L2A"
+ ]
+}

@@ -1,0 +1,243 @@
+{
+ "id": "saas-fee",
+ "epsg": 2056,
+ "resort": "Saas-Fee",
+ "area": "",
+ "country": "Switzerland",
+ "origin": [
+  2638200,
+  1103500
+ ],
+ "y0": 2600,
+ "box": [
+  2635100,
+  2641300,
+  1100600,
+  1106400
+ ],
+ "far": [
+  2627000,
+  1114000
+ ],
+ "mid": [
+  2635000,
+  1106700
+ ],
+ "sat": [
+  2626000,
+  1115000
+ ],
+ "cop": [
+  2596000,
+  1145000
+ ],
+ "scenes": [
+  "32/T/MS/2026/3/S2B_32TMS_20260319_0_L2A",
+  "32/T/MR/2026/3/S2B_32TMR_20260319_0_L2A",
+  "32/T/LS/2026/3/S2A_32TLS_20260319_1_L2A",
+  "32/T/LR/2026/3/S2B_32TLR_20260319_0_L2A"
+ ],
+ "scenesFar": [
+  "32/T/MS/2025/3/S2C_32TMS_20250319_0_L2A",
+  "32/T/MR/2025/3/S2C_32TMR_20250319_0_L2A",
+  "32/T/LS/2025/3/S2C_32TLS_20250319_0_L2A",
+  "32/T/LR/2025/3/S2C_32TLR_20250319_0_L2A"
+ ],
+ "sceneSun": [
+  161.1,
+  41.5
+ ],
+ "treeline": 2250,
+ "ybase": 1000,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Felskinn": [
+   "Felskinn",
+   ""
+  ],
+  "Mittelwald": [
+   "Mittelwald",
+   ""
+  ],
+  "Bifig/Kalbermatten 1": [
+   "Bifig/Kalbermatten 1",
+   ""
+  ],
+  "Mittelallalin 4": [
+   "Mittelallalin 4",
+   ""
+  ],
+  "Leeboden": [
+   "Leeboden",
+   ""
+  ],
+  "Spielbodenbahn": [
+   "Spielbodenbahn",
+   ""
+  ],
+  "Stafelwald 2": [
+   "Stafelwald 2",
+   ""
+  ],
+  "Drag lift": [
+   "Drag lift",
+   ""
+  ],
+  "Furggstalden": [
+   "Furggstalden",
+   ""
+  ],
+  "Metro Alpin, Métro alpin": [
+   "Metro Alpin",
+   ""
+  ],
+  "Alpin Express II": [
+   "Alpin Express II",
+   ""
+  ],
+  "Plattjen": [
+   "Plattjen",
+   ""
+  ],
+  "Stafelwald 1": [
+   "Stafelwald 1",
+   ""
+  ],
+  "Mittelallalin 5": [
+   "Mittelallalin 5",
+   ""
+  ],
+  "Bifig/Kalbermatten 2": [
+   "Bifig/Kalbermatten 2",
+   ""
+  ],
+  "Egginerjoch": [
+   "Egginerjoch",
+   ""
+  ],
+  "Metro Alpin, Métro alpin'": [
+   "Metro Alpin",
+   ""
+  ],
+  "Furggstalden'": [
+   "Furggstalden",
+   ""
+  ],
+  "Mittaghorn": [
+   "Mittaghorn",
+   ""
+  ],
+  "Furggu": [
+   "Furggu",
+   ""
+  ],
+  "Längfluh": [
+   "Längfluh",
+   ""
+  ],
+  "Morenia": [
+   "Morenia",
+   ""
+  ],
+  "Alpin Express I": [
+   "Alpin Express I",
+   ""
+  ],
+  "Panoramalift": [
+   "Panoramalift",
+   ""
+  ],
+  "Längfluh Sessel": [
+   "Längfluh Sessel",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Plattjen terrace",
+   2639018,
+   1104487
+  ],
+  [
+   "Furggstalden terrace",
+   2640655,
+   1104465
+  ],
+  [
+   "Metro Alpin terrace",
+   2636102,
+   1100792
+  ],
+  [
+   "Alpin Express II terrace",
+   2637008,
+   1103445
+  ],
+  [
+   "Spielboden terrace",
+   2635666,
+   1104650
+  ],
+  [
+   "Drag lift terrace",
+   2637779,
+   1106055
+  ]
+ ],
+ "places": [
+  [
+   "Mittelallalin",
+   2636083,
+   1100775
+  ],
+  [
+   "Saas-Almagell",
+   2640185,
+   1104842
+  ],
+  [
+   "Saas-Fee",
+   2637583,
+   1106320
+  ],
+  [
+   "Egginerjoch",
+   2637693,
+   1101973
+  ],
+  [
+   "Hinter Allalin",
+   2637296,
+   1101417
+  ],
+  [
+   "Längfluh",
+   2635344,
+   1103736
+  ],
+  [
+   "Mittel Allalin",
+   2635494,
+   1101424
+  ],
+  [
+   "Spielboden",
+   2635697,
+   1104625
+  ]
+ ],
+ "minrun": 300,
+ "summer": [
+  "32/T/MS/2024/7/S2A_32TMS_20240729_0_L2A",
+  "32/T/MR/2024/7/S2A_32TMR_20240729_0_L2A",
+  "32/T/MS/2024/8/S2A_32TMS_20240831_0_L2A",
+  "32/T/MR/2024/8/S2A_32TMR_20240831_0_L2A"
+ ]
+}

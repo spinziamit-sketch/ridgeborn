@@ -1,0 +1,284 @@
+{
+ "id": "val-gardena",
+ "epsg": 25832,
+ "resort": "Val Gardena",
+ "area": "",
+ "country": "Italy",
+ "origin": [
+  710500,
+  5157400
+ ],
+ "y0": 1800,
+ "box": [
+  707400,
+  713600,
+  5154500,
+  5160300
+ ],
+ "far": [
+  700000,
+  5168000
+ ],
+ "mid": [
+  707300,
+  5160600
+ ],
+ "sat": [
+  699000,
+  5169000
+ ],
+ "cop": [
+  669000,
+  5199000
+ ],
+ "scenes": [
+  "32/T/QS/2026/3/S2C_32TQS_20260328_0_L2A",
+  "32/T/PS/2026/3/S2C_32TPS_20260328_0_L2A"
+ ],
+ "scenesFar": [
+  "32/T/PS/2026/2/S2C_32TPS_20260226_0_L2A",
+  "32/T/QS/2026/2/S2C_32TQS_20260226_0_L2A"
+ ],
+ "sceneSun": [
+  159.4,
+  44.9
+ ],
+ "treeline": 2150,
+ "ybase": 700,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Cadepunt": [
+   "Cadepunt",
+   ""
+  ],
+  "Tschucky": [
+   "Tschucky",
+   ""
+  ],
+  "Risaccia I": [
+   "Risaccia I",
+   ""
+  ],
+  "Sochers": [
+   "Sochers",
+   ""
+  ],
+  "Campo Freina": [
+   "Campo Freina",
+   ""
+  ],
+  "Tramans": [
+   "Tramans",
+   ""
+  ],
+  "Piz Seteur 2": [
+   "Piz Seteur 2",
+   ""
+  ],
+  "Biancaneve": [
+   "Biancaneve",
+   ""
+  ],
+  "Parallel": [
+   "Parallel",
+   ""
+  ],
+  "Puntea": [
+   "Puntea",
+   ""
+  ],
+  "Larciunei": [
+   "Larciunei",
+   ""
+  ],
+  "Piz Seteur 1": [
+   "Piz Seteur 1",
+   ""
+  ],
+  "Pudra": [
+   "Pudra",
+   ""
+  ],
+  "Gran Paradiso": [
+   "Gran Paradiso",
+   ""
+  ],
+  "Piz Sella": [
+   "Piz Sella",
+   ""
+  ],
+  "Sochers - Ciampinoi": [
+   "Sochers - Ciampinoi",
+   ""
+  ],
+  "Cendevaves": [
+   "Cendevaves",
+   ""
+  ],
+  "Città dei Sassi": [
+   "Città dei Sassi",
+   ""
+  ],
+  "Piza Pranseies": [
+   "Piza Pranseies",
+   ""
+  ],
+  "Comici II": [
+   "Comici II",
+   ""
+  ],
+  "Sotsaslong": [
+   "Sotsaslong",
+   ""
+  ],
+  "Monte Seura": [
+   "Monte Seura",
+   ""
+  ],
+  "Val": [
+   "Val",
+   ""
+  ],
+  "Costabella": [
+   "Costabella",
+   ""
+  ],
+  "Terza Punta": [
+   "Terza Punta",
+   ""
+  ],
+  "Fungeia": [
+   "Fungeia",
+   ""
+  ],
+  "Sole": [
+   "Sole",
+   ""
+  ],
+  "Saslong": [
+   "Saslong",
+   ""
+  ],
+  "Santa Cristina - Monte Pana": [
+   "Santa Cristina - Monte Pana",
+   ""
+  ],
+  "Plan da Tieja": [
+   "Plan da Tieja",
+   ""
+  ],
+  "Risaccia II": [
+   "Risaccia II",
+   ""
+  ],
+  "Ciampinoi": [
+   "Ciampinoi",
+   ""
+  ],
+  "Senoner": [
+   "Senoner",
+   ""
+  ],
+  "Nives": [
+   "Nives",
+   ""
+  ],
+  "Comici I": [
+   "Comici I",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Piz Sella terrace",
+   710953,
+   5156823
+  ],
+  [
+   "Val terrace",
+   712343,
+   5160201
+  ],
+  [
+   "Costabella terrace",
+   711846,
+   5159109
+  ],
+  [
+   "Plan da Tieja terrace",
+   709520,
+   5160000
+  ],
+  [
+   "Città dei Sassi terrace",
+   712060,
+   5155961
+  ],
+  [
+   "La Poza terrace",
+   710800,
+   5159575
+  ]
+ ],
+ "places": [
+  [
+   "Piz Sella",
+   710920,
+   5156841
+  ],
+  [
+   "Sëlva",
+   711569,
+   5159437
+  ],
+  [
+   "Santa Cristina",
+   708135,
+   5159750
+  ],
+  [
+   "Plan da Tieja",
+   709409,
+   5159991
+  ],
+  [
+   "La Poza",
+   710210,
+   5159831
+  ],
+  [
+   "Plan de Gralba",
+   712622,
+   5156957
+  ],
+  [
+   "Plan",
+   712381,
+   5158388
+  ],
+  [
+   "Sas dal Fuech",
+   713209,
+   5159972
+  ]
+ ],
+ "minrun": 300,
+ "mingrade": 0.05,
+ "canopy": [
+  "120230200",
+  "120230202"
+ ],
+ "summer": [
+  "32/T/QS/2024/7/S2B_32TQS_20240731_0_L2A",
+  "32/T/PS/2024/7/S2B_32TPS_20240731_0_L2A",
+  "32/T/QS/2024/9/S2B_32TQS_20240929_0_L2A",
+  "32/T/PS/2024/9/S2B_32TPS_20240929_0_L2A"
+ ]
+}

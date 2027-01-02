@@ -1,0 +1,241 @@
+{
+ "id": "meribel",
+ "epsg": 2154,
+ "resort": "Méribel",
+ "area": "",
+ "country": "France",
+ "origin": [
+  978000,
+  6481900
+ ],
+ "y0": 2000,
+ "box": [
+  974900,
+  981100,
+  6479000,
+  6484800
+ ],
+ "far": [
+  967000,
+  6493000
+ ],
+ "mid": [
+  974800,
+  6485100
+ ],
+ "sat": [
+  966000,
+  6494000
+ ],
+ "cop": [
+  936000,
+  6524000
+ ],
+ "scenes": [
+  "32/T/LR/2026/3/S2C_32TLR_20260304_0_L2A",
+  "31/T/GL/2026/3/S2C_31TGL_20260304_0_L2A",
+  "32/T/LQ/2026/3/S2C_32TLQ_20260304_0_L2A",
+  "31/T/GK/2026/3/S2C_31TGK_20260304_0_L2A"
+ ],
+ "scenesFar": [
+  "32/T/LR/2026/2/S2B_32TLR_20260227_0_L2A",
+  "31/T/GL/2026/2/S2B_31TGL_20260227_0_L2A",
+  "32/T/LQ/2026/2/S2B_32TLQ_20260227_0_L2A",
+  "31/T/GK/2026/2/S2B_31TGK_20260227_0_L2A"
+ ],
+ "sceneSun": [
+  159.9,
+  36.1
+ ],
+ "treeline": 2150,
+ "ybase": 800,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Combes 2": [
+   "Combes 2",
+   ""
+  ],
+  "Combes 1": [
+   "Combes 1",
+   ""
+  ],
+  "Adret": [
+   "Adret",
+   ""
+  ],
+  "Piou Piou": [
+   "Piou Piou",
+   ""
+  ],
+  "Inuits": [
+   "Inuits",
+   ""
+  ],
+  "Morel": [
+   "Morel",
+   ""
+  ],
+  "Aigle": [
+   "Aigle",
+   ""
+  ],
+  "Stade": [
+   "Stade",
+   ""
+  ],
+  "Caves": [
+   "Caves",
+   ""
+  ],
+  "Chalets": [
+   "Chalets",
+   ""
+  ],
+  "Roc de Tougne": [
+   "Roc de Tougne",
+   ""
+  ],
+  "Tougnète 2": [
+   "Tougnète 2",
+   ""
+  ],
+  "Arpasson": [
+   "Arpasson",
+   ""
+  ],
+  "Saint Martin Express": [
+   "Saint Martin Express",
+   ""
+  ],
+  "Cherferie": [
+   "Cherferie",
+   ""
+  ],
+  "Côtes": [
+   "Côtes",
+   ""
+  ],
+  "Rhodos 1": [
+   "Rhodos 1",
+   ""
+  ],
+  "Funicular": [
+   "Funicular",
+   ""
+  ],
+  "Fontany": [
+   "Fontany",
+   ""
+  ],
+  "Saulire 1": [
+   "Saulire 1",
+   ""
+  ],
+  "Legends": [
+   "Legends",
+   ""
+  ],
+  "Tougnète 1": [
+   "Tougnète 1",
+   ""
+  ],
+  "Altiport": [
+   "Altiport",
+   ""
+  ],
+  "Arolles": [
+   "Arolles",
+   ""
+  ],
+  "Olympic": [
+   "Olympic",
+   ""
+  ],
+  "Rhodos 2": [
+   "Rhodos 2",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Le Molard terrace",
+   976169,
+   6481038
+  ],
+  [
+   "Aigle terrace",
+   980182,
+   6481218
+  ],
+  [
+   "Roc de Tougne terrace",
+   979337,
+   6480158
+  ],
+  [
+   "Rhodos 1 terrace",
+   978972,
+   6483623
+  ],
+  [
+   "Saint Martin Express terrace",
+   975075,
+   6481268
+  ],
+  [
+   "Côtes terrace",
+   979967,
+   6483542
+  ]
+ ],
+ "places": [
+  [
+   "Roc de Fer",
+   976595,
+   6483166
+  ],
+  [
+   "Tougnète",
+   978440,
+   6480066
+  ],
+  [
+   "Cherferie",
+   977774,
+   6481421
+  ],
+  [
+   "Roc de Tougne",
+   978912,
+   6479323
+  ],
+  [
+   "Le Molard",
+   976161,
+   6480981
+  ],
+  [
+   "Méribel-Mottaret",
+   980199,
+   6481287
+  ],
+  [
+   "Belvedere",
+   979621,
+   6483396
+  ],
+  [
+   "Morel",
+   979125,
+   6484573
+  ]
+ ],
+ "minrun": 300
+}

@@ -1,0 +1,218 @@
+{
+ "id": "chamonix",
+ "epsg": 2154,
+ "resort": "Chamonix",
+ "area": "Brévent – Flégère",
+ "country": "France",
+ "origin": [
+  1000000,
+  6546200
+ ],
+ "y0": 1800,
+ "box": [
+  996900,
+  1003100,
+  6543300,
+  6549100
+ ],
+ "far": [
+  989000,
+  6557000
+ ],
+ "mid": [
+  996800,
+  6549400
+ ],
+ "sat": [
+  988000,
+  6558000
+ ],
+ "cop": [
+  958000,
+  6588000
+ ],
+ "scenes": [
+  "32/T/LR/2025/3/S2C_32TLR_20250319_0_L2A",
+  "31/T/GL/2025/3/S2C_31TGL_20250319_0_L2A",
+  "32/T/LS/2025/3/S2C_32TLS_20250319_0_L2A",
+  "31/T/GM/2025/3/S2C_31TGM_20250319_0_L2A"
+ ],
+ "scenesFar": [
+  "32/T/LR/2026/3/S2C_32TLR_20260304_0_L2A",
+  "32/T/LS/2026/3/S2C_32TLS_20260304_0_L2A",
+  "31/T/GL/2026/3/S2C_31TGL_20260304_0_L2A",
+  "31/T/GM/2026/3/S2C_31TGM_20260304_0_L2A"
+ ],
+ "sceneSun": [
+  159.4,
+  42.2
+ ],
+ "treeline": 2150,
+ "ybase": 400,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Liaison Brévent - Flégère": [
+   "Liaison Brévent - Flégère",
+   ""
+  ],
+  "Brévent": [
+   "Brévent",
+   ""
+  ],
+  "Altitude 2000": [
+   "Altitude 2000",
+   ""
+  ],
+  "Parsa": [
+   "Parsa",
+   ""
+  ],
+  "Flégère": [
+   "Flégère",
+   ""
+  ],
+  "Index": [
+   "Index",
+   ""
+  ],
+  "Planpraz": [
+   "Planpraz",
+   ""
+  ],
+  "Sources": [
+   "Sources",
+   ""
+  ],
+  "Floria": [
+   "Floria",
+   ""
+  ],
+  "Floria'": [
+   "Floria",
+   ""
+  ],
+  "TK Grépon": [
+   "Grépon",
+   ""
+  ],
+  "Évettes": [
+   "Évettes",
+   ""
+  ],
+  "Charlanon": [
+   "Charlanon",
+   ""
+  ],
+  "Savoy": [
+   "Savoy",
+   ""
+  ],
+  "Trappe": [
+   "Trappe",
+   ""
+  ],
+  "Chavanne": [
+   "Chavanne",
+   ""
+  ],
+  "Samaran": [
+   "Samaran",
+   ""
+  ],
+  "Col Cornu": [
+   "Col Cornu",
+   ""
+  ],
+  "TS Planards": [
+   "Planards",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Index terrace",
+   1000859,
+   6547478
+  ],
+  [
+   "Brévent terrace",
+   998482,
+   6544683
+  ],
+  [
+   "Planards terrace",
+   1000548,
+   6543511
+  ]
+ ],
+ "places": [
+  [
+   "Le Brévent",
+   997261,
+   6544360
+  ],
+  [
+   "Tête de la Raverettaz",
+   1001223,
+   6547733
+  ],
+  [
+   "Index de la Glière",
+   999582,
+   6548242
+  ],
+  [
+   "Aiguille Pourrie",
+   998692,
+   6547136
+  ],
+  [
+   "Les Praz de Chamonix",
+   1000998,
+   6545270
+  ],
+  [
+   "Aiguille de Charlanon",
+   998119,
+   6546654
+  ],
+  [
+   "Les Plans",
+   999748,
+   6544059
+  ],
+  [
+   "Les Rosières",
+   1000459,
+   6544860
+  ]
+ ],
+ "minrun": 300,
+ "summer": [
+  "32/T/LR/2024/8/S2B_32TLR_20240806_0_L2A",
+  "31/T/GL/2024/8/S2B_31TGL_20240806_0_L2A",
+  "32/T/LS/2024/8/S2B_32TLS_20240806_0_L2A",
+  "31/T/GM/2024/8/S2B_31TGM_20240806_0_L2A",
+  "32/T/LR/2025/8/S2A_32TLR_20250808_1_L2A",
+  "31/T/GL/2025/8/S2A_31TGL_20250808_0_L2A",
+  "32/T/LS/2025/8/S2A_32TLS_20250808_1_L2A",
+  "31/T/GM/2025/8/S2A_31TGM_20250808_0_L2A"
+ ],
+ "hero": [
+  1000,
+  -1800,
+  35,
+  -71,
+  12974,
+  2657,
+  40,
+  "morning"
+ ]
+}

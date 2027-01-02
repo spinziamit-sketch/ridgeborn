@@ -1,0 +1,303 @@
+{
+ "id": "la-plagne",
+ "epsg": 2154,
+ "resort": "La Plagne",
+ "area": "",
+ "country": "France",
+ "origin": [
+  988600,
+  6495500
+ ],
+ "y0": 2100,
+ "box": [
+  985500,
+  991700,
+  6492600,
+  6498400
+ ],
+ "far": [
+  978000,
+  6506000
+ ],
+ "mid": [
+  985400,
+  6498700
+ ],
+ "sat": [
+  977000,
+  6507000
+ ],
+ "cop": [
+  947000,
+  6537000
+ ],
+ "scenes": [
+  "32/T/LR/2026/3/S2C_32TLR_20260304_0_L2A",
+  "31/T/GL/2026/3/S2C_31TGL_20260304_0_L2A",
+  "32/T/LQ/2026/3/S2C_32TLQ_20260304_0_L2A"
+ ],
+ "scenesFar": [
+  "32/T/LR/2026/2/S2B_32TLR_20260227_0_L2A",
+  "31/T/GL/2026/2/S2B_31TGL_20260227_0_L2A",
+  "32/T/LQ/2026/2/S2B_32TLQ_20260227_0_L2A"
+ ],
+ "sceneSun": [
+  159.9,
+  36.1
+ ],
+ "treeline": 2200,
+ "ybase": 900,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Colorado": [
+   "Colorado",
+   ""
+  ],
+  "Verdons Sud": [
+   "Verdons Sud",
+   ""
+  ],
+  "Mélèzes": [
+   "Mélèzes",
+   ""
+  ],
+  "Aiglon": [
+   "Aiglon",
+   ""
+  ],
+  "Solu": [
+   "Solu",
+   ""
+  ],
+  "Inversens": [
+   "Inversens",
+   ""
+  ],
+  "Stade": [
+   "Stade",
+   ""
+  ],
+  "Carella": [
+   "Carella",
+   ""
+  ],
+  "Roche de Mio 1": [
+   "Roche de Mio 1",
+   ""
+  ],
+  "Aollets": [
+   "Aollets",
+   ""
+  ],
+  "Boulevard": [
+   "Boulevard",
+   ""
+  ],
+  "Golf": [
+   "Golf",
+   ""
+  ],
+  "Crêtes": [
+   "Crêtes",
+   ""
+  ],
+  "Télémétro": [
+   "Télémétro",
+   ""
+  ],
+  "Col de Forcle": [
+   "Col de Forcle",
+   ""
+  ],
+  "Tyrolien": [
+   "Tyrolien",
+   ""
+  ],
+  "Colosses": [
+   "Colosses",
+   ""
+  ],
+  "Rossa": [
+   "Rossa",
+   ""
+  ],
+  "Arpette": [
+   "Arpette",
+   ""
+  ],
+  "Dou du Praz": [
+   "Dou du Praz",
+   ""
+  ],
+  "Envers": [
+   "Envers",
+   ""
+  ],
+  "Lovatière": [
+   "Lovatière",
+   ""
+  ],
+  "Crozats": [
+   "Crozats",
+   ""
+  ],
+  "Aime-la-Plagne": [
+   "Aime-la-Plagne",
+   ""
+  ],
+  "Bécoin": [
+   "Bécoin",
+   ""
+  ],
+  "Blanchets": [
+   "Blanchets",
+   ""
+  ],
+  "Quillis": [
+   "Quillis",
+   ""
+  ],
+  "Bergerie": [
+   "Bergerie",
+   ""
+  ],
+  "Roche de Mio 2": [
+   "Roche de Mio 2",
+   ""
+  ],
+  "1800": [
+   "1800",
+   ""
+  ],
+  "Funiplagne Grande Rochette": [
+   "Funiplagne Grande Rochette",
+   ""
+  ],
+  "Le France": [
+   "Le France",
+   ""
+  ],
+  "Chevrette": [
+   "Chevrette",
+   ""
+  ],
+  "Biquet": [
+   "Biquet",
+   ""
+  ],
+  "Borseliers": [
+   "Borseliers",
+   ""
+  ],
+  "Plateau de Carella": [
+   "Plateau de Carella",
+   ""
+  ],
+  "Borseliers 3": [
+   "Borseliers 3",
+   ""
+  ],
+  "Dromadaire": [
+   "Dromadaire",
+   ""
+  ],
+  "Belle Plagne": [
+   "Belle Plagne",
+   ""
+  ],
+  "TK Éterlou": [
+   "Éterlou",
+   ""
+  ],
+  "Télébus": [
+   "Télébus",
+   ""
+  ],
+  "Praconduit": [
+   "Praconduit",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Funiplagne Grande Rochette terrace",
+   987033,
+   6496272
+  ],
+  [
+   "Belle Plagne terrace",
+   989424,
+   6496547
+  ],
+  [
+   "Bécoin terrace",
+   985789,
+   6496042
+  ],
+  [
+   "Borseliers terrace",
+   988121,
+   6492753
+  ],
+  [
+   "Carella terrace",
+   989644,
+   6494552
+  ],
+  [
+   "Roche de Mio 1 terrace",
+   988541,
+   6497002
+  ]
+ ],
+ "places": [
+  [
+   "Roche de Mio",
+   991607,
+   6495104
+  ],
+  [
+   "Dos de la Vellière",
+   985846,
+   6495404
+  ],
+  [
+   "Grande Rochette",
+   987718,
+   6494773
+  ],
+  [
+   "Roc des Verdons",
+   986838,
+   6494343
+  ],
+  [
+   "Roc du Diable",
+   989197,
+   6494892
+  ],
+  [
+   "Montagne de l'Arc",
+   990309,
+   6497420
+  ],
+  [
+   "Rocher du Grand Lognan",
+   990162,
+   6496483
+  ],
+  [
+   "Crête des Bourtes",
+   990369,
+   6495612
+  ]
+ ],
+ "minrun": 300
+}

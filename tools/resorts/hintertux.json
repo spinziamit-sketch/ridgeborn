@@ -1,0 +1,205 @@
+{
+ "id": "hintertux",
+ "epsg": 25832,
+ "resort": "Hintertux",
+ "area": "",
+ "country": "Austria",
+ "origin": [
+  703400,
+  5216900
+ ],
+ "y0": 2600,
+ "box": [
+  700300,
+  706500,
+  5214000,
+  5219800
+ ],
+ "far": [
+  693000,
+  5228000
+ ],
+ "mid": [
+  700200,
+  5220100
+ ],
+ "sat": [
+  692000,
+  5229000
+ ],
+ "cop": [
+  662000,
+  5259000
+ ],
+ "scenes": [
+  "32/T/QT/2026/3/S2C_32TQT_20260328_0_L2A",
+  "32/T/PT/2026/3/S2C_32TPT_20260328_0_L2A",
+  "32/T/PS/2026/3/S2C_32TPS_20260328_0_L2A",
+  "32/T/QS/2026/3/S2C_32TQS_20260328_0_L2A"
+ ],
+ "scenesFar": [
+  "32/T/PT/2025/3/S2A_32TPT_20250318_0_L2A",
+  "32/T/QT/2025/3/S2A_32TQT_20250318_0_L2A",
+  "32/T/PS/2025/3/S2A_32TPS_20250318_1_L2A",
+  "32/T/QS/2025/3/S2A_32TQS_20250318_0_L2A"
+ ],
+ "sceneSun": [
+  159.7,
+  44.0
+ ],
+ "treeline": 2050,
+ "ybase": 1300,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Olperer 2": [
+   "Olperer 2",
+   ""
+  ],
+  "10er Tuxer Ferner": [
+   "Tuxer Ferner",
+   ""
+  ],
+  "Olperer 1": [
+   "Olperer 1",
+   ""
+  ],
+  "Sommerberg": [
+   "Sommerberg",
+   ""
+  ],
+  "Gefrorene Wand": [
+   "Gefrorene Wand",
+   ""
+  ],
+  "Gefrorene Wand 3b": [
+   "Gefrorene Wand 3b",
+   ""
+  ],
+  "Lärmstange 2": [
+   "Lärmstange 2",
+   ""
+  ],
+  "Kaserer 2": [
+   "Kaserer 2",
+   ""
+  ],
+  "Gletscherbus 3": [
+   "Gletscherbus 3",
+   ""
+  ],
+  "Gletscherbus 2": [
+   "Gletscherbus 2",
+   ""
+  ],
+  "Gefrorene Wand 1": [
+   "Gefrorene Wand 1",
+   ""
+  ],
+  "Tuxerjoch": [
+   "Tuxerjoch",
+   ""
+  ],
+  "Schlegeis": [
+   "Schlegeis",
+   ""
+  ],
+  "4er Fernerhaus": [
+   "Fernerhaus",
+   ""
+  ],
+  "Kaserer 1": [
+   "Kaserer 1",
+   ""
+  ],
+  "Ramsmoos": [
+   "Ramsmoos",
+   ""
+  ],
+  "Lärmstange 1": [
+   "Lärmstange 1",
+   ""
+  ],
+  "Gefrorene Wand 2": [
+   "Gefrorene Wand 2",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Tuxer Ferner terrace",
+   702104,
+   5219352
+  ],
+  [
+   "Gletscherbus 2 terrace",
+   702776,
+   5217515
+  ],
+  [
+   "Schlegeis terrace",
+   703059,
+   5215076
+  ],
+  [
+   "Tuxerjoch terrace",
+   701057,
+   5219555
+  ]
+ ],
+ "places": [
+  [
+   "Falscher Kaserer",
+   701766,
+   5214935
+  ],
+  [
+   "Gefrorene-Wand-Spitzen",
+   703412,
+   5215864
+  ],
+  [
+   "Lärmstange",
+   701492,
+   5217499
+  ],
+  [
+   "Kleiner Kaserer",
+   700893,
+   5216152
+  ],
+  [
+   "Weiße Wand",
+   701051,
+   5218536
+  ],
+  [
+   "Riepensattel",
+   702825,
+   5214985
+  ],
+  [
+   "Tuxer Joch",
+   700615,
+   5219083
+  ],
+  [
+   "Kaserer Schartl",
+   700755,
+   5217573
+  ]
+ ],
+ "minrun": 300,
+ "summer": [
+  "32/T/QT/2025/8/S2B_32TQT_20250808_0_L2A",
+  "32/T/PT/2025/8/S2B_32TPT_20250808_0_L2A",
+  "32/T/QT/2025/8/S2B_32TQT_20250818_0_L2A",
+  "32/T/PT/2025/8/S2B_32TPT_20250818_0_L2A"
+ ]
+}

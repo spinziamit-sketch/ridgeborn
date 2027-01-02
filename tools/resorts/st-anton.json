@@ -1,0 +1,251 @@
+{
+ "id": "st-anton",
+ "epsg": 25832,
+ "resort": "St. Anton",
+ "area": "Galzig – St. Christoph – Rendl",
+ "country": "Austria",
+ "origin": [
+  594600,
+  5219600
+ ],
+ "y0": 2000,
+ "box": [
+  591500,
+  597700,
+  5216700,
+  5222500
+ ],
+ "far": [
+  584000,
+  5230000
+ ],
+ "mid": [
+  591400,
+  5222800
+ ],
+ "sat": [
+  583000,
+  5231000
+ ],
+ "cop": [
+  553000,
+  5261000
+ ],
+ "scenes": [
+  "32/T/NT/2025/3/S2A_32TNT_20250318_1_L2A",
+  "32/T/PT/2025/3/S2A_32TPT_20250318_0_L2A",
+  "32/T/NS/2025/3/S2A_32TNS_20250318_1_L2A",
+  "32/T/PS/2025/3/S2A_32TPS_20250318_1_L2A"
+ ],
+ "scenesFar": [
+  "32/T/NT/2026/3/S2A_32TNT_20260313_1_L2A",
+  "32/T/PT/2026/3/S2A_32TPT_20260313_1_L2A",
+  "32/T/NS/2026/3/S2A_32TNS_20260313_1_L2A",
+  "32/T/PS/2026/3/S2A_32TPS_20260313_1_L2A"
+ ],
+ "sceneSun": [
+  159.9,
+  40.1
+ ],
+ "treeline": 1950,
+ "ybase": 600,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Übungslift Gampen II": [
+   "Übungslift Gampen II",
+   ""
+  ],
+  "Kapallbahn": [
+   "Kapallbahn",
+   ""
+  ],
+  "Rendlbahn": [
+   "Rendlbahn",
+   ""
+  ],
+  "Nassereinbahn": [
+   "Nassereinbahn",
+   ""
+  ],
+  "Maienseelift I": [
+   "Maienseelift I",
+   ""
+  ],
+  "Maienseelift II": [
+   "Maienseelift II",
+   ""
+  ],
+  "Übungslift St. Christoph": [
+   "Übungslift St. Christoph",
+   ""
+  ],
+  "Salzbödenlift": [
+   "Salzbödenlift",
+   ""
+  ],
+  "Übungslift Gampen I": [
+   "Übungslift Gampen I",
+   ""
+  ],
+  "Gampbergbahn": [
+   "Gampbergbahn",
+   ""
+  ],
+  "Nassereinlift": [
+   "Nassereinlift",
+   ""
+  ],
+  "Maassbahn": [
+   "Maassbahn",
+   ""
+  ],
+  "Riffelbahn II": [
+   "Riffelbahn II",
+   ""
+  ],
+  "Tanzbödenbahn": [
+   "Tanzbödenbahn",
+   ""
+  ],
+  "Kindlisfeldlift": [
+   "Kindlisfeldlift",
+   ""
+  ],
+  "Arlenmähderbahn": [
+   "Arlenmähderbahn",
+   ""
+  ],
+  "Fangbahn": [
+   "Fangbahn",
+   ""
+  ],
+  "Schöngrabenlift": [
+   "Schöngrabenlift",
+   ""
+  ],
+  "Osthangbahn": [
+   "Osthangbahn",
+   ""
+  ],
+  "Gampenbahn": [
+   "Gampenbahn",
+   ""
+  ],
+  "Riffelbahn I": [
+   "Riffelbahn I",
+   ""
+  ],
+  "Zammermoosbahn": [
+   "Zammermoosbahn",
+   ""
+  ],
+  "St. Christophbahn": [
+   "St. Christophbahn",
+   ""
+  ],
+  "Galzigbahn": [
+   "Galzigbahn",
+   ""
+  ],
+  "Muldenlift": [
+   "Muldenlift",
+   ""
+  ],
+  "Mattunbahn": [
+   "Mattunbahn",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Nassereinbahn terrace",
+   596540,
+   5220900
+  ],
+  [
+   "Rendlbahn terrace",
+   596188,
+   5217566
+  ],
+  [
+   "Galzigbahn terrace",
+   593336,
+   5220378
+  ],
+  [
+   "Kapallbahn terrace",
+   594753,
+   5222371
+  ],
+  [
+   "Übungslift St. Christoph terrace",
+   592198,
+   5220084
+  ],
+  [
+   "Gampenbahn terrace",
+   594810,
+   5221186
+  ]
+ ],
+ "places": [
+  [
+   "St. Christoph",
+   592039,
+   5220071
+  ],
+  [
+   "St. Anton am Arlberg",
+   596044,
+   5220266
+  ],
+  [
+   "Galzig",
+   592866,
+   5220787
+  ],
+  [
+   "Gendarm",
+   592316,
+   5222188
+  ],
+  [
+   "Nördlicher Maienkopf",
+   592553,
+   5219610
+  ],
+  [
+   "Nasserein",
+   596665,
+   5221256
+  ],
+  [
+   "Riffelscharte",
+   597511,
+   5217206
+  ],
+  [
+   "Jungbrunntobel",
+   594029,
+   5220119
+  ]
+ ],
+ "minrun": 300,
+ "hero": [
+  -1645,
+  -272,
+  45,
+  -4045,
+  -272,
+  20,
+  48,
+  "morning"
+ ]
+}

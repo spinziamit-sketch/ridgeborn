@@ -1,0 +1,209 @@
+{
+ "id": "laax",
+ "epsg": 2056,
+ "resort": "Laax",
+ "area": "",
+ "country": "Switzerland",
+ "origin": [
+  2734000,
+  1190900
+ ],
+ "y0": 2300,
+ "box": [
+  2730900,
+  2737100,
+  1188000,
+  1193800
+ ],
+ "far": [
+  2723000,
+  1202000
+ ],
+ "mid": [
+  2730800,
+  1194100
+ ],
+ "sat": [
+  2722000,
+  1203000
+ ],
+ "cop": [
+  2692000,
+  1233000
+ ],
+ "scenes": [
+  "32/T/NS/2025/2/S2C_32TNS_20250204_0_L2A",
+  "32/T/NT/2025/2/S2C_32TNT_20250204_0_L2A",
+  "32/T/MS/2025/2/S2C_32TMS_20250204_0_L2A",
+  "32/T/MT/2025/2/S2C_32TMT_20250204_0_L2A"
+ ],
+ "scenesFar": [
+  "32/T/NS/2025/3/S2A_32TNS_20250318_1_L2A",
+  "32/T/NT/2025/3/S2A_32TNT_20250318_1_L2A",
+  "32/T/MS/2025/3/S2A_32TMS_20250318_0_L2A",
+  "32/T/MT/2025/3/S2A_32TMT_20250318_0_L2A"
+ ],
+ "sceneSun": [
+  162.2,
+  25.7
+ ],
+ "treeline": 2050,
+ "ybase": 1000,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Fuorcla-Crap Masegn": [
+   "Fuorcla-Crap Masegn",
+   ""
+  ],
+  "Arena Express Plaun - Scansinas": [
+   "Arena Express Plaun - Scansinas",
+   ""
+  ],
+  "Nagens": [
+   "Nagens",
+   ""
+  ],
+  "Ils Plauns II": [
+   "Ils Plauns II",
+   ""
+  ],
+  "Übungslift Crap Sogn Gion": [
+   "Übungslift Crap Sogn Gion",
+   ""
+  ],
+  "Übungs-Seil Crap Sogn Gion": [
+   "Übungs-Seil Crap Sogn Gion",
+   ""
+  ],
+  "Crap Sogn Gion - Crap Masegn": [
+   "Crap Sogn Gion - Crap Masegn",
+   ""
+  ],
+  "Plaun - Crap Sogn Gion": [
+   "Plaun - Crap Sogn Gion",
+   ""
+  ],
+  "Arena Express Scansinas - Nagens": [
+   "Arena Express Scansinas - Nagens",
+   ""
+  ],
+  "Mutta Rodunda": [
+   "Mutta Rodunda",
+   ""
+  ],
+  "Pipe Lift": [
+   "Pipe Lift",
+   ""
+  ],
+  "Treis Palas - Crap Masegn": [
+   "Treis Palas - Crap Masegn",
+   ""
+  ],
+  "Fuorcla-Vorab": [
+   "Fuorcla-Vorab",
+   ""
+  ],
+  "Sogn Martin - La Siala": [
+   "Sogn Martin - La Siala",
+   ""
+  ],
+  "Craplift": [
+   "Craplift",
+   ""
+  ],
+  "Ils Plauns I": [
+   "Ils Plauns I",
+   ""
+  ],
+  "Mughels": [
+   "Mughels",
+   ""
+  ],
+  "Lavadinas - Fuorcla da Sagogn": [
+   "Lavadinas - Fuorcla da Sagogn",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Pipe Lift terrace",
+   2735600,
+   1188563
+  ],
+  [
+   "Plaun - Crap Sogn Gion terrace",
+   2736774,
+   1189891
+  ],
+  [
+   "Lavadinas - Fuorcla da Sagogn terrace",
+   2730983,
+   1189377
+  ],
+  [
+   "Fuorcla-Vorab terrace",
+   2732849,
+   1192873
+  ],
+  [
+   "Arena Express Scansinas - Nagens terrace",
+   2736846,
+   1191667
+  ],
+  [
+   "Sogn Martin - La Siala terrace",
+   2735325,
+   1190555
+  ]
+ ],
+ "places": [
+  [
+   "Vorab Pign",
+   2731637,
+   1192708
+  ],
+  [
+   "Crest da Tiarms",
+   2733131,
+   1188343
+  ],
+  [
+   "Bündner Vorab",
+   2730968,
+   1192856
+  ],
+  [
+   "Crap Ner",
+   2735227,
+   1193189
+  ],
+  [
+   "Crap Masegn",
+   2732130,
+   1190262
+  ],
+  [
+   "Bündnerbergjoch",
+   2732992,
+   1193549
+  ],
+  [
+   "Crap Sogn Gion",
+   2735269,
+   1188814
+  ],
+  [
+   "Alp Dado",
+   2735508,
+   1188176
+  ]
+ ],
+ "minrun": 300
+}

@@ -1,0 +1,201 @@
+{
+ "id": "cervinia",
+ "epsg": 25832,
+ "resort": "Cervinia",
+ "area": "",
+ "country": "Italy",
+ "origin": [
+  396900,
+  5087300
+ ],
+ "y0": 2700,
+ "box": [
+  393800,
+  400000,
+  5084400,
+  5090200
+ ],
+ "far": [
+  386000,
+  5098000
+ ],
+ "mid": [
+  393700,
+  5090500
+ ],
+ "sat": [
+  385000,
+  5099000
+ ],
+ "cop": [
+  355000,
+  5129000
+ ],
+ "scenes": [
+  "32/T/LR/2026/3/S2B_32TLR_20260319_0_L2A",
+  "32/T/MR/2026/3/S2B_32TMR_20260319_0_L2A",
+  "32/T/LS/2026/3/S2A_32TLS_20260319_1_L2A",
+  "32/T/MS/2026/3/S2B_32TMS_20260319_0_L2A"
+ ],
+ "scenesFar": [
+  "32/T/LR/2026/3/S2A_32TLR_20260306_1_L2A",
+  "32/T/MR/2026/3/S2A_32TMR_20260306_1_L2A",
+  "32/T/LS/2026/3/S2A_32TLS_20260306_1_L2A",
+  "32/T/MS/2026/3/S2A_32TMS_20260306_1_L2A"
+ ],
+ "sceneSun": [
+  159.3,
+  42.1
+ ],
+ "treeline": 2250,
+ "ybase": 1400,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Campetto": [
+   "Campetto",
+   ""
+  ],
+  "Pancheron": [
+   "Pancheron",
+   ""
+  ],
+  "Baby La Vieille": [
+   "Baby La Vieille",
+   ""
+  ],
+  "Plan Maison": [
+   "Plan Maison",
+   ""
+  ],
+  "Fornet": [
+   "Fornet",
+   ""
+  ],
+  "Cime Bianche Laghi": [
+   "Cime Bianche Laghi",
+   ""
+  ],
+  "Lago Goillet": [
+   "Lago Goillet",
+   ""
+  ],
+  "Bec Carré": [
+   "Bec Carré",
+   ""
+  ],
+  "Funivia del Plateau Rosa, Plateau Rosa cableway": [
+   "Plateau Rosa",
+   ""
+  ],
+  "Bontadini": [
+   "Bontadini",
+   ""
+  ],
+  "Plan Maison'": [
+   "Plan Maison",
+   ""
+  ],
+  "Cretaz": [
+   "Cretaz",
+   ""
+  ],
+  "Plan Maison''": [
+   "Plan Maison",
+   ""
+  ],
+  "Gran Sometta": [
+   "Gran Sometta",
+   ""
+  ],
+  "Du Col": [
+   "Du Col",
+   ""
+  ],
+  "Cieloalto": [
+   "Cieloalto",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Cieloalto terrace",
+   394038,
+   5087115
+  ],
+  [
+   "Testa Grigia terrace",
+   399848,
+   5087513
+  ],
+  [
+   "Baby La Vieille terrace",
+   395875,
+   5088413
+  ],
+  [
+   "Campetto terrace",
+   393866,
+   5088001
+  ],
+  [
+   "Gran Sometta terrace",
+   398625,
+   5086171
+  ],
+  [
+   "Bontadini terrace",
+   399894,
+   5088643
+  ]
+ ],
+ "places": [
+  [
+   "Testa Grigia",
+   399845,
+   5087541
+  ],
+  [
+   "Theodulhorn",
+   399897,
+   5089227
+  ],
+  [
+   "Bec Carre'",
+   397505,
+   5084566
+  ],
+  [
+   "Bec Pio Merlo",
+   394585,
+   5086012
+  ],
+  [
+   "Gran Sometta",
+   397403,
+   5085382
+  ],
+  [
+   "Cielo Alto",
+   393870,
+   5087133
+  ],
+  [
+   "Crétaz",
+   393974,
+   5088228
+  ],
+  [
+   "Vieille",
+   394666,
+   5087975
+  ]
+ ],
+ "minrun": 300
+}

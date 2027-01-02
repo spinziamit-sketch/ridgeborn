@@ -1,0 +1,303 @@
+{
+ "id": "avoriaz",
+ "epsg": 2154,
+ "resort": "Avoriaz",
+ "area": "",
+ "country": "France",
+ "origin": [
+  993000,
+  6573300
+ ],
+ "y0": 1700,
+ "box": [
+  989900,
+  996100,
+  6570400,
+  6576200
+ ],
+ "far": [
+  982000,
+  6584000
+ ],
+ "mid": [
+  989800,
+  6576500
+ ],
+ "sat": [
+  981000,
+  6585000
+ ],
+ "cop": [
+  951000,
+  6615000
+ ],
+ "scenes": [
+  "32/T/LS/2026/3/S2A_32TLS_20260306_1_L2A",
+  "31/T/GM/2026/3/S2A_31TGM_20260306_0_L2A",
+  "32/T/LR/2026/3/S2A_32TLR_20260306_1_L2A",
+  "31/T/GL/2026/3/S2A_31TGL_20260306_0_L2A"
+ ],
+ "scenesFar": [
+  "32/T/LS/2026/2/S2B_32TLS_20260227_0_L2A",
+  "32/T/LR/2026/2/S2B_32TLR_20260227_0_L2A",
+  "31/T/GM/2026/2/S2B_31TGM_20260227_0_L2A",
+  "31/T/GL/2026/2/S2B_31TGL_20260227_0_L2A"
+ ],
+ "sceneSun": [
+  160.0,
+  36.1
+ ],
+ "treeline": 1850,
+ "ybase": 600,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Mossettes": [
+   "Mossettes",
+   ""
+  ],
+  "Grandes Combes": [
+   "Grandes Combes",
+   ""
+  ],
+  "Cuboré": [
+   "Cuboré",
+   ""
+  ],
+  "Chavanette 2": [
+   "Chavanette 2",
+   ""
+  ],
+  "Stade": [
+   "Stade",
+   ""
+  ],
+  "Cuboré Montriond": [
+   "Cuboré Montriond",
+   ""
+  ],
+  "Dromonts 2": [
+   "Dromonts 2",
+   ""
+  ],
+  "Cases": [
+   "Cases",
+   ""
+  ],
+  "Léchère": [
+   "Léchère",
+   ""
+  ],
+  "Lac-Intrêts": [
+   "Lac-Intrêts",
+   ""
+  ],
+  "Pauvre Conche": [
+   "Pauvre Conche",
+   ""
+  ],
+  "Barmettes": [
+   "Barmettes",
+   ""
+  ],
+  "Prolays": [
+   "Prolays",
+   ""
+  ],
+  "Mossettes'": [
+   "Mossettes",
+   ""
+  ],
+  "Écoles 2": [
+   "Écoles 2",
+   ""
+  ],
+  "Arare 1": [
+   "Arare 1",
+   ""
+  ],
+  "Dromonts 1": [
+   "Dromonts 1",
+   ""
+  ],
+  "Lindarets": [
+   "Lindarets",
+   ""
+  ],
+  "Tour": [
+   "Tour",
+   ""
+  ],
+  "Plateau": [
+   "Plateau",
+   ""
+  ],
+  "Arare 2": [
+   "Arare 2",
+   ""
+  ],
+  "Dromonts 1'": [
+   "Dromonts 1",
+   ""
+  ],
+  "Grand Conche": [
+   "Grand Conche",
+   ""
+  ],
+  "Chaux Fleurie": [
+   "Chaux Fleurie",
+   ""
+  ],
+  "Dromonts 2'": [
+   "Dromonts 2",
+   ""
+  ],
+  "Trashers": [
+   "Trashers",
+   ""
+  ],
+  "Gueilly": [
+   "Gueilly",
+   ""
+  ],
+  "Chapelle": [
+   "Chapelle",
+   ""
+  ],
+  "Chavanette 1": [
+   "Chavanette 1",
+   ""
+  ],
+  "Choucas": [
+   "Choucas",
+   ""
+  ],
+  "Ripaille 1": [
+   "Ripaille 1",
+   ""
+  ],
+  "Brochaux": [
+   "Brochaux",
+   ""
+  ],
+  "Hameau": [
+   "Hameau",
+   ""
+  ],
+  "Ripaille 2": [
+   "Ripaille 2",
+   ""
+  ],
+  "Chaux des Rosées": [
+   "Chaux des Rosées",
+   ""
+  ],
+  "Écoles 1": [
+   "Écoles 1",
+   ""
+  ],
+  "Chapelle'": [
+   "Chapelle",
+   ""
+  ],
+  "Cuboré Morzine": [
+   "Cuboré Morzine",
+   ""
+  ],
+  "Chavanette": [
+   "Chavanette",
+   ""
+  ],
+  "Rochassons": [
+   "Rochassons",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Les Lindarets terrace",
+   990859,
+   6574824
+  ],
+  [
+   "Dromonts 2 terrace",
+   991192,
+   6572631
+  ],
+  [
+   "Mossettes terrace",
+   991977,
+   6573588
+  ],
+  [
+   "Chaux des Rosées terrace",
+   992313,
+   6575685
+  ],
+  [
+   "Pauvre Conche terrace",
+   994817,
+   6571709
+  ],
+  [
+   "Chavanette terrace",
+   993452,
+   6570864
+  ]
+ ],
+ "places": [
+  [
+   "Avoriaz",
+   990662,
+   6572797
+  ],
+  [
+   "Pauvre Conche",
+   994565,
+   6571625
+  ],
+  [
+   "Plan de Chésery",
+   993285,
+   6575110
+  ],
+  [
+   "Pas de Chavanette",
+   993484,
+   6570733
+  ],
+  [
+   "Collines des Crosets",
+   995159,
+   6572824
+  ],
+  [
+   "Pointe des Mossettes",
+   994234,
+   6572749
+  ],
+  [
+   "Saix de Tour",
+   991754,
+   6572545
+  ],
+  [
+   "Les Lindarets",
+   990840,
+   6574816
+  ]
+ ],
+ "minrun": 300,
+ "summer": [
+  "32/T/LS/2025/8/S2A_32TLS_20250808_1_L2A",
+  "31/T/GM/2025/8/S2A_31TGM_20250808_0_L2A",
+  "32/T/LS/2024/8/S2B_32TLS_20240806_0_L2A",
+  "31/T/GM/2024/8/S2B_31TGM_20240806_0_L2A"
+ ]
+}

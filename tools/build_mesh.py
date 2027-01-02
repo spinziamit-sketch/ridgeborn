@@ -67,7 +67,7 @@ while len(T):
     done.append(T[~g]);t=T[g];mx,my=mx[g],my[g];T=np.concatenate([np.stack([t[:,4],t[:,5],t[:,0],t[:,1],mx,my],1),np.stack([t[:,2],t[:,3],t[:,4],t[:,5],mx,my],1)])
 T=np.concatenate(done);cx,cy=T[:,[0,2,4]].mean(1),T[:,[1,3,5]].mean(1)
 if JOB=='far': X_,Y_=W+cx*st,N-cy*st;T=T[~((X_>nx0+60)&(X_<nx1-60)&(Y_>nz0+60)&(Y_<nz1-60))]
-else: X_,Y_=W+cx*st,N-cy*st;T=T[~((X_>FW+900)&(X_<FW+20480-900)&(Y_>FN-20480+900)&(Y_<FN-900))&(hid[np.clip((cy/c).astype(int),0,hid.shape[0]-1),np.clip((cx/c).astype(int),0,hid.shape[1]-1)]<.999)]
+else: X_,Y_=W+cx*st,N-cy*st;T=T[~((X_>FW+900)&(X_<FW+20480-900)&(Y_>FN-20480+900)&(Y_<FN-900))] # land that no run can see stays, in large triangles: the map looks down on it
 # order by blocks so neighbours stay together, then number the corners
 o=np.lexsort((T[:,0],T[:,1]//64,T[:,0]//64));T=T[o];key=T[:,[1,3,5]].astype(np.int64)*(n+1)+T[:,[0,2,4]];u,inv=np.unique(key.ravel(),return_inverse=True)
 first=np.full(len(u),1<<40,np.int64);np.minimum.at(first,inv,np.arange(len(inv)));r=np.argsort(first);rank=np.empty_like(r);rank[r]=np.arange(len(r));idx=rank[inv];u=u[r]

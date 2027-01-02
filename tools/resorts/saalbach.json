@@ -1,0 +1,249 @@
+{
+ "id": "saalbach",
+ "epsg": 25833,
+ "resort": "Saalbach",
+ "area": "",
+ "country": "Austria",
+ "origin": [
+  320200,
+  5250800
+ ],
+ "y0": 1500,
+ "box": [
+  317100,
+  323300,
+  5247900,
+  5253700
+ ],
+ "far": [
+  309000,
+  5262000
+ ],
+ "mid": [
+  317000,
+  5254000
+ ],
+ "sat": [
+  308000,
+  5263000
+ ],
+ "cop": [
+  278000,
+  5293000
+ ],
+ "scenes": [
+  "33/T/UN/2026/2/S2C_33TUN_20260226_0_L2A",
+  "32/T/QT/2026/2/S2C_32TQT_20260226_0_L2A"
+ ],
+ "scenesFar": [
+  "33/T/UN/2026/3/S2C_33TUN_20260308_0_L2A",
+  "32/T/QT/2026/3/S2C_32TQT_20260308_0_L2A"
+ ],
+ "sceneSun": [
+  161.5,
+  32.3
+ ],
+ "treeline": 1850,
+ "ybase": 300,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Reiterkogelbahn I": [
+   "Reiterkogelbahn I",
+   ""
+  ],
+  "12er Express": [
+   "Express",
+   ""
+  ],
+  "Schattberg X-Press II": [
+   "Schattberg X-Press II",
+   ""
+  ],
+  "Reiter-Ost 6er": [
+   "Reiter-Ost 6er",
+   ""
+  ],
+  "Reiterkogelbahn II": [
+   "Reiterkogelbahn II",
+   ""
+  ],
+  "Oberschwarzachlift II": [
+   "Oberschwarzachlift II",
+   ""
+  ],
+  "Filzenlift": [
+   "Filzenlift",
+   ""
+  ],
+  "Wetterkreuz 6er": [
+   "Wetterkreuz 6er",
+   ""
+  ],
+  "Turm 6er": [
+   "Turm 6er",
+   ""
+  ],
+  "Westgipfelbahn I": [
+   "Westgipfelbahn I",
+   ""
+  ],
+  "Übungslift Kreuzkapelle": [
+   "Übungslift Kreuzkapelle",
+   ""
+  ],
+  "Bernkogelbahn": [
+   "Bernkogelbahn",
+   ""
+  ],
+  "Westgipfelbahn II": [
+   "Westgipfelbahn II",
+   ""
+  ],
+  "Unterschwarzachbahn": [
+   "Unterschwarzachbahn",
+   ""
+  ],
+  "Sunliner 4er": [
+   "Sunliner 4er",
+   ""
+  ],
+  "Mitteregglift": [
+   "Mitteregglift",
+   ""
+  ],
+  "Funparklift": [
+   "Funparklift",
+   ""
+  ],
+  "Panorama 6er": [
+   "Panorama 6er",
+   ""
+  ],
+  "Bernkogel 6er": [
+   "Bernkogel 6er",
+   ""
+  ],
+  "Wieshoflift": [
+   "Wieshoflift",
+   ""
+  ],
+  "Hasenauerbahn": [
+   "Hasenauerbahn",
+   ""
+  ],
+  "Limberg 8er": [
+   "Limberg 8er",
+   ""
+  ],
+  "Schattberg Sprinter": [
+   "Schattberg Sprinter",
+   ""
+  ],
+  "Oberschwarzachlift I": [
+   "Oberschwarzachlift I",
+   ""
+  ],
+  "12er KOGELbahn 1": [
+   "1",
+   ""
+  ],
+  "Schattberg X-Press I": [
+   "Schattberg X-Press I",
+   ""
+  ],
+  "Kohlmaisbahn I": [
+   "Kohlmaisbahn I",
+   ""
+  ],
+  "Bergfriedlift": [
+   "Bergfriedlift",
+   ""
+  ],
+  "Kohlmaisbahn II": [
+   "Kohlmaisbahn II",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Saalbach terrace",
+   321624,
+   5251437
+  ],
+  [
+   "1 terrace",
+   318025,
+   5249688
+  ],
+  [
+   "Bernkogelbahn terrace",
+   320077,
+   5252791
+  ],
+  [
+   "Limberg 8er terrace",
+   321599,
+   5248722
+  ],
+  [
+   "Sunliner 4er terrace",
+   318972,
+   5251380
+  ],
+  [
+   "Kohlmaisbahn II terrace",
+   322803,
+   5252959
+  ]
+ ],
+ "places": [
+  [
+   "Saalbach",
+   321630,
+   5251375
+  ],
+  [
+   "Hinterglemm",
+   318625,
+   5250079
+  ],
+  [
+   "Reiterkogel",
+   318402,
+   5252585
+  ],
+  [
+   "Schattberg-Ost",
+   321690,
+   5248744
+  ],
+  [
+   "Kohlmaiskopf",
+   322979,
+   5253410
+  ],
+  [
+   "Schattberg West",
+   320521,
+   5248478
+  ],
+  [
+   "Hasenauer Köpfl",
+   317675,
+   5251993
+  ],
+  [
+   "Mitteregg",
+   319411,
+   5250132
+  ]
+ ],
+ "minrun": 300
+}

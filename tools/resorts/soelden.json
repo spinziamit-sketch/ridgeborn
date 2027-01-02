@@ -1,0 +1,235 @@
+{
+ "id": "soelden",
+ "epsg": 25832,
+ "resort": "Sölden",
+ "area": "",
+ "country": "Austria",
+ "origin": [
+  649800,
+  5201900
+ ],
+ "y0": 2300,
+ "box": [
+  646700,
+  652900,
+  5199000,
+  5204800
+ ],
+ "far": [
+  639000,
+  5213000
+ ],
+ "mid": [
+  646600,
+  5205100
+ ],
+ "sat": [
+  638000,
+  5214000
+ ],
+ "cop": [
+  608000,
+  5244000
+ ],
+ "scenes": [
+  "32/T/PT/2026/3/S2C_32TPT_20260328_0_L2A",
+  "32/T/PS/2026/3/S2C_32TPS_20260328_0_L2A"
+ ],
+ "scenesFar": [
+  "32/T/PT/2026/3/S2B_32TPT_20260316_0_L2A",
+  "32/T/PS/2026/3/S2B_32TPS_20260316_0_L2A"
+ ],
+ "sceneSun": [
+  158.0,
+  43.7
+ ],
+ "treeline": 2150,
+ "ybase": 700,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Gaislachalm": [
+   "Gaislachalm",
+   ""
+  ],
+  "Gletscherexpress": [
+   "Gletscherexpress",
+   ""
+  ],
+  "Giggijoch": [
+   "Giggijoch",
+   ""
+  ],
+  "Minilift Giggijoch": [
+   "Minilift Giggijoch",
+   ""
+  ],
+  "Innerwald I": [
+   "Innerwald I",
+   ""
+  ],
+  "Roßkirplbahn": [
+   "Roßkirplbahn",
+   ""
+  ],
+  "Silberbrünnl": [
+   "Silberbrünnl",
+   ""
+  ],
+  "Einzeiger": [
+   "Einzeiger",
+   ""
+  ],
+  "Heidebahn": [
+   "Heidebahn",
+   ""
+  ],
+  "Gaislachkoglbahn I": [
+   "Gaislachkoglbahn I",
+   ""
+  ],
+  "Zentrum Shuttle": [
+   "Zentrum Shuttle",
+   ""
+  ],
+  "Gratl": [
+   "Gratl",
+   ""
+  ],
+  "Hainbachkar": [
+   "Hainbachkar",
+   ""
+  ],
+  "Giggijochbahn": [
+   "Giggijochbahn",
+   ""
+  ],
+  "Stabele": [
+   "Stabele",
+   ""
+  ],
+  "Wasserkar": [
+   "Wasserkar",
+   ""
+  ],
+  "Gaislachkoglbahn II": [
+   "Gaislachkoglbahn II",
+   ""
+  ],
+  "Rotkogl II": [
+   "Rotkogl II",
+   ""
+  ],
+  "Innerwald II": [
+   "Innerwald II",
+   ""
+  ],
+  "Langeggbahn": [
+   "Langeggbahn",
+   ""
+  ],
+  "Schwarzkogl": [
+   "Schwarzkogl",
+   ""
+  ],
+  "Seiterjöchl": [
+   "Seiterjöchl",
+   ""
+  ],
+  "Rotkogl I": [
+   "Rotkogl I",
+   ""
+  ],
+  "Seekogl": [
+   "Seekogl",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Heidebahn terrace",
+   652182,
+   5200564
+  ],
+  [
+   "Stabele terrace",
+   650860,
+   5203221
+  ],
+  [
+   "Sölden terrace",
+   652731,
+   5203668
+  ],
+  [
+   "Rotkogl I terrace",
+   651264,
+   5204350
+  ],
+  [
+   "Innerwald II terrace",
+   652295,
+   5202796
+  ],
+  [
+   "Giggijoch terrace",
+   650214,
+   5204456
+  ]
+ ],
+ "places": [
+  [
+   "Sölden",
+   652698,
+   5203412
+  ],
+  [
+   "Gaislachkogel",
+   649712,
+   5200634
+  ],
+  [
+   "Gratl",
+   650122,
+   5201902
+  ],
+  [
+   "Gigijoch",
+   649355,
+   5204014
+  ],
+  [
+   "Schwarzkogel",
+   647491,
+   5202796
+  ],
+  [
+   "Schwarzseekogel",
+   648150,
+   5202887
+  ],
+  [
+   "Hochsölden",
+   650932,
+   5204567
+  ],
+  [
+   "Roter Turm",
+   647116,
+   5201853
+  ]
+ ],
+ "minrun": 300,
+ "summer": [
+  "32/T/PT/2025/8/S2B_32TPT_20250818_0_L2A",
+  "32/T/PS/2025/8/S2B_32TPS_20250818_0_L2A",
+  "32/T/PT/2025/8/S2B_32TPT_20250808_0_L2A",
+  "32/T/PS/2025/8/S2B_32TPS_20250808_0_L2A"
+ ]
+}

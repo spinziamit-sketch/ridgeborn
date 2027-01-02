@@ -10,38 +10,18 @@ from pyproj import Transformer
 RAW,CF,JOB=sys.argv[1:4];C=json.load(open(CF));P=RAW+'/pan/';EP=C['epsg'];t0=time.time()
 for d in('pan/alti','pan/orth','dsm','z'): os.makedirs(f'{RAW}/{d}',exist_ok=True)
 os.environ.update(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR',GDAL_HTTP_MAX_RETRY='4',GDAL_HTTP_RETRY_DELAY='1',CURL_CA_BUNDLE='/root/.ccr/ca-bundle.crt',GDAL_CACHEMAX='256')
-def get(u):
-    for k in range(5):
-        try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'terrain-import/1.0'}),timeout=60).read()
-        except Exception as e:
-            err=e
-            if getattr(e,'code',0)==404: return None
-            time.sleep(1.5*(k+1))
-    raise err
-TR=Transformer.from_crs(EP,3035,always_xy=True).transform;LL=Transformer.from_crs(EP,4326,always_xy=True).transform
-def read(u,e0,n1,w,h,res,b=1,nod=-9999.):
-    with rasterio.open('/vsicurl/'+u) as s, WarpedVRT(s,crs=f'EPSG:{EP}',transform=from_origin(e0,n1,res,res),width=w,height=h,resampling=R.bilinear if res<=1.5*s.res[0] else R.average,src_nodata=s.nodata if s.nodata is not None else (nod if b==1 else None),nodata=nod if b==1 else 0) as v: return v.read(1) if b==1 else np.moveaxis(v.read([1,2,3]),0,-1)
+from swiss import get,read,swiss,LL
+TR=Transformer.from_crs(EP,3035,always_xy=True).transform;CH=EP==2056
 def bev(kind,e0,n1,w,h,res):
-    o=np.full((h,w),np.nan,np.float32);co=[TR(e0+i*w*res,n1-j*h*res) for i in(0,1) for j in(0,1)]
+    o=np.full((h,w),np.nan,np.float32)
+    if CH:
+        b=swiss('ch.swisstopo.swissalti3d' if kind=='DTM' else 'ch.swisstopo.swisssurface3d-raster',e0,n1,w,h,res,1,'_2_' if kind=='DTM' else '_0.5_');return o if b is None else b
+    co=[TR(e0+i*w*res,n1-j*h*res) for i in(0,1) for j in(0,1)]
     for E in {int(x//50000)*50000 for x,_ in co}:
         for N in {int(y//50000)*50000 for _,y in co}:
             try: a=read(f'https://data.bev.gv.at/download/ALS/{kind}/20230915/ALS_{kind}_CRS3035RES50000mN{N}E{E}.tif',e0,n1,w,h,res)
             except rasterio.errors.RasterioIOError as e: print('no tile',N,E,str(e)[:80]);continue
             o=np.where(np.isnan(o)&(a>-50)&(a<5000),a,o)
-    return o
-def swiss(coll,e0,n1,w,h,res,b=1): # the other side of the border
-    a=[LL(e0+i*w*res,n1-j*h*res) for i in(0,1) for j in(0,1)];bb=f'{min(q[0] for q in a):.5f},{min(q[1] for q in a):.5f},{max(q[0] for q in a):.5f},{max(q[1] for q in a):.5f}';u=f'https://data.geo.admin.ch/api/stac/v0.9/collections/{coll}/items?bbox={bb}&limit=100';best={}
-    while u:
-        j=json.loads(get(u));u=next((l['href'] for l in j['links'] if l['rel']=='next'),None)
-        for f in j['features']:
-            k=f['id'].split('_')[-1]
-            for s in f['assets'].values():
-                if s['href'].endswith('.tif') and '_2_' in s['href'] and (k not in best or f['id']>best[k][0]): best[k]=(f['id'],s['href'])
-    o=None
-    for _,h_ in best.values():
-        a=read(h_,e0,n1,w,h,res,b);m=a>-50 if b==1 else a.sum(-1)>0
-        if o is None: o=np.full((h,w),np.nan,np.float32) if b==1 else np.zeros((h,w,3),np.uint8)
-        o[m]=a[m]
     return o
 W,N=C['far']
 if JOB in('terrain','photo'):
@@ -60,10 +40,15 @@ if JOB in('terrain','photo'):
         e0,n1=e*1000,(n+K)*1000
         if JOB=='terrain':
             a=bev('DTM',e0,n1,2000,2000,2);h=np.isnan(a);s=h.mean()
-            if s>0:
+            if s>0 and not CH:
                 b=swiss('ch.swisstopo.swissalti3d',e0,n1,2000,2000,2)
                 if b is not None: a=np.where(h,b,a)
         else:
+            if CH:
+                a=swiss('ch.swisstopo.swissimage-dop10',e0,n1,2000,2000,2,3);a=np.zeros((2000,2000,3),np.uint8) if a is None else a.astype(np.uint8);s=0
+                for i in range(K):
+                    for m in range(K): tifffile.imwrite(f'{P}{k}/{e+i}-{n+m}.tif',a[(K-1-m)*500:(K-m)*500,i*500:(i+1)*500])
+                return s,float((a.sum(-1)==0).mean())
             gx,gy=np.meshgrid(e0+1+2.*np.arange(2000),n1-1-2.*np.arange(2000));x,y=WM(gx,gy);x=(x-X0)/S-.5;y=(-y-X0)/S-.5;ax,bx,ay,by=int(x.min()//256),int(x.max()//256),int(y.min()//256),int(y.max()//256)
             with ThreadPoolExecutor(8) as q: T=list(q.map(lambda t:tile(*t),[(i,m) for m in range(ay,by+1) for i in range(ax,bx+1)]))
             M=np.vstack([np.hstack(T[r*(bx-ax+1):(r+1)*(bx-ax+1)]) for r in range(by-ay+1)]).astype(np.float32);from scipy import ndimage as ni

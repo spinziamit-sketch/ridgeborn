@@ -1,0 +1,241 @@
+{
+ "id": "les-deux-alpes",
+ "epsg": 2154,
+ "resort": "Les Deux Alpes",
+ "area": "",
+ "country": "France",
+ "origin": [
+  947700,
+  6439100
+ ],
+ "y0": 1900,
+ "box": [
+  944600,
+  950800,
+  6436200,
+  6442000
+ ],
+ "far": [
+  937000,
+  6450000
+ ],
+ "mid": [
+  944500,
+  6442300
+ ],
+ "sat": [
+  936000,
+  6451000
+ ],
+ "cop": [
+  906000,
+  6481000
+ ],
+ "scenes": [
+  "31/T/GK/2026/3/S2C_31TGK_20260304_0_L2A",
+  "31/T/GL/2026/3/S2C_31TGL_20260304_0_L2A",
+  "32/T/LQ/2026/3/S2C_32TLQ_20260304_0_L2A",
+  "32/T/LR/2026/3/S2C_32TLR_20260304_0_L2A"
+ ],
+ "scenesFar": [
+  "31/T/GK/2026/2/S2B_31TGK_20260227_0_L2A",
+  "31/T/GL/2026/2/S2B_31TGL_20260227_0_L2A",
+  "32/T/LQ/2026/2/S2B_32TLQ_20260227_0_L2A",
+  "32/T/LR/2026/2/S2B_32TLR_20260227_0_L2A"
+ ],
+ "sceneSun": [
+  158.7,
+  36.8
+ ],
+ "treeline": 2050,
+ "ybase": 300,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Côte Brune": [
+   "Côte Brune",
+   ""
+  ],
+  "Fée": [
+   "Fée",
+   ""
+  ],
+  "Petite Aiguille": [
+   "Petite Aiguille",
+   ""
+  ],
+  "Sautet": [
+   "Sautet",
+   ""
+  ],
+  "Gentianes": [
+   "Gentianes",
+   ""
+  ],
+  "Belle Étoile": [
+   "Belle Étoile",
+   ""
+  ],
+  "Alpette": [
+   "Alpette",
+   ""
+  ],
+  "Lutins": [
+   "Lutins",
+   ""
+  ],
+  "Jandri I": [
+   "Jandri I",
+   ""
+  ],
+  "Super Venosc": [
+   "Super Venosc",
+   ""
+  ],
+  "Bellecombe": [
+   "Bellecombe",
+   ""
+  ],
+  "Diable": [
+   "Diable",
+   ""
+  ],
+  "Grand Viking": [
+   "Grand Viking",
+   ""
+  ],
+  "Venosc": [
+   "Venosc",
+   ""
+  ],
+  "Mont-de-Lans": [
+   "Mont-de-Lans",
+   ""
+  ],
+  "Champamé": [
+   "Champamé",
+   ""
+  ],
+  "Toura": [
+   "Toura",
+   ""
+  ],
+  "Séa": [
+   "Séa",
+   ""
+  ],
+  "Envers": [
+   "Envers",
+   ""
+  ],
+  "Thuit Crêtes": [
+   "Thuit Crêtes",
+   ""
+  ],
+  "Village 1800": [
+   "Village 1800",
+   ""
+  ],
+  "Orée des pistes": [
+   "Orée des pistes",
+   ""
+  ],
+  "Crêtes": [
+   "Crêtes",
+   ""
+  ],
+  "Côte": [
+   "Côte",
+   ""
+  ],
+  "Vallée Blanche": [
+   "Vallée Blanche",
+   ""
+  ],
+  "Super Diable": [
+   "Super Diable",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Mont-de-Lans terrace",
+   946128,
+   6440615
+  ],
+  [
+   "Belle Étoile terrace",
+   947618,
+   6439362
+  ],
+  [
+   "Lutins terrace",
+   946220,
+   6439468
+  ],
+  [
+   "Fée terrace",
+   949261,
+   6440180
+  ],
+  [
+   "Toura terrace",
+   949977,
+   6437953
+  ],
+  [
+   "Super Diable terrace",
+   947985,
+   6438069
+  ]
+ ],
+ "places": [
+  [
+   "La Belle Etoile",
+   949530,
+   6438878
+  ],
+  [
+   "Les Deux Alpes",
+   946042,
+   6439396
+  ],
+  [
+   "Tête Moute",
+   948920,
+   6437410
+  ],
+  [
+   "Petite Aiguille",
+   947035,
+   6440873
+  ],
+  [
+   "Brèche du Grand Creux",
+   950325,
+   6436780
+  ],
+  [
+   "Crête du Fioc",
+   944919,
+   6439842
+  ],
+  [
+   "La Tallias",
+   946640,
+   6441736
+  ],
+  [
+   "Les Perrons",
+   946541,
+   6437541
+  ]
+ ],
+ "minrun": 300
+}

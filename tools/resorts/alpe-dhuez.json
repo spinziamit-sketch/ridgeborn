@@ -1,0 +1,271 @@
+{
+ "id": "alpe-dhuez",
+ "epsg": 2154,
+ "resort": "Alpe d'Huez",
+ "area": "Pic Blanc – Signal",
+ "country": "France",
+ "origin": [
+  943300,
+  6449400
+ ],
+ "y0": 2300,
+ "box": [
+  940200,
+  946400,
+  6446500,
+  6452300
+ ],
+ "far": [
+  933000,
+  6460000
+ ],
+ "mid": [
+  940100,
+  6452600
+ ],
+ "sat": [
+  932000,
+  6461000
+ ],
+ "cop": [
+  902000,
+  6491000
+ ],
+ "scenes": [
+  "31/T/GK/2026/3/S2C_31TGK_20260304_0_L2A",
+  "31/T/GL/2026/3/S2C_31TGL_20260304_0_L2A",
+  "32/T/LR/2026/3/S2C_32TLR_20260304_0_L2A",
+  "32/T/LQ/2026/3/S2C_32TLQ_20260304_0_L2A"
+ ],
+ "scenesFar": [
+  "31/T/GK/2026/2/S2B_31TGK_20260227_0_L2A",
+  "31/T/GL/2026/2/S2B_31TGL_20260227_0_L2A",
+  "32/T/LR/2026/2/S2B_32TLR_20260227_0_L2A",
+  "32/T/LQ/2026/2/S2B_32TLQ_20260227_0_L2A"
+ ],
+ "sceneSun": [
+  158.7,
+  36.8
+ ],
+ "treeline": 2050,
+ "ybase": 700,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Poutran 1": [
+   "Poutran 1",
+   ""
+  ],
+  "École 1": [
+   "École 1",
+   ""
+  ],
+  "Champ Clotury": [
+   "Champ Clotury",
+   ""
+  ],
+  "Alpe Express": [
+   "Alpe Express",
+   ""
+  ],
+  "École 2": [
+   "École 2",
+   ""
+  ],
+  "Lièvre Blanc": [
+   "Lièvre Blanc",
+   ""
+  ],
+  "Signal": [
+   "Signal",
+   ""
+  ],
+  "Télécentre": [
+   "Télécentre",
+   ""
+  ],
+  "Romains": [
+   "Romains",
+   ""
+  ],
+  "Huez Express": [
+   "Huez Express",
+   ""
+  ],
+  "Chalvet": [
+   "Chalvet",
+   ""
+  ],
+  "Marmottes 3": [
+   "Marmottes 3",
+   ""
+  ],
+  "Olmet": [
+   "Olmet",
+   ""
+  ],
+  "Alpauris": [
+   "Alpauris",
+   ""
+  ],
+  "Poutran 2": [
+   "Poutran 2",
+   ""
+  ],
+  "Rif Nel 2": [
+   "Rif Nel 2",
+   ""
+  ],
+  "Babars": [
+   "Babars",
+   ""
+  ],
+  "Pic Blanc 2": [
+   "Pic Blanc 2",
+   ""
+  ],
+  "Marmottes 1": [
+   "Marmottes 1",
+   ""
+  ],
+  "Sagnes": [
+   "Sagnes",
+   ""
+  ],
+  "Lombards": [
+   "Lombards",
+   ""
+  ],
+  "Pic Blanc 1": [
+   "Pic Blanc 1",
+   ""
+  ],
+  "Marmottes 2": [
+   "Marmottes 2",
+   ""
+  ],
+  "Lac Blanc": [
+   "Lac Blanc",
+   ""
+  ],
+  "Poutran": [
+   "Poutran",
+   ""
+  ],
+  "Stade": [
+   "Stade",
+   ""
+  ],
+  "Jeux": [
+   "Jeux",
+   ""
+  ],
+  "Pic Blanc 3": [
+   "Pic Blanc 3",
+   ""
+  ],
+  "Herpie": [
+   "Herpie",
+   ""
+  ],
+  "Grande Sure": [
+   "Grande Sure",
+   ""
+  ],
+  "Rif Nel 1": [
+   "Rif Nel 1",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Rif Nel 2 terrace",
+   942347,
+   6449073
+  ],
+  [
+   "Poutran 2 terrace",
+   942710,
+   6450971
+  ],
+  [
+   "Alpauris terrace",
+   942026,
+   6448071
+  ],
+  [
+   "Télécentre terrace",
+   941083,
+   6448213
+  ],
+  [
+   "Marmottes 1 terrace",
+   943461,
+   6449740
+  ],
+  [
+   "Grande Sure terrace",
+   940622,
+   6449102
+  ]
+ ],
+ "places": [
+  [
+   "Pic Blanc",
+   945840,
+   6452193
+  ],
+  [
+   "La Grande Sure",
+   940563,
+   6449170
+  ],
+  [
+   "L'Alpe d'Huez",
+   941450,
+   6448376
+  ],
+  [
+   "Huez",
+   940685,
+   6447199
+  ],
+  [
+   "Clocher de Mâcle",
+   944637,
+   6450591
+  ],
+  [
+   "Col du Poutran",
+   941914,
+   6450179
+  ],
+  [
+   "Col de l'Herpie",
+   945547,
+   6451602
+  ],
+  [
+   "Le Gua",
+   944312,
+   6447022
+  ]
+ ],
+ "minrun": 300,
+ "hero": [
+  -845,
+  2888,
+  45,
+  -224,
+  570,
+  -287,
+  48,
+  "afternoon"
+ ]
+}

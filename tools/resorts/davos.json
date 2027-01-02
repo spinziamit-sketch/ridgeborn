@@ -1,0 +1,205 @@
+{
+ "id": "davos",
+ "epsg": 2056,
+ "resort": "Davos",
+ "area": "",
+ "country": "Switzerland",
+ "origin": [
+  2781900,
+  1189700
+ ],
+ "y0": 2200,
+ "box": [
+  2778800,
+  2785000,
+  1186800,
+  1192600
+ ],
+ "far": [
+  2771000,
+  1200000
+ ],
+ "mid": [
+  2778700,
+  1192900
+ ],
+ "sat": [
+  2770000,
+  1201000
+ ],
+ "cop": [
+  2740000,
+  1231000
+ ],
+ "scenes": [
+  "32/T/NS/2025/3/S2A_32TNS_20250318_1_L2A",
+  "32/T/NT/2025/3/S2A_32TNT_20250318_1_L2A",
+  "32/T/PS/2025/3/S2A_32TPS_20250318_1_L2A",
+  "32/T/PT/2025/3/S2A_32TPT_20250318_0_L2A"
+ ],
+ "scenesFar": [
+  "32/T/NS/2026/3/S2A_32TNS_20260313_1_L2A",
+  "32/T/NT/2026/3/S2A_32TNT_20260313_1_L2A",
+  "32/T/PS/2026/3/S2A_32TPS_20260313_1_L2A",
+  "32/T/PT/2026/3/S2A_32TPT_20260313_1_L2A"
+ ],
+ "sceneSun": [
+  159.7,
+  40.9
+ ],
+ "treeline": 2100,
+ "ybase": 900,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Meierhofertäli": [
+   "Meierhofertäli",
+   ""
+  ],
+  "Hauptertäli": [
+   "Hauptertäli",
+   ""
+  ],
+  "Gruobenalp": [
+   "Gruobenalp",
+   ""
+  ],
+  "Kreuzweg": [
+   "Kreuzweg",
+   ""
+  ],
+  "Parsennbahn": [
+   "Parsennbahn",
+   ""
+  ],
+  "Totalp": [
+   "Totalp",
+   ""
+  ],
+  "Parsennhüttenbahn": [
+   "Parsennhüttenbahn",
+   ""
+  ],
+  "Schwarzseealp": [
+   "Schwarzseealp",
+   ""
+  ],
+  "Drag lift": [
+   "Drag lift",
+   ""
+  ],
+  "Parsennbahn'": [
+   "Parsennbahn",
+   ""
+  ],
+  "Parsennbahn''": [
+   "Parsennbahn",
+   ""
+  ],
+  "Parsennmäder": [
+   "Parsennmäder",
+   ""
+  ],
+  "Gipfelbahn": [
+   "Gipfelbahn",
+   ""
+  ],
+  "Parsenn Rapid": [
+   "Parsenn Rapid",
+   ""
+  ],
+  "Furka Zipper": [
+   "Furka Zipper",
+   ""
+  ],
+  "Seetäli": [
+   "Seetäli",
+   ""
+  ],
+  "Parsennbahn'''": [
+   "Parsennbahn",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Schwarzseealp terrace",
+   2784734,
+   1191640
+  ],
+  [
+   "Parsenn Rapid terrace",
+   2781949,
+   1188134
+  ],
+  [
+   "Gruobenalp terrace",
+   2782831,
+   1191372
+  ],
+  [
+   "Drag lift terrace",
+   2779934,
+   1187376
+  ],
+  [
+   "Weissflue terrace",
+   2779753,
+   1189738
+  ],
+  [
+   "Parsennbahn terrace",
+   2783249,
+   1187062
+  ]
+ ],
+ "places": [
+  [
+   "Weissflue",
+   2779724,
+   1189752
+  ],
+  [
+   "Gotschnagrat",
+   2783578,
+   1192511
+  ],
+  [
+   "Weissfluhjoch",
+   2780508,
+   1189576
+  ],
+  [
+   "Salezerhora",
+   2781961,
+   1188895
+  ],
+  [
+   "Grüenturm",
+   2781111,
+   1188120
+  ],
+  [
+   "Davos Wolfgang",
+   2784216,
+   1189784
+  ],
+  [
+   "Grüenhorn",
+   2782524,
+   1192424
+  ],
+  [
+   "Schwarzhorn",
+   2780948,
+   1190710
+  ]
+ ],
+ "minrun": 300
+}

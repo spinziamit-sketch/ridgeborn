@@ -1,0 +1,191 @@
+{
+ "id": "cortina",
+ "epsg": 25833,
+ "resort": "Cortina",
+ "area": "",
+ "country": "Italy",
+ "origin": [
+  275800,
+  5157100
+ ],
+ "y0": 2300,
+ "box": [
+  272700,
+  278900,
+  5154200,
+  5160000
+ ],
+ "far": [
+  265000,
+  5168000
+ ],
+ "mid": [
+  272600,
+  5160300
+ ],
+ "sat": [
+  264000,
+  5169000
+ ],
+ "cop": [
+  234000,
+  5199000
+ ],
+ "scenes": [
+  "32/T/QS/2026/2/S2C_32TQS_20260226_0_L2A",
+  "33/T/UM/2026/2/S2C_33TUM_20260226_0_L2A",
+  "32/T/PS/2026/2/S2C_32TPS_20260226_0_L2A",
+  "32/T/QT/2026/2/S2C_32TQT_20260226_0_L2A"
+ ],
+ "scenesFar": [
+  "32/T/QS/2026/3/S2C_32TQS_20260328_0_L2A",
+  "33/T/UM/2026/3/S2C_33TUM_20260328_0_L2A",
+  "32/T/PS/2026/3/S2C_32TPS_20260328_0_L2A",
+  "32/T/QT/2026/3/S2C_32TQT_20260328_0_L2A"
+ ],
+ "sceneSun": [
+  160.5,
+  33.0
+ ],
+ "treeline": 2150,
+ "ybase": 700,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Piè Tofana - Duca d'Aosta": [
+   "Piè Tofana - Duca d'Aosta",
+   ""
+  ],
+  "Roncato - Festis (Tofana Express)": [
+   "Roncato - Festis",
+   ""
+  ],
+  "Ra Valles - Cima Tofana": [
+   "Ra Valles - Cima Tofana",
+   ""
+  ],
+  "Bus Tofana": [
+   "Bus Tofana",
+   ""
+  ],
+  "Cortina Skyline (Son dei Prade - Cianzopè)": [
+   "Cortina Skyline",
+   ""
+  ],
+  "Duca d'Aosta - Forcella Pomedes": [
+   "Duca d'Aosta - Forcella Pomedes",
+   ""
+  ],
+  "Colfiere - Col Drusciè": [
+   "Colfiere - Col Drusciè",
+   ""
+  ],
+  "Cacciatori": [
+   "Cacciatori",
+   ""
+  ],
+  "Olympia": [
+   "Olympia",
+   ""
+  ],
+  "5 Torri": [
+   "5 Torri",
+   ""
+  ],
+  "Cortina Skyline (Cianzopè - Bai de Dones)": [
+   "Cortina Skyline",
+   ""
+  ],
+  "Col Drusciè - Ra Valles": [
+   "Col Drusciè - Ra Valles",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "5 Torri terrace",
+   273429,
+   5154740
+  ],
+  [
+   "Piè Tofana - Duca d'Aosta terrace",
+   276488,
+   5157967
+  ],
+  [
+   "Colfiere - Col Drusciè terrace",
+   277966,
+   5158481
+  ],
+  [
+   "Cortina Skyline terrace",
+   277591,
+   5156279
+  ],
+  [
+   "Olympia terrace",
+   278619,
+   5156786
+  ]
+ ],
+ "places": [
+  [
+   "Ra Pegna",
+   276203,
+   5157792
+  ],
+  [
+   "1° Torrione di Pomedes",
+   275874,
+   5158552
+  ],
+  [
+   "Torre Latina",
+   273750,
+   5154929
+  ],
+  [
+   "Colfiere",
+   278686,
+   5157843
+  ],
+  [
+   "Forcella di Ra Vales",
+   276731,
+   5159626
+  ],
+  [
+   "Tofana di Mezzo",
+   275045,
+   5159453
+  ],
+  [
+   "Pocol",
+   278703,
+   5156386
+  ],
+  [
+   "Pian de Ra Creda",
+   277760,
+   5158787
+  ]
+ ],
+ "minrun": 300,
+ "mingrade": 0.05,
+ "canopy": [
+  "120230200",
+  "120230201",
+  "120230202",
+  "120230203"
+ ],
+ "summer": [
+  "32/T/QS/2024/9/S2B_32TQS_20240929_0_L2A",
+  "32/T/QS/2024/8/S2A_32TQS_20240815_0_L2A"
+ ]
+}

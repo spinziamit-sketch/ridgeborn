@@ -1,0 +1,229 @@
+{
+ "id": "st-moritz",
+ "epsg": 2056,
+ "resort": "St. Moritz",
+ "area": "",
+ "country": "Switzerland",
+ "origin": [
+  2782300,
+  1153100
+ ],
+ "y0": 2400,
+ "box": [
+  2779200,
+  2785400,
+  1150200,
+  1156000
+ ],
+ "far": [
+  2772000,
+  1164000
+ ],
+ "mid": [
+  2779100,
+  1156300
+ ],
+ "sat": [
+  2771000,
+  1165000
+ ],
+ "cop": [
+  2741000,
+  1195000
+ ],
+ "scenes": [
+  "32/T/NS/2025/2/S2C_32TNS_20250224_0_L2A",
+  "32/T/PS/2025/2/S2C_32TPS_20250224_0_L2A"
+ ],
+ "scenesFar": [
+  "32/T/NS/2025/3/S2A_32TNS_20250318_1_L2A",
+  "32/T/PS/2025/3/S2A_32TPS_20250318_1_L2A"
+ ],
+ "sceneSun": [
+  160.7,
+  32.3
+ ],
+ "treeline": 2250,
+ "ybase": 1100,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Ponylift Marguns": [
+   "Ponylift Marguns",
+   ""
+  ],
+  "Randolins-Munt da San Murezzan": [
+   "Randolins-Munt da San Murezzan",
+   ""
+  ],
+  "Suvretta - Randolins": [
+   "Suvretta - Randolins",
+   ""
+  ],
+  "Trais Fluors": [
+   "Trais Fluors",
+   ""
+  ],
+  "FIS": [
+   "FIS",
+   ""
+  ],
+  "Chantarella–Corviglia": [
+   "Chantarella–Corviglia",
+   ""
+  ],
+  "Tschainas": [
+   "Tschainas",
+   ""
+  ],
+  "Fuorcla Grischa": [
+   "Fuorcla Grischa",
+   ""
+  ],
+  "Saas Runzöl": [
+   "Saas Runzöl",
+   ""
+  ],
+  "Suvretta": [
+   "Suvretta",
+   ""
+  ],
+  "Glüna": [
+   "Glüna",
+   ""
+  ],
+  "Marguns-Corviglia": [
+   "Marguns-Corviglia",
+   ""
+  ],
+  "St.Moritz-Chantarella": [
+   "St.Moritz-Chantarella",
+   ""
+  ],
+  "Salastrains": [
+   "Salastrains",
+   ""
+  ],
+  "Lej da la Pêsch": [
+   "Lej da la Pêsch",
+   ""
+  ],
+  "Chantarella–Corviglia'": [
+   "Chantarella–Corviglia",
+   ""
+  ],
+  "Plateau Nair": [
+   "Plateau Nair",
+   ""
+  ],
+  "Funicular": [
+   "Funicular",
+   ""
+  ],
+  "Alp Giop": [
+   "Alp Giop",
+   ""
+  ],
+  "Provulèr": [
+   "Provulèr",
+   ""
+  ],
+  "Signalbahn": [
+   "Signalbahn",
+   ""
+  ],
+  "Celerina - Marguns": [
+   "Celerina - Marguns",
+   ""
+  ],
+  "Drag lift": [
+   "Drag lift",
+   ""
+  ],
+  "Corviglia-Piz Nair": [
+   "Corviglia-Piz Nair",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Saas Runzöl terrace",
+   2782691,
+   1153546
+  ],
+  [
+   "Suvretta - Randolins terrace",
+   2782172,
+   1151834
+  ],
+  [
+   "Alp Giop terrace",
+   2781377,
+   1152863
+  ],
+  [
+   "Glüna terrace",
+   2782044,
+   1154634
+  ],
+  [
+   "Salastrains terrace",
+   2783420,
+   1152601
+  ],
+  [
+   "Trais Fluors terrace",
+   2783045,
+   1154478
+  ]
+ ],
+ "places": [
+  [
+   "St. Moritz",
+   2784262,
+   1152439
+  ],
+  [
+   "Piz Nair Pitschen",
+   2781241,
+   1153429
+  ],
+  [
+   "Piz Nair",
+   2780253,
+   1153263
+  ],
+  [
+   "Sass Runzöl",
+   2783233,
+   1153716
+  ],
+  [
+   "Sass Nair",
+   2782225,
+   1155509
+  ],
+  [
+   "Pizzin",
+   2781259,
+   1154818
+  ],
+  [
+   "Piz Schlattain",
+   2780505,
+   1154219
+  ],
+  [
+   "Piz Glüna",
+   2780270,
+   1155516
+  ]
+ ],
+ "minrun": 300
+}

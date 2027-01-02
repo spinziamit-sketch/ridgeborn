@@ -13,6 +13,7 @@ export async function loadCore() {
     e, s,
     // heights: Float32Array nx*nz. snow: 0 groomed 1 powder 2 ice 3 slush 4 crust. moguls: 0-255 strength.
     world({ nx, nz, x0, z0, step, heights, snow, moguls, mogulDir = [0, -1], trees = [], walls = [], features = [] }) {
+      if (nx * nz > e.max_grid()) throw new Error(`The ground is too large: ${nx} x ${nz}`);
       new Float32Array(mem, e.buf_heights(), nx * nz).set(heights);
       new Uint8Array(mem, e.buf_snow(), nx * nz).set(snow); new Uint8Array(mem, e.buf_moguls(), nx * nz).set(moguls);
       e.set_grid(nx, nz, x0, z0, step, mogulDir[0], mogulDir[1]);

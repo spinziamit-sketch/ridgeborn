@@ -1,0 +1,233 @@
+{
+ "id": "verbier",
+ "epsg": 2056,
+ "resort": "Verbier",
+ "area": "Attelas – Ruinettes – Savoleyres",
+ "country": "Switzerland",
+ "origin": [
+  2585500,
+  1106200
+ ],
+ "y0": 2200,
+ "box": [
+  2582400,
+  2588600,
+  1103300,
+  1109100
+ ],
+ "far": [
+  2575000,
+  1117000
+ ],
+ "mid": [
+  2582300,
+  1109400
+ ],
+ "sat": [
+  2574000,
+  1118000
+ ],
+ "cop": [
+  2544000,
+  1148000
+ ],
+ "scenes": [
+  "32/T/LS/2026/3/S2A_32TLS_20260306_1_L2A",
+  "32/T/LR/2026/3/S2A_32TLR_20260306_1_L2A",
+  "32/T/MS/2026/3/S2A_32TMS_20260306_1_L2A",
+  "32/T/MR/2026/3/S2A_32TMR_20260306_1_L2A"
+ ],
+ "scenesFar": [
+  "32/T/LS/2026/2/S2B_32TLS_20260227_0_L2A",
+  "32/T/LR/2026/2/S2B_32TLR_20260227_0_L2A",
+  "32/T/MS/2026/2/S2B_32TMS_20260227_0_L2A",
+  "32/T/MR/2026/2/S2B_32TMR_20260227_0_L2A"
+ ],
+ "sceneSun": [
+  160.0,
+  36.1
+ ],
+ "treeline": 2200,
+ "ybase": 800,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Tournelle": [
+   "Tournelle",
+   ""
+  ],
+  "Tournelle'": [
+   "Tournelle",
+   ""
+  ],
+  "Mont-Gelé": [
+   "Mont-Gelé",
+   ""
+  ],
+  "Nord": [
+   "Nord",
+   ""
+  ],
+  "Lac des Vaux 2": [
+   "Lac des Vaux 2",
+   ""
+  ],
+  "Drag lift": [
+   "Drag lift",
+   ""
+  ],
+  "Les Esserts-Les Planards": [
+   "Les Esserts-Les Planards",
+   ""
+  ],
+  "Médran 2": [
+   "Médran 2",
+   ""
+  ],
+  "TMX Savoleyres": [
+   "Savoleyres",
+   ""
+  ],
+  "Funispace": [
+   "Funispace",
+   ""
+  ],
+  "Rouge": [
+   "Rouge",
+   ""
+  ],
+  "Taillay": [
+   "Taillay",
+   ""
+  ],
+  "Esserts": [
+   "Esserts",
+   ""
+  ],
+  "Chaux-Express": [
+   "Chaux-Express",
+   ""
+  ],
+  "Moulins": [
+   "Moulins",
+   ""
+  ],
+  "Lac des Vaux 1": [
+   "Lac des Vaux 1",
+   ""
+  ],
+  "Drag lift'": [
+   "Drag lift",
+   ""
+  ],
+  "Médran 4": [
+   "Médran 4",
+   ""
+  ],
+  "Attelas": [
+   "Attelas",
+   ""
+  ],
+  "Mayentzet": [
+   "Mayentzet",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Rouge terrace",
+   2584792,
+   1105625
+  ],
+  [
+   "Moulins terrace",
+   2583484,
+   1105277
+  ],
+  [
+   "Funispace terrace",
+   2586820,
+   1105317
+  ],
+  [
+   "Nord terrace",
+   2583010,
+   1107889
+  ],
+  [
+   "Médran 4 terrace",
+   2585654,
+   1104370
+  ],
+  [
+   "Clambin terrace",
+   2584354,
+   1103934
+  ]
+ ],
+ "places": [
+  [
+   "Chassoure",
+   2587660,
+   1105795
+  ],
+  [
+   "Tête des Vaux",
+   2587183,
+   1105251
+  ],
+  [
+   "Savoleyres",
+   2582503,
+   1107905
+  ],
+  [
+   "Verbier",
+   2583761,
+   1104977
+  ],
+  [
+   "Tournelle",
+   2582770,
+   1107298
+  ],
+  [
+   "Villette",
+   2582527,
+   1103454
+  ],
+  [
+   "Mont Rogneux",
+   2586528,
+   1106049
+  ],
+  [
+   "Clambin",
+   2584366,
+   1103957
+  ]
+ ],
+ "minrun": 300,
+ "summer": [
+  "32/T/LS/2025/8/S2A_32TLS_20250808_1_L2A",
+  "32/T/LR/2025/8/S2A_32TLR_20250808_1_L2A",
+  "32/T/LS/2025/8/S2C_32TLS_20250826_0_L2A",
+  "32/T/LR/2025/8/S2C_32TLR_20250826_0_L2A"
+ ],
+ "hero": [
+  884,
+  2407,
+  110,
+  2963,
+  3607,
+  431,
+  48,
+  "afternoon"
+ ]
+}

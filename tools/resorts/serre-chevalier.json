@@ -1,0 +1,277 @@
+{
+ "id": "serre-chevalier",
+ "epsg": 2154,
+ "resort": "Serre Chevalier",
+ "area": "",
+ "country": "France",
+ "origin": [
+  980400,
+  6431400
+ ],
+ "y0": 2000,
+ "box": [
+  977300,
+  983500,
+  6428500,
+  6434300
+ ],
+ "far": [
+  970000,
+  6442000
+ ],
+ "mid": [
+  977200,
+  6434600
+ ],
+ "sat": [
+  969000,
+  6443000
+ ],
+ "cop": [
+  939000,
+  6473000
+ ],
+ "scenes": [
+  "32/T/LQ/2026/3/S2C_32TLQ_20260304_0_L2A",
+  "31/T/GK/2026/3/S2C_31TGK_20260304_0_L2A",
+  "32/T/LR/2026/3/S2C_32TLR_20260304_0_L2A",
+  "31/T/GL/2026/3/S2C_31TGL_20260304_0_L2A"
+ ],
+ "scenesFar": [
+  "32/T/LQ/2026/2/S2B_32TLQ_20260227_0_L2A",
+  "31/T/GK/2026/2/S2B_31TGK_20260227_0_L2A",
+  "32/T/LR/2026/2/S2B_32TLR_20260227_0_L2A",
+  "31/T/GL/2026/2/S2B_31TGL_20260227_0_L2A"
+ ],
+ "sceneSun": [
+  159.8,
+  37.0
+ ],
+ "treeline": 2300,
+ "ybase": 700,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Grand Serre": [
+   "Grand Serre",
+   ""
+  ],
+  "Rocher Blanc": [
+   "Rocher Blanc",
+   ""
+  ],
+  "Grand Alpe": [
+   "Grand Alpe",
+   ""
+  ],
+  "TKF Exercice Ratier 2": [
+   "Exercice Ratier 2",
+   ""
+  ],
+  "TKF Exercice Ratier 1": [
+   "Exercice Ratier 1",
+   ""
+  ],
+  "Pré Jeanne": [
+   "Pré Jeanne",
+   ""
+  ],
+  "TKD1 Champcella": [
+   "Champcella",
+   ""
+  ],
+  "Bois des Coqs 1": [
+   "Bois des Coqs 1",
+   ""
+  ],
+  "TKD1 Clot": [
+   "Clot",
+   ""
+  ],
+  "TSD6 Blétonet": [
+   "Blétonet",
+   ""
+  ],
+  "TKD1 Méa": [
+   "Méa",
+   ""
+  ],
+  "Casse du Bœuf": [
+   "Casse du Bœuf",
+   ""
+  ],
+  "Forêt": [
+   "Forêt",
+   ""
+  ],
+  "TKE1Alpage": [
+   "TKE1Alpage",
+   ""
+  ],
+  "École de Fréjus": [
+   "École de Fréjus",
+   ""
+  ],
+  "TK Bez": [
+   "Bez",
+   ""
+  ],
+  "TCD10 Ratier": [
+   "Ratier",
+   ""
+  ],
+  "TKD Chazelay": [
+   "Chazelay",
+   ""
+  ],
+  "Aiguillette": [
+   "Aiguillette",
+   ""
+  ],
+  "TKD Crêtes": [
+   "Crêtes",
+   ""
+  ],
+  "TKE Mickey": [
+   "Mickey",
+   ""
+  ],
+  "Eychauda": [
+   "Eychauda",
+   ""
+  ],
+  "TCD4 Aravet": [
+   "Aravet",
+   ""
+  ],
+  "Serre Chevalier": [
+   "Serre Chevalier",
+   ""
+  ],
+  "Combes": [
+   "Combes",
+   ""
+  ],
+  "TCD10 Pontillas": [
+   "Pontillas",
+   ""
+  ],
+  "Prorel": [
+   "Prorel",
+   ""
+  ],
+  "TSD6 Côte Chevalier": [
+   "Côte Chevalier",
+   ""
+  ],
+  "Croix Nore": [
+   "Croix Nore",
+   ""
+  ],
+  "Bois des Coqs 2": [
+   "Bois des Coqs 2",
+   ""
+  ],
+  "Replat": [
+   "Replat",
+   ""
+  ],
+  "TKD1 Barres": [
+   "Barres",
+   ""
+  ],
+  "TSD4 Orée du Bois": [
+   "Orée du Bois",
+   ""
+  ],
+  "Clot Gauthier": [
+   "Clot Gauthier",
+   ""
+  ],
+  "TKF Aïche": [
+   "Aïche",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Ratier terrace",
+   982882,
+   6432411
+  ],
+  [
+   "Aravet terrace",
+   980870,
+   6431436
+  ],
+  [
+   "Frejus terrace",
+   978889,
+   6432035
+  ],
+  [
+   "Grand Serre terrace",
+   981090,
+   6430206
+  ],
+  [
+   "Combes terrace",
+   982339,
+   6431442
+  ],
+  [
+   "Clot Gauthier terrace",
+   979618,
+   6431014
+  ]
+ ],
+ "places": [
+  [
+   "Serre Chevalier",
+   980091,
+   6429802
+  ],
+  [
+   "L'Eychauda",
+   978442,
+   6429333
+  ],
+  [
+   "La Salle-les-Alpes",
+   981648,
+   6433725
+  ],
+  [
+   "Crête du Rocher Blanc",
+   981693,
+   6429002
+  ],
+  [
+   "Serre Ratier",
+   981674,
+   6431409
+  ],
+  [
+   "Frejus",
+   979003,
+   6432159
+  ],
+  [
+   "Sommet du Prorel",
+   982569,
+   6429309
+  ],
+  [
+   "Goudissard",
+   981283,
+   6432125
+  ]
+ ],
+ "minrun": 300
+}

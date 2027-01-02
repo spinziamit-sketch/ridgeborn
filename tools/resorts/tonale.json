@@ -1,0 +1,220 @@
+{
+ "id": "tonale",
+ "epsg": 25832,
+ "resort": "Passo Tonale",
+ "area": "Passo Tonale – Ponte di Legno",
+ "country": "Italy",
+ "origin": [
+  619500,
+  5123900
+ ],
+ "y0": 2000,
+ "box": [
+  616400,
+  622600,
+  5121000,
+  5126800
+ ],
+ "far": [
+  609000,
+  5135000
+ ],
+ "mid": [
+  616300,
+  5127100
+ ],
+ "sat": [
+  608000,
+  5136000
+ ],
+ "cop": [
+  578000,
+  5166000
+ ],
+ "scenes": [
+  "32/T/PS/2026/3/S2C_32TPS_20260328_0_L2A",
+  "32/T/NS/2026/3/S2C_32TNS_20260328_0_L2A",
+  "32/T/PR/2026/3/S2C_32TPR_20260328_0_L2A",
+  "32/T/NR/2026/3/S2C_32TNR_20260328_0_L2A"
+ ],
+ "scenesFar": [
+  "32/T/PS/2026/3/S2B_32TPS_20260306_0_L2A",
+  "32/T/NS/2026/3/S2A_32TNS_20260306_1_L2A",
+  "32/T/PR/2026/3/S2B_32TPR_20260306_0_L2A",
+  "32/T/NR/2026/3/S2B_32TNR_20260306_0_L2A"
+ ],
+ "sceneSun": [
+  157.7,
+  44.5
+ ],
+ "treeline": 2100,
+ "ybase": 600,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Seggiovia Malga Valbiolo": [
+   "Malga Valbiolo",
+   ""
+  ],
+  "Alpe Alta": [
+   "Alpe Alta",
+   ""
+  ],
+  "Presanella": [
+   "Presanella",
+   ""
+  ],
+  "Valena": [
+   "Valena",
+   ""
+  ],
+  "Nigritella": [
+   "Nigritella",
+   ""
+  ],
+  "Tre Larici": [
+   "Tre Larici",
+   ""
+  ],
+  "Vittoria": [
+   "Vittoria",
+   ""
+  ],
+  "Cadì Sit": [
+   "Cadì Sit",
+   ""
+  ],
+  "Colonia Vigili - Tonale": [
+   "Colonia Vigili - Tonale",
+   ""
+  ],
+  "Paradiso": [
+   "Paradiso",
+   ""
+  ],
+  "Serodine": [
+   "Serodine",
+   ""
+  ],
+  "Sozzine": [
+   "Sozzine",
+   ""
+  ],
+  "Bleis": [
+   "Bleis",
+   ""
+  ],
+  "Valbiolo": [
+   "Valbiolo",
+   ""
+  ],
+  "Scoiattolo": [
+   "Scoiattolo",
+   ""
+  ],
+  "Ponte di Legno - Colonia Vigili": [
+   "Ponte di Legno - Colonia Vigili",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Paradiso terrace",
+   621853,
+   5121817
+  ],
+  [
+   "Sozzine terrace",
+   617086,
+   5122056
+  ],
+  [
+   "Nigritella terrace",
+   620794,
+   5124564
+  ],
+  [
+   "Vittoria terrace",
+   621885,
+   5124031
+  ],
+  [
+   "Bleis terrace",
+   620119,
+   5126096
+  ],
+  [
+   "Valbiolo terrace",
+   621698,
+   5126506
+  ]
+ ],
+ "places": [
+  [
+   "Monticello Superiore",
+   621946,
+   5122356
+  ],
+  [
+   "Monte Serodine",
+   620077,
+   5125531
+  ],
+  [
+   "Cima di Cadi",
+   621005,
+   5125913
+  ],
+  [
+   "Cima Bleis",
+   619711,
+   5126241
+  ],
+  [
+   "Passo Tonale",
+   622147,
+   5124086
+  ],
+  [
+   "Triangolo di Venere",
+   621203,
+   5122013
+  ],
+  [
+   "Corno d'Aola",
+   617575,
+   5121317
+  ],
+  [
+   "Sozzine",
+   618208,
+   5122800
+  ]
+ ],
+ "minrun": 300,
+ "mingrade": 0.05,
+ "canopy": [
+  "120221312",
+  "120221313"
+ ],
+ "summer": [
+  "32/T/PS/2025/8/S2B_32TPS_20250808_0_L2A",
+  "32/T/PS/2025/8/S2C_32TPS_20250813_0_L2A"
+ ],
+ "hero": [
+  2273,
+  -1461,
+  45,
+  3970,
+  236,
+  381,
+  48,
+  "afternoon"
+ ]
+}

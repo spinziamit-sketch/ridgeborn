@@ -30,11 +30,11 @@ static V3 norm(V3 a){float l=len(a);return l>1e-6f?a*(1/l):V3{0,1,0};}
 static V3 rot(V3 v,V3 k,float a){float c=cosf_(a),s=sinf_(a);return v*c+cross(k,v)*s+k*(dot(k,v)*(1-c));} // right-handed about k
 
 // ------------------------------------------------------------------ world
-static const int MAXG=8800000, MAXT=140000, HN=800, MAXF=260;
+static const int MAXG=9400000, MAXT=260000, HN=800, MAXF=260;
 static float  gH[MAXG]; static unsigned char gS[MAXG], gM[MAXG];
 static int NX,NZ; static float X0,Z0,ST; static float mogDX=0,mogDZ=-1;
 static float tr[MAXT*3]; static int nT; static int hHead[HN*HN], hNext[MAXT];
-static const int MAXW=90000, MAXWN=420000; static float wl[MAXW*4]; static int nW,nWN; static int wHead[HN*HN], wNext[MAXWN], wSeg[MAXWN];   // walls: x0 z0 x1 z1, solid from the ground up
+static const int MAXW=140000, MAXWN=640000; static float wl[MAXW*4]; static int nW,nWN; static int wHead[HN*HN], wNext[MAXWN], wSeg[MAXWN];   // walls: x0 z0 x1 z1, solid from the ground up
 struct Feat{int kind;float x,z,dx,dz,len,h,w,ex;}; static Feat ft[MAXF]; static int nF; static unsigned char near_[1024]; // near_: 32 m squares (folded) that hold a jump, so most ground needs no search
 static inline int sq(int a,int b){return (a&31)*32+(b&31);} static inline int fl32(float v){int i=(int)(v/32.f);return v<0?i-1:i;} // kind 0 kicker, 1 box, 2 rail, 3 half-pipe. ex: kicker: length of the table behind the lip; box and rail: height of the hump (above 0 a rainbow, below 0 up, along and down)
 static float patch[260*260];
@@ -297,7 +297,7 @@ EXPORT float* buf_heights(){return gH;} EXPORT unsigned char* buf_snow(){return 
 EXPORT void set_grid(int nx,int nz,float x0,float z0,float st,float mdx,float mdz){NX=nx;NZ=nz;X0=x0;Z0=z0;ST=st;float l=sqrtf_(mdx*mdx+mdz*mdz);mogDX=mdx/l;mogDZ=mdz/l;}
 EXPORT int max_trees(){return MAXT;}
 EXPORT void set_trees(int n){nT=n;for(int i=0;i<HN*HN;i++)hHead[i]=-1;for(int k=0;k<n;k++){int i=(int)floorf_((tr[k*3]-X0)/8),j=(int)floorf_((tr[k*3+1]-Z0)/8);if(i<0||j<0||i>=HN||j>=HN)continue;hNext[k]=hHead[j*HN+i];hHead[j*HN+i]=k;}}
-EXPORT float* buf_walls(){return wl;} EXPORT int max_walls(){return MAXW;}
+EXPORT int max_grid(){return MAXG;} EXPORT int max_features(){return MAXF;} EXPORT float* buf_walls(){return wl;} EXPORT int max_walls(){return MAXW;}
 EXPORT int set_walls(int n){ nW=n;nWN=0; for(int i=0;i<HN*HN;i++)wHead[i]=-1; for(int k=0;k<n;k++){ const float*w=wl+k*4; float l=sqrtf_((w[2]-w[0])*(w[2]-w[0])+(w[3]-w[1])*(w[3]-w[1])); int m=(int)(l/2)+1,last=-1;
     for(int q=0;q<=m;q++){ float t=q/(float)m; int i=(int)floorf_((w[0]+(w[2]-w[0])*t-X0)/8),j=(int)floorf_((w[1]+(w[3]-w[1])*t-Z0)/8); if(i<0||j<0||i>=HN||j>=HN)continue; int c=j*HN+i; if(c==last||nWN>=MAXWN)continue; last=c; wSeg[nWN]=k;wNext[nWN]=wHead[c];wHead[c]=nWN++; } } return nWN; }
 // how far along the line a..b the first wall is (1 = nothing in the way): keeps the camera on this side of it

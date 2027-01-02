@@ -14,9 +14,10 @@ ground=lambda e,n:ni.map_coordinates(H5,[(N-n)/5-.5,(e-W)/5-.5],order=1)
 def packed(name,by):
     w=1024;h=math.ceil(len(by)/3/w);Image.fromarray(np.pad(by,(0,w*h*3-len(by))).reshape(h,w,3)).save(f'{OUT}/{name}',optimize=True);say(name,os.path.getsize(f'{OUT}/{name}')//1000,'kB')
 B=lambda a,m:[(np.asarray(a).astype(np.int64)>>(8*i)&255).astype(np.uint8) for i in range(m)]
+DXF=os.path.isdir(P+'bld') # swissBUILDINGS3D was downloaded; otherwise outlines and the roofs the laser saw
 def buildings():
     out=[]
-    if CF['epsg']!=2056: from roofs import bdtopo;return bdtopo(RAW,ground)
+    if not DXF: from roofs import bdtopo;return bdtopo(RAW,ground)
     for t in('1328-33','1328-34','1348-11','1348-12'):
         L=[x.strip() for x in open(f'{P}bld/{t}.dxf',errors='replace')];i=0;V=F=None;n=len(L)-1
         while i<n:
@@ -39,7 +40,7 @@ if JOB=='bld':
     for V,F in bs:
         c=V.mean(0);im=V[:,:2];foot.append([im[f].tolist() for f in F if len(f)>2])
         if not(MW<c[0]<MW+6400 and MN-6400<c[1]<MN) or hidden(c[0:1],c[1:2])[0]>.9: continue
-        if CF['epsg']==2056 and at_station(V[ConvexHull(V[:,:2]).vertices,:2]): say('at a lift',np.round(c[:2]),np.ptp(V,0).round());foot.pop();continue
+        if DXF and at_station(V[ConvexHull(V[:,:2]).vertices,:2]): say('at a lift',np.round(c[:2]),np.ptp(V,0).round());foot.pop();continue
         cnt+=1;sz=np.ptp(V[:,:2],0);big=sz.max()>27 or np.ptp(V[:,2])>19;sd=int(abs(math.sin(c[0]*12.9+c[1]*7.3))*1e4)%32+32*big;ym=V[:,2].min();edges={}
         for f in F:
             for a in range(1,len(f)-1):

@@ -1,0 +1,187 @@
+{
+ "id": "kitzbuehel",
+ "epsg": 25833,
+ "resort": "Kitzbühel",
+ "area": "Hahnenkamm – Pengelstein",
+ "country": "Austria",
+ "origin": [
+  300600,
+  5254700
+ ],
+ "y0": 1400,
+ "box": [
+  297500,
+  303700,
+  5251800,
+  5257600
+ ],
+ "far": [
+  290000,
+  5265000
+ ],
+ "mid": [
+  297400,
+  5257900
+ ],
+ "sat": [
+  289000,
+  5266000
+ ],
+ "cop": [
+  259000,
+  5296000
+ ],
+ "scenes": [
+  "33/T/UN/2026/2/S2C_33TUN_20260226_0_L2A",
+  "32/T/QT/2026/2/S2C_32TQT_20260226_0_L2A"
+ ],
+ "scenesFar": [
+  "32/T/QT/2026/3/S2C_32TQT_20260308_0_L2A",
+  "33/T/UN/2026/3/S2C_33TUN_20260308_0_L2A"
+ ],
+ "sceneSun": [
+  161.5,
+  32.3
+ ],
+ "treeline": 1800,
+ "ybase": 100,
+ "view": [
+  0,
+  -20000
+ ],
+ "runs": "named",
+ "skip": [],
+ "rename": {},
+ "itineraryMoguls": [],
+ "lifts": {
+  "Sonnenrast": [
+   "Sonnenrast",
+   ""
+  ],
+  "Ochsalm": [
+   "Ochsalm",
+   ""
+  ],
+  "Kasereck": [
+   "Kasereck",
+   ""
+  ],
+  "Jufen": [
+   "Jufen",
+   ""
+  ],
+  "Silberstube": [
+   "Silberstube",
+   ""
+  ],
+  "Pengelstein II": [
+   "Pengelstein II",
+   ""
+  ],
+  "Steinbergkogel": [
+   "Steinbergkogel",
+   ""
+  ],
+  "Maierlbahn": [
+   "Maierlbahn",
+   ""
+  ],
+  "Walde": [
+   "Walde",
+   ""
+  ],
+  "Brunn": [
+   "Brunn",
+   ""
+  ],
+  "Ehrenbachhöhe": [
+   "Ehrenbachhöhe",
+   ""
+  ]
+ },
+ "stops": [
+  [
+   "Pengelstein II terrace",
+   299827,
+   5251888
+  ],
+  [
+   "Brückenschuss terrace",
+   301843,
+   5256021
+  ],
+  [
+   "Steinbergkogel terrace",
+   301337,
+   5253189
+  ],
+  [
+   "Walde terrace",
+   300051,
+   5256597
+  ],
+  [
+   "Ochsalm terrace",
+   299621,
+   5255095
+  ],
+  [
+   "Maierlbahn terrace",
+   298583,
+   5256217
+  ]
+ ],
+ "places": [
+  [
+   "Steinbergkogel",
+   301349,
+   5253219
+  ],
+  [
+   "Ehrenbachhöhe",
+   300787,
+   5255099
+  ],
+  [
+   "Pengelstein",
+   299916,
+   5252025
+  ],
+  [
+   "Hahnenkamm",
+   301262,
+   5255627
+  ],
+  [
+   "Jufenkamm",
+   300090,
+   5252735
+  ],
+  [
+   "Hausstattfeld",
+   303486,
+   5256837
+  ],
+  [
+   "Brückenschuss",
+   301554,
+   5256337
+  ],
+  [
+   "Seidlalmsprung",
+   301835,
+   5257115
+  ]
+ ],
+ "minrun": 300,
+ "hero": [
+  2166,
+  -2480,
+  45,
+  3366,
+  -4558,
+  -419,
+  48,
+  "afternoon"
+ ]
+}

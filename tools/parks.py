@@ -13,6 +13,7 @@ NAMES={'Half-Pipe Tignes Val Claret':'Half-Pipe Val Claret'}
 EXTRA={'val-thorens':['funslope','skicross'],'courchevel':['parkcity'],'les-arcs':['boardercross'],'gudauri':['snowpark']} # runs in the data already that are parks by name
 OWN={'bansko':'Ridgeborn Park','zermatt-sunnegga':'Ridgeborn Park'} # no park is mapped in our part of these two: one of our own, under our own name, on the best open snow beside a run (INVENTED)
 PIPE={'val-thorens':'VT Park','tignes-val-disere':'Snow Park','les-arcs':'Snow Park','mayrhofen':'Penken Park','gudauri':'Snow Park','ischgl':'Funpark','bansko':'Ridgeborn Park','courchevel':'Park City'} # one half-pipe for each resort with room for it (INVENTED, except the real one at Val Claret)
+BRAND=re.compile(r'(?i)\b(vans|burton|red ?bull|dc|nike|monster( energy)?|nissan|bmw|audi|gopro|rockstar|swatch|salomon|rossignol|oakley|milka|volkl|völkl|atomic|k2|quiksilver|roxy|mini|skullcandy|blue tomato|qparks|kia|ford|vw|volvo|raiffeisen|uvex|nitro|coca-cola|peugeot|mercedes(-benz)?|jeep)\b\s*(by|x|presents)?\s*') # firms
 conf=lambda k:{'zermatt-sunnegga':'zermatt'}.get(k,k)
 def column(b,at,n,w):return sum(b[at+k*n:at+k*n+n].astype(np.int64)<<(8*k) for k in range(w))
 def things(d): # where trees and houses stand
@@ -60,8 +61,8 @@ def work(src,k):
     for e in E.values():
         t=e.get('tags') or {}
         if e['type']!='way' or t.get('piste:type')!='snow_park':continue
-        name=(t.get('name') or t.get('piste:name') or 'Snow Park').replace('Vans ','')
-        if name in SKIP:continue
+        name=(t.get('name') or t.get('piste:name') or 'Snow Park');name=re.sub(r'\s*\([^)]*\)|^\d+\s+','',BRAND.sub('',name)).strip(' -–') or 'Snow Park'
+        if name in SKIP or re.search(r'(?i)slalom|vitesse|chrono|stade|rennstrecke|renn|race|zeitmess|speed|photopoint|luge|rodel|tubing',name):continue # a race course or something else on snow, not a park
         name=NAMES.get(name,name)
         P=[]
         for i in e['nodes']:
@@ -83,7 +84,7 @@ def work(src,k):
             pts=[np.array(p) for p in P]
             if y(*pts[0])<y(*pts[-1]):pts=pts[::-1]
         room=w or 16;w=max(8,min(17,w or 10));out.append((name,every(pts),w,{**t,'room':room}))
-    if k in OWN:out.append(own(d,J,y,OWN[k]))
+    if k in OWN or k not in PIPE and not any((len(q[1])-1)*10>=70 for q in out):out.append(own(d,J,y,OWN.get(k,'Ridgeborn Park'))) # none mapped here: one of our own
     names={}
     for name,L,w,t in sorted(out,key=lambda q:-len(q[1])):
         h=np.array([y(*p) for p in L]);l=(len(L)-1)*10
@@ -98,7 +99,7 @@ def work(src,k):
         P=np.array([p[:2] for p in l.get('line') or l.get('pts') or l.get('P') or []],float)
         if len(P)>1:pyl.append(every(P,3.))
     if lifts and not pyl:sys.exit(f'lift lines not found: {list(lifts[0])}')
-    tx,tz=things(d);piped=set()
+    tx,tz=things(d);piped=set();cand=[r for r in J['runs'] if r['col']=='park' and r['name'] not in GAMES|MOGULS and not re.search('(?i)cross|border|kid|fun ?slope|famil|mini',r['name'])];host=PIPE.get(k) or (max(cand,key=lambda r:r['len'])['name'] if cand and k not in OWN else None)
     for r in J['runs']:
         extra=r['ref'] in EXTRA.get(k,[])
         if r['col']!='park' and not extra:continue
@@ -110,7 +111,7 @@ def work(src,k):
             J['features'].append(dict(kind=kind,at=[round(float(c),2) for c in p],dir=[round(float(c),4) for c in u],**q));put+=1;return 1
         # the half-pipe goes where the line is straight, even and steep enough
         pipe=None
-        if nm==PIPE.get(k) and k not in piped or 'Half-Pipe' in nm:
+        if nm==host and k not in piped or 'Half-Pipe' in nm:
             piped.add(k)
             for m in(13,11,9,7) if ln>650 else (8,7):
                 for i in range(2,len(L)-m-1):
