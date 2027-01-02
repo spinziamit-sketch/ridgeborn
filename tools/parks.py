@@ -87,7 +87,9 @@ def work(src,k):
     if k in OWN or k not in PIPE and not any((len(q[1])-1)*10>=70 for q in out):out.append(own(d,J,y,OWN.get(k,'Ridgeborn Park'))) # none mapped here: one of our own
     names={}
     for name,L,w,t in sorted(out,key=lambda q:-len(q[1])):
-        h=np.array([y(*p) for p in L]);l=(len(L)-1)*10
+        h=np.array([y(*p) for p in L]);i,j=int(h.argmax()),int(h.argmin())
+        if 0<=i<j:L=L[i:j+1];h=h[i:j+1] # from its highest to its lowest point: no climb at either end
+        l=(len(L)-1)*10
         if l<70 or h[0]-h[-1]<l*.07:print('  flat or short',name,l,round(h[0]-h[-1]));continue
         if any(np.hypot(*(L[len(L)//2]-M).T).min()<14 for M,_ in names.values()):print('  same place',name);continue
         nm=name

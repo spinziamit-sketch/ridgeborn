@@ -2,7 +2,7 @@
  "id": "les-deux-alpes",
  "epsg": 2154,
  "resort": "Les Deux Alpes",
- "area": "",
+ "area": "Vallée Blanche – Crêtes – Toura",
  "country": "France",
  "origin": [
   947700,
@@ -237,5 +237,15 @@
    6437541
   ]
  ],
- "minrun": 300
+ "minrun": 300,
+ "hero": [
+  -2034,
+  -920,
+  45,
+  -834,
+  1159,
+  30,
+  48,
+  "afternoon"
+ ]
 }
